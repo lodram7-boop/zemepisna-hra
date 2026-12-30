@@ -1,0 +1,1316 @@
+{
+  "version": 1,
+  "id": "personalities",
+  "shortName": "Osobnosti",
+  "fullName": "Slavné osobnosti",
+  "icon": "🌟",
+  "mapType": "world",
+  "categoryLabel": "Obor",
+  "secondaryLabel": "Země původu",
+  "fields": [
+    { "key": "name", "icon": "crown", "label": "Jméno osobnosti", "diceLabel": "Jméno" },
+    { "key": "country", "icon": "country", "label": "Země původu", "diceLabel": "Země původu" },
+    { "key": "field", "icon": "artStyle", "label": "Obor", "diceLabel": "Obor" },
+    { "key": "era", "icon": "era", "label": "Období / století", "diceLabel": "Období" },
+    { "key": "work", "icon": "trophy", "label": "Klíčové dílo / objev", "diceLabel": "Dílo / objev" },
+    { "key": "fact", "icon": "landmarkStar", "label": "Doplň tajný fakt", "diceLabel": "Tajný fakt", "cloze": true }
+  ],
+  "cards": [
+    {
+      "id": "pers-einstein",
+      "category": "Věda a objevy",
+      "rows": [
+        "Albert Einstein",
+        "Německo / USA",
+        "Věda a objevy",
+        "19.–20. století",
+        "Teorie relativity",
+        "Nobelovu cenu za fyziku dostal za vysvětlení [[fotoelektrického jevu|jev se světlem]]."
+      ],
+      "lat": 48.4011,
+      "lon": 9.9876,
+      "countryNum": "276",
+      "wikiCs": "Albert_Einstein",
+      "wikiEn": "Albert_Einstein",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-curie",
+      "category": "Věda a objevy",
+      "rows": [
+        "Marie Curie-Skłodowská",
+        "Polsko / Francie",
+        "Věda a objevy",
+        "19.–20. století",
+        "Objev radia a polonia",
+        "Jako jediná osoba získala Nobelovu cenu ve [[dvou|počet]] různých vědách."
+      ],
+      "lat": 52.2297,
+      "lon": 21.0122,
+      "countryNum": "616",
+      "wikiCs": "Marie_Curie-Skłodowská",
+      "wikiEn": "Marie_Curie",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-newton",
+      "category": "Věda a objevy",
+      "rows": [
+        "Isaac Newton",
+        "Anglie",
+        "Věda a objevy",
+        "17.–18. století",
+        "Gravitace a pohybové zákony",
+        "K formulaci gravitačního zákona ho podle legendy inspirovalo [[jablko|ovoce]]."
+      ],
+      "lat": 52.809,
+      "lon": -0.6295,
+      "countryNum": "826",
+      "wikiCs": "Isaac_Newton",
+      "wikiEn": "Isaac_Newton",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-darwin",
+      "category": "Věda a objevy",
+      "rows": [
+        "Charles Darwin",
+        "Spojené království",
+        "Věda a objevy",
+        "19. století",
+        "Evoluční teorie",
+        "Klíčová pozorování druhů nasbíral na plavbě lodí [[Beagle|jméno lodi]] u Galapág."
+      ],
+      "lat": 52.7073,
+      "lon": -2.7553,
+      "countryNum": "826",
+      "wikiCs": "Charles_Darwin",
+      "wikiEn": "Charles_Darwin",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-tesla",
+      "category": "Věda a objevy",
+      "rows": [
+        "Nikola Tesla",
+        "Rakousko-Uhersko / USA",
+        "Věda a objevy",
+        "19.–20. století",
+        "Střídavý proud a elektromotor",
+        "Studoval krátce i na univerzitě v [[Praze|hlavní město ČR]] v roce 1880."
+      ],
+      "lat": 44.568,
+      "lon": 15.325,
+      "countryNum": "191",
+      "wikiCs": "Nikola_Tesla",
+      "wikiEn": "Nikola_Tesla",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-galileo",
+      "category": "Věda a objevy",
+      "rows": [
+        "Galileo Galilei",
+        "Itálie",
+        "Věda a objevy",
+        "16.–17. století",
+        "Astronomický dalekohled",
+        "Pomocí dalekohledu jako první objevil čtyři velké měsíce [[Jupiteru|největší planeta]]."
+      ],
+      "lat": 43.7228,
+      "lon": 10.4017,
+      "countryNum": "380",
+      "wikiCs": "Galileo_Galilei",
+      "wikiEn": "Galileo_Galilei",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-wichterle",
+      "category": "Věda a objevy",
+      "rows": [
+        "Otto Wichterle",
+        "Česko",
+        "Věda a objevy",
+        "20. století",
+        "Měkké kontaktní čočky",
+        "První prototyp odstředivého lití čoček sestavil z dětské stavebnice [[Merkur|česká stavebnice]]."
+      ],
+      "lat": 49.4719,
+      "lon": 17.1118,
+      "countryNum": "203",
+      "wikiCs": "Otto_Wichterle",
+      "wikiEn": "Otto_Wichterle",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-turing",
+      "category": "Věda a objevy",
+      "rows": [
+        "Alan Turing",
+        "Spojené království",
+        "Věda a objevy",
+        "20. století",
+        "Základy informatiky",
+        "Za druhé světové války pomohl prolomit německou šifru [[Enigma|šifrovací stroj]]."
+      ],
+      "lat": 51.525,
+      "lon": -0.183,
+      "countryNum": "826",
+      "wikiCs": "Alan_Turing",
+      "wikiEn": "Alan_Turing",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-hawking",
+      "category": "Věda a objevy",
+      "rows": [
+        "Stephen Hawking",
+        "Spojené království",
+        "Věda a objevy",
+        "20.–21. století",
+        "Výzkum černých děr",
+        "Napsal světový bestseller [[Stručná historie času|kniha o vesmíru]]."
+      ],
+      "lat": 51.752,
+      "lon": -1.2577,
+      "countryNum": "826",
+      "wikiCs": "Stephen_Hawking",
+      "wikiEn": "Stephen_Hawking",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-pasteur",
+      "category": "Věda a objevy",
+      "rows": [
+        "Louis Pasteur",
+        "Francie",
+        "Věda a objevy",
+        "19. století",
+        "Pasterizace a vakcíny",
+        "Vyvinul první úspěšnou vakcínu proti smrtelné nemoci [[vzteklině|virová nákaza]]."
+      ],
+      "lat": 47.092,
+      "lon": 5.49,
+      "countryNum": "250",
+      "wikiCs": "Louis_Pasteur",
+      "wikiEn": "Louis_Pasteur",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-edison",
+      "category": "Věda a objevy",
+      "rows": [
+        "Thomas Alva Edison",
+        "USA",
+        "Věda a objevy",
+        "19.–20. století",
+        "Žárovka a fonograf",
+        "Během života si v USA zapsal více než [[tisíc|počet patentů]] patentů."
+      ],
+      "lat": 41.307,
+      "lon": -82.61,
+      "countryNum": "840",
+      "wikiCs": "Thomas_Alva_Edison",
+      "wikiEn": "Thomas_Edison",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-lovelace",
+      "category": "Věda a objevy",
+      "rows": [
+        "Ada Lovelace",
+        "Spojené království",
+        "Věda a objevy",
+        "19. století",
+        "První počítačový algoritmus",
+        "Byla dcerou slavného romantického básníka lorda [[Byrona|anglický básník]]."
+      ],
+      "lat": 51.5074,
+      "lon": -0.1278,
+      "countryNum": "826",
+      "wikiCs": "Ada_Lovelace",
+      "wikiEn": "Ada_Lovelace",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-davinci",
+      "category": "Umění a hudba",
+      "rows": [
+        "Leonardo da Vinci",
+        "Itálie",
+        "Umění a hudba",
+        "15.–16. století",
+        "Mona Lisa a vynálezy",
+        "Své tajné poznámky psal zprava doleva takzvaným [[zrcadlovým|čtení v zrcadle]] písmem."
+      ],
+      "lat": 43.7875,
+      "lon": 10.9272,
+      "countryNum": "380",
+      "wikiCs": "Leonardo_da_Vinci",
+      "wikiEn": "Leonardo_da_Vinci",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-michelangelo",
+      "category": "Umění a hudba",
+      "rows": [
+        "Michelangelo Buonarroti",
+        "Itálie",
+        "Umění a hudba",
+        "15.–16. století",
+        "Socha Davida a fresky",
+        "Strop [[Sixtinské kaple|kaple ve Vatikánu]] maloval převážně vstoje přes čtyři roky."
+      ],
+      "lat": 43.643,
+      "lon": 11.988,
+      "countryNum": "380",
+      "wikiCs": "Michelangelo_Buonarroti",
+      "wikiEn": "Michelangelo",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-vangogh",
+      "category": "Umění a hudba",
+      "rows": [
+        "Vincent van Gogh",
+        "Nizozemsko",
+        "Umění a hudba",
+        "19. století",
+        "Hvězdná noc a Slunečnice",
+        "Za celého života dokázal údajně prodat jen jediný svůj [[obraz|umělecké dílo]]."
+      ],
+      "lat": 51.47,
+      "lon": 4.66,
+      "countryNum": "528",
+      "wikiCs": "Vincent_van_Gogh",
+      "wikiEn": "Vincent_van_Gogh",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-picasso",
+      "category": "Umění a hudba",
+      "rows": [
+        "Pablo Picasso",
+        "Španělsko",
+        "Umění a hudba",
+        "20. století",
+        "Kubismus a Guernica",
+        "Jeho plné rodné křestní jméno obsahuje celkem [[23|počet slov]] slov."
+      ],
+      "lat": 36.7213,
+      "lon": -4.4214,
+      "countryNum": "724",
+      "wikiCs": "Pablo_Picasso",
+      "wikiEn": "Pablo_Picasso",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-monet",
+      "category": "Umění a hudba",
+      "rows": [
+        "Claude Monet",
+        "Francie",
+        "Umění a hudba",
+        "19.–20. století",
+        "Lekníny a impresionismus",
+        "Celý umělecký směr dostal jméno podle jeho obrazu [[Imprese|východ slunce]]."
+      ],
+      "lat": 48.8566,
+      "lon": 2.3522,
+      "countryNum": "250",
+      "wikiCs": "Claude_Monet",
+      "wikiEn": "Claude_Monet",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-kahlo",
+      "category": "Umění a hudba",
+      "rows": [
+        "Frida Kahlo",
+        "Mexiko",
+        "Umění a hudba",
+        "20. století",
+        "Autoportréty",
+        "Svůj typický styl rozvinula po vážné nehodě [[autobusu|veřejná doprava]] v mládí."
+      ],
+      "lat": 19.3551,
+      "lon": -99.1625,
+      "countryNum": "484",
+      "wikiCs": "Frida_Kahlo",
+      "wikiEn": "Frida_Kahlo",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-mucha",
+      "category": "Umění a hudba",
+      "rows": [
+        "Alfons Mucha",
+        "Česko",
+        "Umění a hudba",
+        "19.–20. století",
+        "Slovanská epopej a plakáty",
+        "Slávu v Paříži mu přinesl plakát pro herečku [[Sarah Bernhardtovou|slavná herečka]]."
+      ],
+      "lat": 49.103,
+      "lon": 16.377,
+      "countryNum": "203",
+      "wikiCs": "Alfons_Mucha",
+      "wikiEn": "Alphonse_Mucha",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-mozart",
+      "category": "Umění a hudba",
+      "rows": [
+        "Wolfgang Amadeus Mozart",
+        "Rakousko",
+        "Umění a hudba",
+        "18. století",
+        "Kouzelná flétna a Don Giovanni",
+        "Operu Don Giovanni uvedl v roce 1787 poprvé v [[Praze|Stavovské divadlo]]."
+      ],
+      "lat": 47.8095,
+      "lon": 13.055,
+      "countryNum": "040",
+      "wikiCs": "Wolfgang_Amadeus_Mozart",
+      "wikiEn": "Wolfgang_Amadeus_Mozart",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-beethoven",
+      "category": "Umění a hudba",
+      "rows": [
+        "Ludwig van Beethoven",
+        "Německo / Rakousko",
+        "Umění a hudba",
+        "18.–19. století",
+        "Devátá symfonie",
+        "Svou nejslavnější symfonii s Ódou na radost napsal zcela [[hluchý|ztráta sluchu]]."
+      ],
+      "lat": 50.7374,
+      "lon": 7.0982,
+      "countryNum": "276",
+      "wikiCs": "Ludwig_van_Beethoven",
+      "wikiEn": "Ludwig_van_Beethoven",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-dvorak",
+      "category": "Umění a hudba",
+      "rows": [
+        "Antonín Dvořák",
+        "Česko",
+        "Umění a hudba",
+        "19.–20. století",
+        "Novosvětská symfonie a Rusalka",
+        "Devátou symfonii složil během svého působení v [[New Yorku|americké velkoměsto]]."
+      ],
+      "lat": 50.251,
+      "lon": 14.287,
+      "countryNum": "203",
+      "wikiCs": "Antonín_Dvořák",
+      "wikiEn": "Antonín_Dvořák",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-bach",
+      "category": "Umění a hudba",
+      "rows": [
+        "Johann Sebastian Bach",
+        "Německo",
+        "Umění a hudba",
+        "17.–18. století",
+        "Braniborské koncerty",
+        "Mistrovsky ovládal zejména hru na kostelní [[varhany|klávesový nástroj]]."
+      ],
+      "lat": 50.9803,
+      "lon": 10.319,
+      "countryNum": "276",
+      "wikiCs": "Johann_Sebastian_Bach",
+      "wikiEn": "Johann_Sebastian_Bach",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-mercury",
+      "category": "Umění a hudba",
+      "rows": [
+        "Freddie Mercury",
+        "Spojené království",
+        "Umění a hudba",
+        "20. století",
+        "Zpěvák skupiny Queen",
+        "Narodil se jako Farrokh Bulsara na africkém ostrově [[Zanzibar|ostrov v Tanzanii]]."
+      ],
+      "lat": 51.5074,
+      "lon": -0.1278,
+      "countryNum": "826",
+      "wikiCs": "Freddie_Mercury",
+      "wikiEn": "Freddie_Mercury",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-shakespeare",
+      "category": "Literatura",
+      "rows": [
+        "William Shakespeare",
+        "Anglie",
+        "Literatura",
+        "16.–17. století",
+        "Romeo a Julie, Hamlet",
+        "Většinu jeho her uvádělo slavné londýnské divadlo [[Globe|kruhové divadlo]]."
+      ],
+      "lat": 52.1917,
+      "lon": -1.7083,
+      "countryNum": "826",
+      "wikiCs": "William_Shakespeare",
+      "wikiEn": "William_Shakespeare",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-capek",
+      "category": "Literatura",
+      "rows": [
+        "Karel Čapek",
+        "Česko",
+        "Literatura",
+        "20. století",
+        "R.U.R., Bílá nemoc, Válka s Mloky",
+        "Ve hře R.U.R. zpopularizoval slovo [[robot|umělá bytost]], které vymyslel jeho bratr."
+      ],
+      "lat": 50.525,
+      "lon": 16.03,
+      "countryNum": "203",
+      "wikiCs": "Karel_Čapek",
+      "wikiEn": "Karel_Čapek",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-kafka",
+      "category": "Literatura",
+      "rows": [
+        "Franz Kafka",
+        "Česko (něm. píšící)",
+        "Literatura",
+        "19.–20. století",
+        "Proměna a Proces",
+        "Požádal přítele Maxe Broda, aby jeho rukopisy po smrti [[spálil|zničil ohněm]]."
+      ],
+      "lat": 50.0875,
+      "lon": 14.4186,
+      "countryNum": "203",
+      "wikiCs": "Franz_Kafka",
+      "wikiEn": "Franz_Kafka",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-tolkien",
+      "category": "Literatura",
+      "rows": [
+        "J. R. R. Tolkien",
+        "Spojené království",
+        "Literatura",
+        "20. století",
+        "Hobit a Pán prstenů",
+        "Pro svůj svět Středozemě vymyslel několik úplných umělých [[jazyků|např. elfština]]."
+      ],
+      "lat": 51.752,
+      "lon": -1.2577,
+      "countryNum": "826",
+      "wikiCs": "J._R._R._Tolkien",
+      "wikiEn": "J._R._R._Tolkien",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-verne",
+      "category": "Literatura",
+      "rows": [
+        "Jules Verne",
+        "Francie",
+        "Literatura",
+        "19. století",
+        "Cesta kolem světa za 80 dní",
+        "Předpověděl ponorky i let do vesmíru z [[Floridy|americký poloostrov]]."
+      ],
+      "lat": 47.2184,
+      "lon": -1.5536,
+      "countryNum": "250",
+      "wikiCs": "Jules_Verne",
+      "wikiEn": "Jules_Verne",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-christie",
+      "category": "Literatura",
+      "rows": [
+        "Agatha Christie",
+        "Spojené království",
+        "Literatura",
+        "20. století",
+        "Detektivky s Herculem Poirotem",
+        "Stvořila kromě Poirota i bystrou vesnickou vyšetřovatelku [[slečnu Marplovou|starší dáma]]."
+      ],
+      "lat": 50.4619,
+      "lon": -3.5253,
+      "countryNum": "826",
+      "wikiCs": "Agatha_Christie",
+      "wikiEn": "Agatha_Christie",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-hemingway",
+      "category": "Literatura",
+      "rows": [
+        "Ernest Hemingway",
+        "USA",
+        "Literatura",
+        "20. století",
+        "Stařec a moře",
+        "Dlouhá léta žil a psal na karibském ostrově [[Kuba|ostrovní stát]]."
+      ],
+      "lat": 41.885,
+      "lon": -87.7845,
+      "countryNum": "840",
+      "wikiCs": "Ernest_Hemingway",
+      "wikiEn": "Ernest_Hemingway",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-austen",
+      "category": "Literatura",
+      "rows": [
+        "Jane Austenová",
+        "Anglie",
+        "Literatura",
+        "18.–19. století",
+        "Pýcha a předsudek",
+        "Za života vydávala své slavné romány zcela [[anonymně|bez vlastního jména]]."
+      ],
+      "lat": 51.23,
+      "lon": -1.24,
+      "countryNum": "826",
+      "wikiCs": "Jane_Austenová",
+      "wikiEn": "Jane_Austen",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-hugo",
+      "category": "Literatura",
+      "rows": [
+        "Victor Hugo",
+        "Francie",
+        "Literatura",
+        "19. století",
+        "Bídníci a Chrám Matky Boží",
+        "Úspěch jeho románu pomohl zachránit zchátralou katedrálu [[Notre-Dame|pařížský chrám]]."
+      ],
+      "lat": 47.2378,
+      "lon": 6.0241,
+      "countryNum": "250",
+      "wikiCs": "Victor_Hugo",
+      "wikiEn": "Victor_Hugo",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-twain",
+      "category": "Literatura",
+      "rows": [
+        "Mark Twain",
+        "USA",
+        "Literatura",
+        "19.–20. století",
+        "Dobrodružství Toma Sawyera",
+        "Jeho pseudonym pochází z volání lodníků měřících hloubku řeky [[Mississippi|velká řeka USA]]."
+      ],
+      "lat": 39.49,
+      "lon": -91.79,
+      "countryNum": "840",
+      "wikiCs": "Mark_Twain",
+      "wikiEn": "Mark_Twain",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-andersen",
+      "category": "Literatura",
+      "rows": [
+        "Hans Christian Andersen",
+        "Dánsko",
+        "Literatura",
+        "19. století",
+        "Pohádky a Malá mořská víla",
+        "V jeho rodném městě [[Odense|dánské město]] dnes stojí muzeum pohádek."
+      ],
+      "lat": 55.4038,
+      "lon": 10.4024,
+      "countryNum": "208",
+      "wikiCs": "Hans_Christian_Andersen",
+      "wikiEn": "Hans_Christian_Andersen",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-marquez",
+      "category": "Literatura",
+      "rows": [
+        "Gabriel García Márquez",
+        "Kolumbie",
+        "Literatura",
+        "20. století",
+        "Sto roků samoty",
+        "Proslavil se jako mistr literárního směru zvaného [[magický realismus|realita s kouzly]]."
+      ],
+      "lat": 10.59,
+      "lon": -74.19,
+      "countryNum": "170",
+      "wikiCs": "Gabriel_García_Márquez",
+      "wikiEn": "Gabriel_García_Márquez",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-charles-iv",
+      "category": "Historie a politika",
+      "rows": [
+        "Karel IV.",
+        "Česko",
+        "Historie a politika",
+        "14. století",
+        "Římský císař a český král",
+        "V roce [[1348|střed 14. století]] založil v Praze nejstarší univerzitu ve střední Evropě."
+      ],
+      "lat": 50.0875,
+      "lon": 14.4214,
+      "countryNum": "203",
+      "wikiCs": "Karel_IV.",
+      "wikiEn": "Charles_IV,_Holy_Roman_Emperor",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-caesar",
+      "category": "Historie a politika",
+      "rows": [
+        "Julius Caesar",
+        "Starověký Řím",
+        "Historie a politika",
+        "1. století př. n. l.",
+        "Válečník a diktátor Říma",
+        "Při překročení řeky [[Rubikon|říčka v Itálii]] pronesl slavná slova o vržených kostkách."
+      ],
+      "lat": 41.9028,
+      "lon": 12.4964,
+      "countryNum": "380",
+      "wikiCs": "Julius_Caesar",
+      "wikiEn": "Julius_Caesar",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-cleopatra",
+      "category": "Historie a politika",
+      "rows": [
+        "Kleopatra VII.",
+        "Starověký Egypt",
+        "Historie a politika",
+        "1. století př. n. l.",
+        "Poslední královna Egypta",
+        "Ačkoliv vládla Egyptu, pocházela z řeckého rodu [[Ptolemaiovců|makedonská dynastie]]."
+      ],
+      "lat": 31.2001,
+      "lon": 29.9187,
+      "countryNum": "818",
+      "wikiCs": "Kleopatra_VII.",
+      "wikiEn": "Cleopatra",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-napoleon",
+      "category": "Historie a politika",
+      "rows": [
+        "Napoleon Bonaparte",
+        "Francie",
+        "Historie a politika",
+        "18.–19. století",
+        "Francouzský císař a vojevůdce",
+        "Poslední léta života strávil ve vyhnanství na ostrově [[Svatá Helena|ostrov v Atlantiku]]."
+      ],
+      "lat": 41.9192,
+      "lon": 8.7386,
+      "countryNum": "250",
+      "wikiCs": "Napoleon_Bonaparte",
+      "wikiEn": "Napoleon",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-lincoln",
+      "category": "Historie a politika",
+      "rows": [
+        "Abraham Lincoln",
+        "USA",
+        "Historie a politika",
+        "19. století",
+        "16. prezident USA",
+        "Během občanské války prosadil v USA zrušení [[otroctví|nesvoboda lidí]]."
+      ],
+      "lat": 37.5305,
+      "lon": -85.738,
+      "countryNum": "840",
+      "wikiCs": "Abraham_Lincoln",
+      "wikiEn": "Abraham_Lincoln",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-gandhi",
+      "category": "Historie a politika",
+      "rows": [
+        "Mahátma Gándhí",
+        "Indie",
+        "Historie a politika",
+        "19.–20. století",
+        "Nenásilný boj za nezávislost",
+        "V roce 1930 vedl protestní pochod k moři za získání [[soli|kuchyňské koření]]."
+      ],
+      "lat": 21.6417,
+      "lon": 69.6293,
+      "countryNum": "356",
+      "wikiCs": "Mahátma_Gándhí",
+      "wikiEn": "Mahatma_Gandhi",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-mandela",
+      "category": "Historie a politika",
+      "rows": [
+        "Nelson Mandela",
+        "Jihoafrická republika",
+        "Historie a politika",
+        "20.–21. století",
+        "Bojovník proti apartheidu",
+        "Za své politické přesvědčení strávil ve vězení dlouhých [[27|počet let]] let."
+      ],
+      "lat": -31.894,
+      "lon": 28.785,
+      "countryNum": "710",
+      "wikiCs": "Nelson_Mandela",
+      "wikiEn": "Nelson_Mandela",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-churchill",
+      "category": "Historie a politika",
+      "rows": [
+        "Winston Churchill",
+        "Spojené království",
+        "Historie a politika",
+        "20. století",
+        "Britský válečný premiér",
+        "Překvapivě získal Nobelovu cenu nikoli za mír, ale za [[literaturu|psaní knih]]."
+      ],
+      "lat": 51.8419,
+      "lon": -1.3614,
+      "countryNum": "826",
+      "wikiCs": "Winston_Churchill",
+      "wikiEn": "Winston_Churchill",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-joan-of-arc",
+      "category": "Historie a politika",
+      "rows": [
+        "Jana z Arku",
+        "Francie",
+        "Historie a politika",
+        "15. století",
+        "Vojevůdkyně stoleté války",
+        "Největšího vítězství dosáhla při osvobození města [[Orléans|francouzské město]]."
+      ],
+      "lat": 48.442,
+      "lon": 5.675,
+      "countryNum": "250",
+      "wikiCs": "Jana_z_Arku",
+      "wikiEn": "Joan_of_Arc",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-elizabeth-ii",
+      "category": "Historie a politika",
+      "rows": [
+        "Alžběta II.",
+        "Spojené království",
+        "Historie a politika",
+        "20.–21. století",
+        "Britská královna (70 let)",
+        "Na trůn nastoupila v roce [[1952|po smrti otce]] jako pětadvacetiletá."
+      ],
+      "lat": 51.5014,
+      "lon": -0.1419,
+      "countryNum": "826",
+      "wikiCs": "Alžběta_II.",
+      "wikiEn": "Elizabeth_II",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-mlk",
+      "category": "Historie a politika",
+      "rows": [
+        "Martin Luther King",
+        "USA",
+        "Historie a politika",
+        "20. století",
+        "Boj za občanská práva",
+        "Jeho nejslavnější projev ve Washingtonu začínal slovy [[Mám sen|slavný citát]]."
+      ],
+      "lat": 33.749,
+      "lon": -84.388,
+      "countryNum": "840",
+      "wikiCs": "Martin_Luther_King",
+      "wikiEn": "Martin_Luther_King_Jr.",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-washington",
+      "category": "Historie a politika",
+      "rows": [
+        "George Washington",
+        "USA",
+        "Historie a politika",
+        "18. století",
+        "1. prezident USA",
+        "Jako jediný prezident v historii USA byl zvolen [[jednomyslně|všemi hlasy]]."
+      ],
+      "lat": 38.7078,
+      "lon": -77.0861,
+      "countryNum": "840",
+      "wikiCs": "George_Washington",
+      "wikiEn": "George_Washington",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-forman",
+      "category": "Film a kultura",
+      "rows": [
+        "Miloš Forman",
+        "Česko / USA",
+        "Film a kultura",
+        "20.–21. století",
+        "Režisér Přeletu a Amadea",
+        "Dva Oscary za režii získal i díky filmovému portrétu [[Mozarta|slavný skladatel]]."
+      ],
+      "lat": 49.9108,
+      "lon": 15.38,
+      "countryNum": "203",
+      "wikiCs": "Miloš_Forman",
+      "wikiEn": "Miloš_Forman",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-chaplin",
+      "category": "Film a kultura",
+      "rows": [
+        "Charlie Chaplin",
+        "Spojené království",
+        "Film a kultura",
+        "20. století",
+        "Němé grotesky a Tulák",
+        "Typickým znakem jeho slavného tuláka byly buřinka, knírek a [[hůlka|dřevěná opora]]."
+      ],
+      "lat": 51.49,
+      "lon": -0.09,
+      "countryNum": "826",
+      "wikiCs": "Charlie_Chaplin",
+      "wikiEn": "Charlie_Chaplin",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-monroe",
+      "category": "Film a kultura",
+      "rows": [
+        "Marilyn Monroe",
+        "USA",
+        "Film a kultura",
+        "20. století",
+        "Někdo to rád horké",
+        "Její skutečné rodné jméno znělo [[Norma Jeane Mortensonová|rodné jméno]]."
+      ],
+      "lat": 34.0522,
+      "lon": -118.2437,
+      "countryNum": "840",
+      "wikiCs": "Marilyn_Monroe",
+      "wikiEn": "Marilyn_Monroe",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-hepburn",
+      "category": "Film a kultura",
+      "rows": [
+        "Audrey Hepburnová",
+        "Spojené království",
+        "Film a kultura",
+        "20. století",
+        "Prázdniny v Římě, Snídaně u Tiffanyho",
+        "Narodila se v belgickém [[Bruselu|hlavní město Belgie]] a pomáhala UNICEF."
+      ],
+      "lat": 51.5074,
+      "lon": -0.1278,
+      "countryNum": "826",
+      "wikiCs": "Audrey_Hepburnová",
+      "wikiEn": "Audrey_Hepburn",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-disney",
+      "category": "Film a kultura",
+      "rows": [
+        "Walt Disney",
+        "USA",
+        "Film a kultura",
+        "20. století",
+        "Mickey Mouse a Disneyland",
+        "Během své kariéry posbíral rekordních [[26|dvouciferný počet]] Oscarů."
+      ],
+      "lat": 41.8781,
+      "lon": -87.6298,
+      "countryNum": "840",
+      "wikiCs": "Walt_Disney",
+      "wikiEn": "Walt_Disney",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-spielberg",
+      "category": "Film a kultura",
+      "rows": [
+        "Steven Spielberg",
+        "USA",
+        "Film a kultura",
+        "20.–21. století",
+        "Jurský park, E.T., Čelisti",
+        "Oscarový snímek Schindlerův seznam točil převážně v [[Polsku|sousední země ČR]]."
+      ],
+      "lat": 39.1031,
+      "lon": -84.512,
+      "countryNum": "840",
+      "wikiCs": "Steven_Spielberg",
+      "wikiEn": "Steven_Spielberg",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-hitchcock",
+      "category": "Film a kultura",
+      "rows": [
+        "Alfred Hitchcock",
+        "Spojené království",
+        "Film a kultura",
+        "20. století",
+        "Psycho a Ptáci",
+        "Téměř v každém svém filmu se sám na vteřinu mihl v drobné [[roli|herecké cameo]]."
+      ],
+      "lat": 51.56,
+      "lon": 0.005,
+      "countryNum": "826",
+      "wikiCs": "Alfred_Hitchcock",
+      "wikiEn": "Alfred_Hitchcock",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-miyazaki",
+      "category": "Film a kultura",
+      "rows": [
+        "Hajao Mijazaki",
+        "Japonsko",
+        "Film a kultura",
+        "20.–21. století",
+        "Cesta do fantazie, Totoro",
+        "Je spoluzakladatelem světoznámého animačního studia [[Ghibli|japonské studio]]."
+      ],
+      "lat": 35.6762,
+      "lon": 139.6503,
+      "countryNum": "392",
+      "wikiCs": "Hajao_Mijazaki",
+      "wikiEn": "Hayao_Miyazaki",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-presley",
+      "category": "Film a kultura",
+      "rows": [
+        "Elvis Presley",
+        "USA",
+        "Film a kultura",
+        "20. století",
+        "Král rock'n'rollu",
+        "Jeho slavné sídlo v Memphisu dodnes nese jméno [[Graceland|muzeum zpěváka]]."
+      ],
+      "lat": 35.1495,
+      "lon": -90.049,
+      "countryNum": "840",
+      "wikiCs": "Elvis_Presley",
+      "wikiEn": "Elvis_Presley",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-chanel",
+      "category": "Film a kultura",
+      "rows": [
+        "Coco Chanel",
+        "Francie",
+        "Film a kultura",
+        "20. století",
+        "Módní dům a parfém No. 5",
+        "Do dámské módy zavedla kalhoty a jednoduché [[malé černé|ikonické šaty]]."
+      ],
+      "lat": 47.26,
+      "lon": -0.077,
+      "countryNum": "250",
+      "wikiCs": "Coco_Chanel",
+      "wikiEn": "Coco_Chanel",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-lee",
+      "category": "Film a kultura",
+      "rows": [
+        "Bruce Lee",
+        "Hongkong / USA",
+        "Film a kultura",
+        "20. století",
+        "Akční filmy a bojová umění",
+        "Založil vlastní praktický styl bojového umění zvaný [[Jeet Kune Do|bojové umění]]."
+      ],
+      "lat": 37.7749,
+      "lon": -122.4194,
+      "countryNum": "840",
+      "wikiCs": "Bruce_Lee",
+      "wikiEn": "Bruce_Lee",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-streep",
+      "category": "Film a kultura",
+      "rows": [
+        "Meryl Streepová",
+        "USA",
+        "Film a kultura",
+        "20.–21. století",
+        "Sophiina volba, Ďábel nosí Pradu",
+        "S více než dvaceti nominacemi drží rekord v nominacích na [[Oscara|filmová cena]]."
+      ],
+      "lat": 40.71,
+      "lon": -74.36,
+      "countryNum": "840",
+      "wikiCs": "Meryl_Streep",
+      "wikiEn": "Meryl_Streep",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-jagr",
+      "category": "Sport",
+      "rows": [
+        "Jaromír Jágr",
+        "Česko",
+        "Sport",
+        "20.–21. století",
+        "Lední hokej, Stanley Cup",
+        "Po celý život nosí na dresu číslo [[68|dvouciferné číslo]] na památku pražského jara."
+      ],
+      "lat": 50.1473,
+      "lon": 14.1028,
+      "countryNum": "203",
+      "wikiCs": "Jaromír_Jágr",
+      "wikiEn": "Jaromír_Jágr",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-zatopek",
+      "category": "Sport",
+      "rows": [
+        "Emil Zátopek",
+        "Česko",
+        "Sport",
+        "20. století",
+        "4× olympijské zlato v běhu",
+        "Na olympiádě v [[Helsinkách|hlavní město Finska]] 1952 vyhrál 5 km, 10 km i maraton."
+      ],
+      "lat": 49.5938,
+      "lon": 18.1449,
+      "countryNum": "203",
+      "wikiCs": "Emil_Zátopek",
+      "wikiEn": "Emil_Zátopek",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-pele",
+      "category": "Sport",
+      "rows": [
+        "Pelé",
+        "Brazílie",
+        "Sport",
+        "20. století",
+        "3× mistr světa ve fotbale",
+        "Zůstává jediným fotbalistou, který vyhrál mistrovství světa [[třikrát|počet titulů]]."
+      ],
+      "lat": -21.69,
+      "lon": -45.25,
+      "countryNum": "076",
+      "wikiCs": "Pelé",
+      "wikiEn": "Pelé",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-maradona",
+      "category": "Sport",
+      "rows": [
+        "Diego Maradona",
+        "Argentina",
+        "Sport",
+        "20. století",
+        "Mistr světa 1986",
+        "Slavný gól rukou na MS 1986 označil sám jako [[Boží ruku|slavná přezdívka]]."
+      ],
+      "lat": -34.7,
+      "lon": -58.39,
+      "countryNum": "032",
+      "wikiCs": "Diego_Maradona",
+      "wikiEn": "Diego_Maradona",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-messi",
+      "category": "Sport",
+      "rows": [
+        "Lionel Messi",
+        "Argentina",
+        "Sport",
+        "21. století",
+        "Mistr světa 2022, 8× Zlatý míč",
+        "V roce 2022 dovedl svou zemi ke zlatu na šampionátu v [[Kataru|země v Perském zálivu]]."
+      ],
+      "lat": -32.9442,
+      "lon": -60.6505,
+      "countryNum": "032",
+      "wikiCs": "Lionel_Messi",
+      "wikiEn": "Lionel_Messi",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-jordan",
+      "category": "Sport",
+      "rows": [
+        "Michael Jordan",
+        "USA",
+        "Sport",
+        "20. století",
+        "6× šampion NBA (Chicago Bulls)",
+        "Jeho přezdívka [[Air|anglicky vzduch]] dala jméno slavným basketbalovým botám."
+      ],
+      "lat": 40.6782,
+      "lon": -73.9442,
+      "countryNum": "840",
+      "wikiCs": "Michael_Jordan",
+      "wikiEn": "Michael_Jordan",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-bolt",
+      "category": "Sport",
+      "rows": [
+        "Usain Bolt",
+        "Jamajka",
+        "Sport",
+        "21. století",
+        "Světový rekord na 100 m",
+        "Svůj rekord 9,58 sekundy zaběhl v roce 2009 na MS v [[Berlíně|hlavní město Německa]]."
+      ],
+      "lat": 18.42,
+      "lon": -77.6,
+      "countryNum": "388",
+      "wikiCs": "Usain_Bolt",
+      "wikiEn": "Usain_Bolt",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-ali",
+      "category": "Sport",
+      "rows": [
+        "Muhammad Ali",
+        "USA",
+        "Sport",
+        "20. století",
+        "Legendární boxer těžké váhy",
+        "Původně vybojoval olympijské zlato ještě pod jménem [[Cassius Clay|rodné jméno]]."
+      ],
+      "lat": 38.2527,
+      "lon": -85.7585,
+      "countryNum": "840",
+      "wikiCs": "Muhammad_Ali",
+      "wikiEn": "Muhammad_Ali",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-federer",
+      "category": "Sport",
+      "rows": [
+        "Roger Federer",
+        "Švýcarsko",
+        "Sport",
+        "21. století",
+        "20 grandslamových titulů",
+        "Na travnatém [[Wimbledonu|londýnský turnaj]] dokázal triumfovat celkem osmkrát."
+      ],
+      "lat": 47.5596,
+      "lon": 7.5886,
+      "countryNum": "756",
+      "wikiCs": "Roger_Federer",
+      "wikiEn": "Roger_Federer",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-serena",
+      "category": "Sport",
+      "rows": [
+        "Serena Williamsová",
+        "USA",
+        "Sport",
+        "21. století",
+        "23 grandslamových titulů",
+        "Ve čtyřhře vyhrála čtrnáct grandslamů po boku své sestry [[Venus|křestní jméno]]."
+      ],
+      "lat": 43.42,
+      "lon": -83.95,
+      "countryNum": "840",
+      "wikiCs": "Serena_Williamsová",
+      "wikiEn": "Serena_Williams",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-gretzky",
+      "category": "Sport",
+      "rows": [
+        "Wayne Gretzky",
+        "Kanada",
+        "Sport",
+        "20. století",
+        "Nejproduktivnější hráč NHL",
+        "Jeho dres s číslem [[99|nejvyšší číslo]] vyřadily z používání všechny kluby NHL."
+      ],
+      "lat": 43.1394,
+      "lon": -80.2644,
+      "countryNum": "124",
+      "wikiCs": "Wayne_Gretzky",
+      "wikiEn": "Wayne_Gretzky",
+      "artType": "portrait"
+    },
+    {
+      "id": "pers-schumacher",
+      "category": "Sport",
+      "rows": [
+        "Michael Schumacher",
+        "Německo",
+        "Sport",
+        "20.–21. století",
+        "7× mistr světa Formule 1",
+        "Pět ze svých sedmi titulů vybojoval v červeném voze stáje [[Ferrari|italská stáj]]."
+      ],
+      "lat": 50.87,
+      "lon": 6.78,
+      "countryNum": "276",
+      "wikiCs": "Michael_Schumacher",
+      "wikiEn": "Michael_Schumacher",
+      "artType": "portrait"
+    }
+  ]
+}

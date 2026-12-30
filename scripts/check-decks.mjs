@@ -1,0 +1,697 @@
+#!/usr/bin/env node
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
+const DEFAULT_DECKS_DIR = path.resolve(SCRIPT_DIR, '..', 'decks');
+
+const FILENAME_RE = /^[a-zA-Z0-9][a-zA-Z0-9._-]*\.json$/;
+const COUNTRY_NUM_RE = /^\d{3}$/;
+const CLOZE_GLOBAL_RE = /\[\[[^|\]]+\|[^\]]+\]\]/g;
+
+const REQUIRED_FIELDS_COUNT = 6;
+const REQUIRED_CARDS_COUNT = 72;
+const CONCURRENCY = 2;
+const REQUEST_DELAY_MS = 500;
+const REQUEST_TIMEOUT_MS = 10_000;
+const RETRY_DEFAULT_MS = 3_000;
+const MAX_RETRIES = 3;
+const USER_AGENT = 'ZemepisnaHraDeckChecker/1.0 (Node.js ESM; educational geography game)';
+
+function isPlainObject(value) {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+function isNonEmptyString(value) {
+  return typeof value === 'string' && value.trim().length > 0;
+}
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function extractFilenameFromUrl(url) {
+  if (!url) return '';
+  const clean = String(url).split('?')[0].split('#')[0];
+  const parts = clean.split('/');
+  return parts[parts.length - 1] || '';
+}
+
+function isBadWikiImage(url, filename = '') {
+  const urlFile = extractFilenameFromUrl(url);
+  let combined = `${filename || ''} ${urlFile}`;
+  try {
+    combined = decodeURIComponent(combined);
+  } catch {
+    // Keep raw combined string if percent-decoding fails.
+  }
+  const low = combined.toLowerCase();
+
+  if (/(collage|montage|koláž|kolaz|mosaik|mosaic|kompilace|composite|montáž|montaz)/i.test(low)) {
+    return true;
+  }
+  if (/(\.svg(\.png)?(?:\s|$)|\.gif(?:\s|$)|\.ogv|\.webm|\.pdf|coa_|coat_of_arms|znak_|erb_|flag_of|vlajka|location_map|locator_map|range_map|distribution_map|commons-logo|wiki-logo|wikimedia-logo)/i.test(low)) {
+    return true;
+  }
+  return false;
+}
+
+function parseRetryAfterMs(headerValue) {
+  if (!headerValue) return RETRY_DEFAULT_MS;
+  const seconds = Number(headerValue);
+  if (Number.isFinite(seconds) && seconds >= 0) {
+    return Math.min(Math.max(Math.round(seconds * 1000), 250), 15_000);
+  }
+  const dateMs = Date.parse(headerValue);
+  if (Number.isFinite(dateMs)) {
+    return Math.min(Math.max(dateMs - Date.now(), 250), 15_000);
+  }
+  return RETRY_DEFAULT_MS;
+}
+
+function printHelp() {
+  console.log(`Použití: node scripts/check-decks.mjs [přepínače]
+
+Přepínače:
+  --photos            Ověří photoUrl nebo Wikipedia REST API (thumbnail.source bez koláží/SVG)
+  --decks-dir <cesta> Cesta ke složce s index.json a balíčky (výchozí: ../decks)
+  --help, -h          Zobrazí tuto nápovědu`);
+}
+
+function parseArgs(argv) {
+  const options = {
+    photos: false,
+    decksDir: DEFAULT_DECKS_DIR,
+    help: false,
+    error: null
+  };
+
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === '--photos') {
+      options.photos = true;
+    } else if (arg === '--help' || arg === '-h') {
+      options.help = true;
+    } else if (arg === '--decks-dir') {
+      const next = argv[i + 1];
+      if (!next || next.startsWith('-')) {
+        options.error = 'Chybí hodnota pro přepínač --decks-dir.';
+        return options;
+      }
+      options.decksDir = path.resolve(next);
+      i += 1;
+    } else if (arg.startsWith('--decks-dir=')) {
+      const value = arg.slice('--decks-dir='.length);
+      if (!value) {
+        options.error = 'Chybí hodnota pro přepínač --decks-dir.';
+        return options;
+      }
+      options.decksDir = path.resolve(value);
+    } else {
+      options.error = `Neznámý přepínač: ${arg}`;
+      return options;
+    }
+  }
+
+  return options;
+}
+
+function validateDeck(deck, seenDeckIds) {
+  const errors = [];
+  const categoryCounts = new Map();
+
+  if (!isPlainObject(deck)) {
+    errors.push('Kořenová hodnota JSON musí být objekt.');
+    return {
+      deckId: null,
+      shortName: null,
+      fullName: null,
+      cards: [],
+      categoryCounts,
+      errors
+    };
+  }
+
+  let deckId = null;
+  if (!isNonEmptyString(deck.id)) {
+    errors.push('Chybí nebo je prázdné pole "id".');
+  } else {
+    deckId = deck.id.trim();
+    if (seenDeckIds.has(deckId)) {
+      errors.push(`Duplicitní id balíčku "${deckId}" (už použito v souboru ${seenDeckIds.get(deckId)}).`);
+    }
+  }
+
+  const shortName = isNonEmptyString(deck.shortName) ? deck.shortName.trim() : null;
+  if (!shortName) {
+    errors.push('Chybí nebo je prázdné pole "shortName".');
+  }
+
+  const fullName = isNonEmptyString(deck.fullName) ? deck.fullName.trim() : null;
+  if (!fullName) {
+    errors.push('Chybí nebo je prázdné pole "fullName".');
+  }
+
+  const fields = Array.isArray(deck.fields) ? deck.fields : null;
+  if (!fields) {
+    errors.push('Chybí pole "fields" nebo nejde o pole (Array).');
+  } else {
+    if (fields.length !== REQUIRED_FIELDS_COUNT) {
+      errors.push(`Pole "fields" musí mít přesně ${REQUIRED_FIELDS_COUNT} položek (má ${fields.length}).`);
+    }
+    fields.forEach((field, idx) => {
+      if (!isPlainObject(field)) {
+        errors.push(`Pole fields[${idx}] musí být objekt.`);
+      }
+    });
+  }
+
+  const cards = Array.isArray(deck.cards) ? deck.cards : null;
+  if (!cards) {
+    errors.push('Chybí pole "cards" nebo nejde o pole (Array).');
+    return { deckId, shortName, fullName, cards: [], categoryCounts, errors };
+  }
+
+  if (cards.length !== REQUIRED_CARDS_COUNT) {
+    errors.push(`Pole "cards" musí mít přesně ${REQUIRED_CARDS_COUNT} karet (má ${cards.length}).`);
+  }
+
+  const seenCardIds = new Set();
+
+  cards.forEach((card, idx) => {
+    const label = `Karta #${idx + 1}`;
+    if (!isPlainObject(card)) {
+      errors.push(`${label}: musí být objekt.`);
+      return;
+    }
+
+    const cardId = isNonEmptyString(card.id) ? card.id.trim() : null;
+    const cardRef = cardId ? `Karta "${cardId}"` : label;
+
+    if (!cardId) {
+      errors.push(`${label}: chybí nebo je prázdné "id".`);
+    } else if (seenCardIds.has(cardId)) {
+      errors.push(`${cardRef}: duplicitní "id" v rámci balíčku.`);
+    } else {
+      seenCardIds.add(cardId);
+    }
+
+    if (!isNonEmptyString(card.category)) {
+      errors.push(`${cardRef}: chybí nebo je prázdné pole "category".`);
+    } else {
+      const cat = card.category.trim();
+      categoryCounts.set(cat, (categoryCounts.get(cat) || 0) + 1);
+    }
+
+    if (typeof card.countryNum !== 'string' || !COUNTRY_NUM_RE.test(card.countryNum)) {
+      errors.push(`${cardRef}: "countryNum" musí být 3místný číselný řetězec (má ${JSON.stringify(card.countryNum)}).`);
+    }
+
+    const cardTitle = Array.isArray(card.rows) && isNonEmptyString(card.rows[0]) ? card.rows[0].trim() : '';
+
+    if (!Array.isArray(card.rows)) {
+      errors.push(`${cardRef}: pole "rows" musí být pole (Array).`);
+    } else {
+      if (card.rows.length !== REQUIRED_FIELDS_COUNT) {
+        errors.push(`${cardRef}: pole "rows" musí mít přesně ${REQUIRED_FIELDS_COUNT} položek (má ${card.rows.length}).`);
+      }
+
+      card.rows.forEach((value, rowIdx) => {
+        if (!isNonEmptyString(value)) {
+          errors.push(`${cardRef}: rows[${rowIdx}] musí být neprázdný řetězec.`);
+        } else if (fields && isPlainObject(fields[rowIdx]) && fields[rowIdx].cloze === true) {
+          const matches = value.match(CLOZE_GLOBAL_RE) || [];
+          if (matches.length !== 1) {
+            errors.push(`${cardRef}: rows[${rowIdx}] (cloze pole) musí obsahovat přesně jeden vzor [[odpověď|nápověda]] (nalezeno: ${matches.length}).`);
+          }
+          const outsideText = value.replace(CLOZE_GLOBAL_RE, ' ');
+          if (cardTitle && outsideText.toLowerCase().includes(cardTitle.toLowerCase())) {
+            errors.push(`${cardRef}: rows[${rowIdx}] (cloze pole) prozrazuje název karty "${cardTitle}" v okolním textu.`);
+          }
+        }
+      });
+    }
+
+    if (typeof card.lat !== 'number' || !Number.isFinite(card.lat)) {
+      errors.push(`${cardRef}: neplatná hodnota "lat" (očekává se konečné číslo).`);
+    } else if (card.lat < -90 || card.lat > 90) {
+      errors.push(`${cardRef}: hodnota "lat" (${card.lat}) je mimo rozsah [-90, 90].`);
+    }
+
+    if (typeof card.lon !== 'number' || !Number.isFinite(card.lon)) {
+      errors.push(`${cardRef}: neplatná hodnota "lon" (očekává se konečné číslo).`);
+    } else if (card.lon < -180 || card.lon > 180) {
+      errors.push(`${cardRef}: hodnota "lon" (${card.lon}) je mimo rozsah [-180, 180].`);
+    }
+  });
+
+  return { deckId, shortName, fullName, cards, categoryCounts, errors };
+}
+
+async function checkDirectPhotoUrl(url, attempt = 0) {
+  const tryRequest = async (method) => {
+    const res = await fetch(url, {
+      method,
+      redirect: 'follow',
+      headers: { 'User-Agent': USER_AGENT },
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
+    });
+    return res;
+  };
+
+  let res;
+  try {
+    res = await tryRequest('HEAD');
+    if (res.status === 405 || res.status === 403) {
+      res.body?.cancel().catch(() => {});
+      res = await tryRequest('GET');
+    }
+  } catch (err) {
+    if (err && (err.name === 'TimeoutError' || err.name === 'AbortError')) {
+      return { ok: false, reason: `časový limit (${REQUEST_TIMEOUT_MS / 1000} s)`, url };
+    }
+    const detail = err instanceof Error ? err.message : String(err);
+    return { ok: false, reason: `síťová chyba (${detail})`, url };
+  }
+
+  if ((res.status === 429 || res.status === 503) && attempt < MAX_RETRIES) {
+    res.body?.cancel().catch(() => {});
+    const retryHeader = res.headers.get('retry-after');
+    const waitMs = retryHeader
+      ? parseRetryAfterMs(retryHeader)
+      : Math.min(RETRY_DEFAULT_MS * (2 ** attempt), 15_000);
+    await sleep(waitMs);
+    return checkDirectPhotoUrl(url, attempt + 1);
+  }
+
+  const contentType = (res.headers.get('content-type') || '').toLowerCase();
+  res.body?.cancel().catch(() => {});
+
+  if (res.status !== 200) {
+    return { ok: false, reason: `photoUrl vrátilo HTTP ${res.status}`, url };
+  }
+
+  if (!contentType.startsWith('image/')) {
+    return { ok: false, reason: `photoUrl není obrázek (content-type: ${contentType || 'neznámý'})`, url };
+  }
+
+  if (isBadWikiImage(url)) {
+    return { ok: false, reason: 'photoUrl je blokováno filtrem isBadWikiImage (koláž/SVG/mapa)', url };
+  }
+
+  return { ok: true, sourceLang: 'photoUrl', thumbnailUrl: url };
+}
+
+async function fetchWikiSummary(lang, title, attempt = 0) {
+  const normalizedTitle = title.trim().replace(/\s+/g, '_');
+  const url = `https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(normalizedTitle)}`;
+
+  let res;
+  try {
+    res = await fetch(url, {
+      headers: {
+        'User-Agent': USER_AGENT,
+        Accept: 'application/json'
+      },
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
+    });
+  } catch (err) {
+    if (err && (err.name === 'TimeoutError' || err.name === 'AbortError')) {
+      return { ok: false, reason: `časový limit (${REQUEST_TIMEOUT_MS / 1000} s)` };
+    }
+    const detail = err instanceof Error ? err.message : String(err);
+    return { ok: false, reason: `síťová chyba (${detail})` };
+  }
+
+  if ((res.status === 429 || res.status === 503) && attempt < MAX_RETRIES) {
+    res.body?.cancel().catch(() => {});
+    const retryHeader = res.headers.get('retry-after');
+    const waitMs = retryHeader
+      ? parseRetryAfterMs(retryHeader)
+      : Math.min(RETRY_DEFAULT_MS * (2 ** attempt), 15_000);
+    await sleep(waitMs);
+    return fetchWikiSummary(lang, title, attempt + 1);
+  }
+
+  if (res.status === 404) {
+    res.body?.cancel().catch(() => {});
+    return { ok: false, reason: 'článek neexistuje (HTTP 404)' };
+  }
+
+  if (!res.ok) {
+    res.body?.cancel().catch(() => {});
+    return { ok: false, reason: `HTTP ${res.status}` };
+  }
+
+  let data;
+  try {
+    data = await res.json();
+  } catch {
+    return { ok: false, reason: 'neplatná JSON odpověď z API' };
+  }
+
+  const thumbnailSource = data?.thumbnail?.source;
+  if (!isNonEmptyString(thumbnailSource)) {
+    return { ok: false, reason: 'článek nemá thumbnail.source' };
+  }
+
+  const cleanThumb = thumbnailSource.trim();
+  if (isBadWikiImage(cleanThumb, data?.pageimage || '')) {
+    return { ok: false, reason: 'náhled zamítnut filtrem isBadWikiImage (koláž/SVG/mapa)', badUrl: cleanThumb };
+  }
+
+  return { ok: true, thumbnailUrl: cleanThumb };
+}
+
+async function checkCardPhoto(card) {
+  const photoUrl = isNonEmptyString(card.photoUrl) ? card.photoUrl.trim() : '';
+  const wikiCs = isNonEmptyString(card.wikiCs) ? card.wikiCs.trim() : '';
+  const wikiEn = isNonEmptyString(card.wikiEn) ? card.wikiEn.trim() : '';
+
+  if (photoUrl) {
+    const direct = await checkDirectPhotoUrl(photoUrl);
+    if (direct.ok) {
+      return { ok: true, sourceLang: 'photoUrl', thumbnailUrl: direct.thumbnailUrl, wikiCs, wikiEn, photoUrl };
+    }
+    return {
+      ok: false,
+      reason: `photoUrl: ${direct.reason}`,
+      badUrls: [photoUrl],
+      wikiCs,
+      wikiEn,
+      photoUrl
+    };
+  }
+
+  if (!wikiCs && !wikiEn) {
+    return { ok: false, reason: 'chybí photoUrl, wikiCs i wikiEn', badUrls: [], wikiCs, wikiEn, photoUrl };
+  }
+
+  const reasons = [];
+  const badUrls = [];
+
+  if (wikiCs) {
+    const csResult = await fetchWikiSummary('cs', wikiCs);
+    if (csResult.ok) {
+      return { ok: true, sourceLang: 'cs', thumbnailUrl: csResult.thumbnailUrl, wikiCs, wikiEn, photoUrl };
+    }
+    reasons.push(`cs: ${csResult.reason}`);
+    if (csResult.badUrl) badUrls.push(`cs=${csResult.badUrl}`);
+  }
+
+  if (wikiEn) {
+    if (wikiCs) {
+      await sleep(REQUEST_DELAY_MS);
+    }
+    const enResult = await fetchWikiSummary('en', wikiEn);
+    if (enResult.ok) {
+      return { ok: true, sourceLang: 'en', thumbnailUrl: enResult.thumbnailUrl, wikiCs, wikiEn, photoUrl };
+    }
+    reasons.push(`en: ${enResult.reason}`);
+    if (enResult.badUrl) badUrls.push(`en=${enResult.badUrl}`);
+  }
+
+  return {
+    ok: false,
+    reason: reasons.join('; '),
+    badUrls,
+    wikiCs,
+    wikiEn,
+    photoUrl
+  };
+}
+
+async function runWithConcurrency(items, limit, workerFn) {
+  if (items.length === 0) return [];
+  const results = new Array(items.length);
+  let nextIndex = 0;
+
+  async function worker() {
+    let processed = 0;
+    while (nextIndex < items.length) {
+      const current = nextIndex;
+      nextIndex += 1;
+      if (processed > 0) {
+        await sleep(REQUEST_DELAY_MS);
+      }
+      results[current] = await workerFn(items[current], current);
+      processed += 1;
+    }
+  }
+
+  const workerCount = Math.min(Math.max(1, limit), items.length);
+  const workers = [];
+  for (let i = 0; i < workerCount; i += 1) {
+    workers.push(worker());
+  }
+  await Promise.all(workers);
+  return results;
+}
+
+function getCardDisplayName(card, idx) {
+  if (isPlainObject(card) && Array.isArray(card.rows) && isNonEmptyString(card.rows[0])) {
+    return card.rows[0].trim();
+  }
+  if (isPlainObject(card) && isNonEmptyString(card.id)) {
+    return card.id.trim();
+  }
+  return `Karta #${idx + 1}`;
+}
+
+async function main() {
+  const options = parseArgs(process.argv.slice(2));
+  if (options.help) {
+    printHelp();
+    return;
+  }
+  if (options.error) {
+    console.error(`Chyba: ${options.error}`);
+    printHelp();
+    process.exitCode = 1;
+    return;
+  }
+
+  const modeLabel = options.photos ? 'struktura + fotky z Wikipedie (--photos)' : 'struktura';
+  console.log(`=== Kontrola balíčků (${modeLabel}) ===`);
+  console.log(`Složka: ${options.decksDir}\n`);
+
+  const indexPath = path.join(options.decksDir, 'index.json');
+  let rawIndex;
+  try {
+    rawIndex = await readFile(indexPath, 'utf8');
+  } catch (err) {
+    const detail = err instanceof Error ? err.message : String(err);
+    console.error(`Chyba: Nelze přečíst soubor index.json (${indexPath}): ${detail}`);
+    process.exitCode = 1;
+    return;
+  }
+
+  let indexEntries;
+  try {
+    indexEntries = JSON.parse(rawIndex);
+  } catch (err) {
+    const detail = err instanceof Error ? err.message : String(err);
+    console.error(`Chyba: index.json neobsahuje platný JSON: ${detail}`);
+    process.exitCode = 1;
+    return;
+  }
+
+  if (!Array.isArray(indexEntries)) {
+    console.error('Chyba: index.json musí obsahovat JSON pole názvů souborů.');
+    process.exitCode = 1;
+    return;
+  }
+
+  if (indexEntries.length === 0) {
+    console.log('V index.json nejsou uvedeny žádné balíčky.');
+    console.log('\n=== Souhrn ===');
+    console.log('Balíčků celkem: 0');
+    console.log('Karet celkem: 0');
+    console.log('Chyb struktury: 0');
+    if (options.photos) {
+      console.log('Karet bez fotky: 0');
+    }
+    return;
+  }
+
+  const seenDeckIds = new Map();
+  const deckReports = [];
+  const missingPhotos = [];
+  let totalCards = 0;
+  let totalStructureErrors = 0;
+
+  for (const entry of indexEntries) {
+    if (typeof entry !== 'string' || !FILENAME_RE.test(entry)) {
+      const errorMsg = `Neplatný název souboru v index.json: ${JSON.stringify(entry)}`;
+      deckReports.push({
+        file: String(entry),
+        deckId: null,
+        fullName: null,
+        cardCount: 0,
+        categoryCounts: new Map(),
+        errors: [errorMsg],
+        photosOk: 0,
+        photosMissing: 0
+      });
+      totalStructureErrors += 1;
+      continue;
+    }
+
+    const deckPath = path.join(options.decksDir, entry);
+    let rawDeck;
+    try {
+      rawDeck = await readFile(deckPath, 'utf8');
+    } catch (err) {
+      const detail = err instanceof Error ? err.message : String(err);
+      const errorMsg = `Nelze přečíst soubor: ${detail}`;
+      deckReports.push({
+        file: entry,
+        deckId: null,
+        fullName: null,
+        cardCount: 0,
+        categoryCounts: new Map(),
+        errors: [errorMsg],
+        photosOk: 0,
+        photosMissing: 0
+      });
+      totalStructureErrors += 1;
+      continue;
+    }
+
+    let parsedDeck;
+    try {
+      parsedDeck = JSON.parse(rawDeck);
+    } catch (err) {
+      const detail = err instanceof Error ? err.message : String(err);
+      const errorMsg = `Neplatný JSON: ${detail}`;
+      deckReports.push({
+        file: entry,
+        deckId: null,
+        fullName: null,
+        cardCount: 0,
+        categoryCounts: new Map(),
+        errors: [errorMsg],
+        photosOk: 0,
+        photosMissing: 0
+      });
+      totalStructureErrors += 1;
+      continue;
+    }
+
+    const validation = validateDeck(parsedDeck, seenDeckIds);
+    if (validation.deckId && !seenDeckIds.has(validation.deckId)) {
+      seenDeckIds.set(validation.deckId, entry);
+    }
+
+    const report = {
+      file: entry,
+      deckId: validation.deckId,
+      fullName: validation.fullName,
+      cardCount: validation.cards.length,
+      categoryCounts: validation.categoryCounts,
+      errors: validation.errors,
+      photosOk: 0,
+      photosMissing: 0
+    };
+
+    totalCards += report.cardCount;
+    totalStructureErrors += report.errors.length;
+
+    if (options.photos && validation.cards.length > 0) {
+      const checkItems = validation.cards
+        .map((card, idx) => ({ card, idx }))
+        .filter(({ card }) => isPlainObject(card));
+
+      console.log(`Kontroluji fotky pro ${entry} (${checkItems.length} karet)...`);
+      let doneCount = 0;
+      const results = await runWithConcurrency(checkItems, CONCURRENCY, async ({ card, idx }) => {
+        const result = await checkCardPhoto(card);
+        doneCount += 1;
+        if (doneCount % 18 === 0 || doneCount === checkItems.length) {
+          console.log(`  [${entry}] ${doneCount}/${checkItems.length}`);
+        }
+        return { card, idx, result };
+      });
+
+      for (const item of results) {
+        if (item.result.ok) {
+          report.photosOk += 1;
+        } else {
+          report.photosMissing += 1;
+          missingPhotos.push({
+            deckId: validation.deckId || entry,
+            cardId: isNonEmptyString(item.card.id) ? item.card.id.trim() : `#${item.idx + 1}`,
+            cardName: getCardDisplayName(item.card, item.idx),
+            reason: item.result.reason,
+            badUrls: item.result.badUrls || [],
+            wikiCs: item.result.wikiCs,
+            wikiEn: item.result.wikiEn,
+            photoUrl: item.result.photoUrl
+          });
+        }
+      }
+    }
+
+    deckReports.push(report);
+  }
+
+  console.log('--- Výsledky po balíčcích ---');
+  for (const report of deckReports) {
+    const title = report.fullName
+      ? `${report.fullName} (${report.deckId || '?'})`
+      : report.deckId || '(neznámý balíček)';
+    const status = report.errors.length === 0
+      ? 'OK'
+      : `CHYBA (${report.errors.length})`;
+    const photoSummary = options.photos
+      ? ` | fotky: ${report.photosOk} OK, ${report.photosMissing} chybí`
+      : '';
+
+    console.log(`• ${report.file} – ${title} | karet: ${report.cardCount} | struktura: ${status}${photoSummary}`);
+    if (report.categoryCounts.size > 0) {
+      const cats = [...report.categoryCounts.entries()]
+        .map(([name, count]) => `${name}: ${count}`)
+        .join(', ');
+      console.log(`    Kategorie: ${cats}`);
+    }
+    for (const error of report.errors) {
+      console.log(`    - ${error}`);
+    }
+  }
+
+  if (options.photos) {
+    console.log('\n--- Karty bez fotky na Wikipedii ---');
+    if (missingPhotos.length === 0) {
+      console.log('Všechny kontrolované karty mají platnou fotku.');
+    } else {
+      for (const item of missingPhotos) {
+        const csLabel = item.wikiCs || '—';
+        const enLabel = item.wikiEn || '—';
+        const extraPhoto = item.photoUrl ? `, photoUrl: ${item.photoUrl}` : '';
+        const badUrlNote = item.badUrls.length > 0 ? ` | zamítnuté URL: ${item.badUrls.join(', ')}` : '';
+        console.log(
+          `- [${item.deckId}] ${item.cardId} (${item.cardName}) – ${item.reason} [wikiCs: ${csLabel}, wikiEn: ${enLabel}${extraPhoto}]${badUrlNote}`
+        );
+      }
+    }
+  }
+
+  console.log('\n=== Souhrn ===');
+  console.log(`Balíčků celkem: ${deckReports.length}`);
+  console.log(`Karet celkem: ${totalCards}`);
+  console.log(`Chyb struktury: ${totalStructureErrors}`);
+  if (options.photos) {
+    console.log(`Karet bez fotky: ${missingPhotos.length}`);
+  }
+
+  if (totalStructureErrors > 0 || (options.photos && missingPhotos.length > 0)) {
+    process.exitCode = 1;
+  }
+}
+
+main().catch((err) => {
+  const detail = err instanceof Error ? err.message : String(err);
+  console.error(`Neočekávaná chyba: ${detail}`);
+  process.exitCode = 1;
+});

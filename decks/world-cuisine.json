@@ -1,0 +1,1317 @@
+{
+  "version": 1,
+  "id": "world-cuisine",
+  "shortName": "Kuchyně",
+  "fullName": "Světová kuchyně",
+  "icon": "🍜",
+  "mapType": "world",
+  "categoryLabel": "Region",
+  "secondaryLabel": "Země původu",
+  "fields": [
+    { "key": "name", "icon": "diet", "label": "Název jídla", "diceLabel": "Název jídla" },
+    { "key": "country", "icon": "country", "label": "Země původu", "diceLabel": "Země původu" },
+    { "key": "region", "icon": "continent", "label": "Region / kontinent", "diceLabel": "Region" },
+    { "key": "type", "icon": "trophy", "label": "Typ pokrmu", "diceLabel": "Slepá mapa", "blindMapMode": "world" },
+    { "key": "ingredients", "icon": "landmarkStar", "label": "Hlavní suroviny", "diceLabel": "Suroviny" },
+    { "key": "fact", "icon": "pin", "label": "Doplň tajný fakt", "diceLabel": "Tajný fakt", "cloze": true }
+  ],
+  "cards": [
+    {
+      "id": "food-svickova",
+      "category": "Evropa",
+      "rows": [
+        "Svíčková na smetaně",
+        "Česko",
+        "Evropa",
+        "Hlavní chod",
+        "Hovězí, kořenová zelenina, smetana",
+        "Tradičně se na talíři doplňuje plátkem citronu, šlehačkou a [[brusinkami|kyselé bobule]]."
+      ],
+      "lat": 50.0755,
+      "lon": 14.4378,
+      "countryNum": "203",
+      "wikiCs": "Svíčková_na_smetaně",
+      "wikiEn": "Svíčková",
+      "artType": "food"
+    },
+    {
+      "id": "food-vepro-knedlo",
+      "category": "Evropa",
+      "rows": [
+        "Vepřo knedlo zelo",
+        "Česko",
+        "Evropa",
+        "Hlavní chod",
+        "Vepřová pečeně, knedlík, zelí",
+        "Podobný název a složení má i v sousedním [[Rakousku|alpský soused]] a Bavorsku."
+      ],
+      "lat": 49.74,
+      "lon": 13.38,
+      "countryNum": "203",
+      "wikiCs": "Vepřo_knedlo_zelo",
+      "wikiEn": "Vepřo_knedlo_zelo",
+      "artType": "food"
+    },
+    {
+      "id": "food-trdelnik",
+      "category": "Evropa",
+      "rows": [
+        "Trdelník",
+        "Česko / Slovensko",
+        "Evropa",
+        "Dezert / pečivo",
+        "Kynuté těsto, cukr, skořice",
+        "Peče se namotaný na dřevěném válci zvaném [[trdlo|nástroj z dřeva]]."
+      ],
+      "lat": 48.84,
+      "lon": 17.22,
+      "countryNum": "203",
+      "wikiCs": "Trdelník",
+      "wikiEn": "Trdelník",
+      "artType": "food"
+    },
+    {
+      "id": "food-pizza",
+      "category": "Evropa",
+      "rows": [
+        "Pizza Margherita",
+        "Itálie",
+        "Evropa",
+        "Hlavní chod",
+        "Těsto, rajčata, mozzarella, bazalka",
+        "Podle tradice nese barvy italské [[vlajky|červená, bílá, zelená]]."
+      ],
+      "lat": 40.8518,
+      "lon": 14.2681,
+      "countryNum": "380",
+      "wikiCs": "Pizza",
+      "wikiEn": "Pizza_Margherita",
+      "artType": "food"
+    },
+    {
+      "id": "food-lasagne",
+      "category": "Evropa",
+      "rows": [
+        "Lasagne",
+        "Itálie",
+        "Evropa",
+        "Hlavní chod",
+        "Těstovinové pláty, ragú, bešamel",
+        "Patří mezi nejstarší druhy italských těstovin a pochází z [[Bologni|severní Itálie]]."
+      ],
+      "lat": 44.4949,
+      "lon": 11.3426,
+      "countryNum": "380",
+      "wikiCs": "Lasagne",
+      "wikiEn": "Lasagna",
+      "artType": "food"
+    },
+    {
+      "id": "food-tiramisu",
+      "category": "Evropa",
+      "rows": [
+        "Tiramisu",
+        "Itálie",
+        "Evropa",
+        "Dezert",
+        "Piškoty, káva, mascarpone, kakao",
+        "Název tohoto oblíbeného dezertu v překladu znamená [[vzpruž mě|italský význam]]."
+      ],
+      "lat": 45.6669,
+      "lon": 12.243,
+      "countryNum": "380",
+      "wikiCs": "Tiramisu",
+      "wikiEn": "Tiramisu",
+      "artType": "food"
+    },
+    {
+      "id": "food-risotto",
+      "category": "Evropa",
+      "rows": [
+        "Risotto",
+        "Itálie",
+        "Evropa",
+        "Hlavní chod",
+        "Rýže Arborio, vývar, parmazán, víno",
+        "Pravé milánské provedení září žlutou barvou díky vzácnému [[šafránu|drahé koření]]."
+      ],
+      "lat": 45.4642,
+      "lon": 9.19,
+      "countryNum": "380",
+      "wikiCs": "Rizoto",
+      "wikiEn": "Risotto",
+      "artType": "food"
+    },
+    {
+      "id": "food-carbonara",
+      "category": "Evropa",
+      "rows": [
+        "Spaghetti alla carbonara",
+        "Itálie",
+        "Evropa",
+        "Hlavní chod",
+        "Špagety, vejce, guanciale, pecorino",
+        "Do originálního římského receptu se nikdy nepřidává [[smetana|mléčný výrobek]]."
+      ],
+      "lat": 41.9028,
+      "lon": 12.4964,
+      "countryNum": "380",
+      "wikiCs": "Špagety_alla_carbonara",
+      "wikiEn": "Carbonara",
+      "artType": "food"
+    },
+    {
+      "id": "food-croissant",
+      "category": "Evropa",
+      "rows": [
+        "Croissant",
+        "Francie",
+        "Evropa",
+        "Pečivo / snídaně",
+        "Listové těsto, máslo, droždí",
+        "Jeho přímým předchůdcem je rakouský rohlíček zvaný [[Kipferl|vídeňské pečivo]]."
+      ],
+      "lat": 48.8566,
+      "lon": 2.3522,
+      "countryNum": "250",
+      "wikiCs": "Croissant",
+      "wikiEn": "Croissant",
+      "artType": "food"
+    },
+    {
+      "id": "food-ratatouille",
+      "category": "Evropa",
+      "rows": [
+        "Ratatouille",
+        "Francie",
+        "Evropa",
+        "Hlavní chod",
+        "Lilek, cuketa, paprika, rajčata",
+        "Zeleninová směs pochází z jihofrancouzského města [[Nice|město na Azurovém pobřeží]]."
+      ],
+      "lat": 43.7102,
+      "lon": 7.262,
+      "countryNum": "250",
+      "wikiCs": "Ratatouille",
+      "wikiEn": "Ratatouille",
+      "artType": "food"
+    },
+    {
+      "id": "food-creme-brulee",
+      "category": "Evropa",
+      "rows": [
+        "Crème brûlée",
+        "Francie",
+        "Evropa",
+        "Dezert",
+        "Smetana, žloutky, vanilka, cukr",
+        "Typickou křupavou krustu na povrchu tvoří opálený [[karamel|rozpuštěný cukr]]."
+      ],
+      "lat": 48.8566,
+      "lon": 2.3522,
+      "countryNum": "250",
+      "wikiCs": "Crème_brûlée",
+      "wikiEn": "Crème_brûlée",
+      "artType": "food"
+    },
+    {
+      "id": "food-macaron",
+      "category": "Evropa",
+      "rows": [
+        "Makronka",
+        "Francie",
+        "Evropa",
+        "Dezert",
+        "Mandlová mouka, bílky, cukr, krém",
+        "Podle pověsti přivezla základ receptu do Francie [[Kateřina Medicejská|královna z Itálie]]."
+      ],
+      "lat": 48.87,
+      "lon": 2.32,
+      "countryNum": "250",
+      "wikiCs": "Makronky",
+      "wikiEn": "Macaron",
+      "artType": "food"
+    },
+    {
+      "id": "food-paella",
+      "category": "Evropa",
+      "rows": [
+        "Paella",
+        "Španělsko",
+        "Evropa",
+        "Hlavní chod",
+        "Rýže, šafrán, mořské plody, zelenina",
+        "Pokrm získal své jméno podle široké kovové [[pánve|kuchyňské nádobí]] z Valencie."
+      ],
+      "lat": 39.4699,
+      "lon": -0.3763,
+      "countryNum": "724",
+      "wikiCs": "Paella",
+      "wikiEn": "Paella",
+      "artType": "food"
+    },
+    {
+      "id": "food-gazpacho",
+      "category": "Evropa",
+      "rows": [
+        "Gazpacho",
+        "Španělsko",
+        "Evropa",
+        "Polévka",
+        "Rajčata, okurka, paprika, olivový olej",
+        "Pochází z horké Andalusie a tradičně se podává [[studené|teplota pokrmu]]."
+      ],
+      "lat": 37.3891,
+      "lon": -5.9845,
+      "countryNum": "724",
+      "wikiCs": "Gazpacho",
+      "wikiEn": "Gazpacho",
+      "artType": "food"
+    },
+    {
+      "id": "food-churros",
+      "category": "Evropa",
+      "rows": [
+        "Churros",
+        "Španělsko",
+        "Evropa",
+        "Dezert / street food",
+        "Odpalované těsto, olej, cukr, skořice",
+        "Ve Španělsku se při snídani nejčastěji namáčí do husté [[horké čokolády|sladký nápoj]]."
+      ],
+      "lat": 40.4168,
+      "lon": -3.7038,
+      "countryNum": "724",
+      "wikiCs": "Churros",
+      "wikiEn": "Churro",
+      "artType": "food"
+    },
+    {
+      "id": "food-pastel-de-nata",
+      "category": "Evropa",
+      "rows": [
+        "Pastel de nata",
+        "Portugalsko",
+        "Evropa",
+        "Dezert",
+        "Listové těsto, žloutkový krém, skořice",
+        "Originální recept vytvořili v 19. století mniši v lisabonském [[Belému|čtvrť Lisabonu]]."
+      ],
+      "lat": 38.6979,
+      "lon": -9.206,
+      "countryNum": "620",
+      "wikiCs": "Pastel_de_nata",
+      "wikiEn": "Pastel_de_nata",
+      "artType": "food"
+    },
+    {
+      "id": "food-wiener-schnitzel",
+      "category": "Evropa",
+      "rows": [
+        "Vídeňský řízek",
+        "Rakousko",
+        "Evropa",
+        "Hlavní chod",
+        "Telecí maso, mouka, vejce, strouhanka",
+        "Podle rakouského předpisu musí být pravá verze výhradně z [[telecího|druh masa]] masa."
+      ],
+      "lat": 48.2082,
+      "lon": 16.3738,
+      "countryNum": "040",
+      "wikiCs": "Vídeňský_řízek",
+      "wikiEn": "Wiener_schnitzel",
+      "artType": "food"
+    },
+    {
+      "id": "food-sacher",
+      "category": "Evropa",
+      "rows": [
+        "Sachrův dort",
+        "Rakousko",
+        "Evropa",
+        "Dezert",
+        "Čokoládový korpus, meruňková marmeláda",
+        "V roce 1832 jej v šestnácti letech poprvé upekl učeň pro knížete [[Metternicha|rakouský kancléř]]."
+      ],
+      "lat": 48.2039,
+      "lon": 16.3695,
+      "countryNum": "040",
+      "wikiCs": "Sachrův_dort",
+      "wikiEn": "Sachertorte",
+      "artType": "food"
+    },
+    {
+      "id": "food-pretzel",
+      "category": "Evropa",
+      "rows": [
+        "Preclík",
+        "Německo",
+        "Evropa",
+        "Pečivo / předkrm",
+        "Pšeničné těsto, louh, hrubá sůl",
+        "Tmavě hnědou lesklou kůrku získává před pečením krátkou lázní v [[louhu|zásaditý roztok]]."
+      ],
+      "lat": 48.1351,
+      "lon": 11.582,
+      "countryNum": "276",
+      "wikiCs": "Preclík",
+      "wikiEn": "Pretzel",
+      "artType": "food"
+    },
+    {
+      "id": "food-fondue",
+      "category": "Evropa",
+      "rows": [
+        "Sýrové fondue",
+        "Švýcarsko",
+        "Evropa",
+        "Hlavní chod",
+        "Gruyère, Ementál, bílé víno, chléb",
+        "Podle tradice musí ten, komu upadne chléb do hrnce, zaplatit [[láhev vína|sázka u stolu]]."
+      ],
+      "lat": 46.948,
+      "lon": 7.4474,
+      "countryNum": "756",
+      "wikiCs": "Fondue",
+      "wikiEn": "Fondue",
+      "artType": "food"
+    },
+    {
+      "id": "food-goulash",
+      "category": "Evropa",
+      "rows": [
+        "Guláš",
+        "Maďarsko",
+        "Evropa",
+        "Polévka / hlavní chod",
+        "Hovězí maso, cibule, mletá paprika",
+        "Název pochází od maďarského slova pro [[pastevce krav|venkovské povolání]]."
+      ],
+      "lat": 47.4979,
+      "lon": 19.0402,
+      "countryNum": "348",
+      "wikiCs": "Guláš",
+      "wikiEn": "Goulash",
+      "artType": "food"
+    },
+    {
+      "id": "food-pierogi",
+      "category": "Evropa",
+      "rows": [
+        "Pirohy",
+        "Polsko",
+        "Evropa",
+        "Hlavní chod",
+        "Těsto, brambory, tvaroh nebo zelí",
+        "Oblíbená varianta se sýrem a brambory nese název [[ruské|tradiční náplň]]."
+      ],
+      "lat": 50.0647,
+      "lon": 19.945,
+      "countryNum": "616",
+      "wikiCs": "Pirohy",
+      "wikiEn": "Pierogi",
+      "artType": "food"
+    },
+    {
+      "id": "food-fish-and-chips",
+      "category": "Evropa",
+      "rows": [
+        "Fish and chips",
+        "Spojené království",
+        "Evropa",
+        "Street food / hlavní chod",
+        "Treska v těstíčku, hranolky, ocet",
+        "Až do 80. let se porce tradičně balila do starých [[novin|tištěný papír]]."
+      ],
+      "lat": 51.5074,
+      "lon": -0.1278,
+      "countryNum": "826",
+      "wikiCs": "Fish_and_chips",
+      "wikiEn": "Fish_and_chips",
+      "artType": "food"
+    },
+    {
+      "id": "food-waffles",
+      "category": "Evropa",
+      "rows": [
+        "Belgické vafle",
+        "Belgie",
+        "Evropa",
+        "Dezert / street food",
+        "Mouka, vejce, máslo, perlový cukr",
+        "Lutychská verze se peče s krystalky cukru, které při pečení [[zkaramelizují|tavení cukru]]."
+      ],
+      "lat": 50.8503,
+      "lon": 4.3517,
+      "countryNum": "056",
+      "wikiCs": "Vafle",
+      "wikiEn": "Belgian_waffle",
+      "artType": "food"
+    },
+    {
+      "id": "food-moussaka",
+      "category": "Evropa",
+      "rows": [
+        "Musaka",
+        "Řecko",
+        "Evropa",
+        "Hlavní chod",
+        "Lilek, mleté maso, rajčata, bešamel",
+        "Moderní zapékanou verzi s bešamelem stvořil kuchař Nikolaos [[Tselementes|řecký kuchař]]."
+      ],
+      "lat": 37.9838,
+      "lon": 23.7275,
+      "countryNum": "300",
+      "wikiCs": "Musaka",
+      "wikiEn": "Moussaka",
+      "artType": "food"
+    },
+    {
+      "id": "food-borscht",
+      "category": "Evropa",
+      "rows": [
+        "Boršč",
+        "Ukrajina",
+        "Evropa",
+        "Polévka",
+        "Červená řepa, zelí, maso, smetana",
+        "V roce 2022 zapsalo UNESCO jeho přípravu na seznam [[dědictví|světová ochrana]]."
+      ],
+      "lat": 50.4501,
+      "lon": 30.5234,
+      "countryNum": "804",
+      "wikiCs": "Boršč",
+      "wikiEn": "Borscht",
+      "artType": "food"
+    },
+    {
+      "id": "food-sushi",
+      "category": "Asie",
+      "rows": [
+        "Suši",
+        "Japonsko",
+        "Asie",
+        "Hlavní chod",
+        "Octová rýže, ryba, řasa nori, wasabi",
+        "Původně vzniklo v Asii jako způsob [[konzervace|dlouhé uchování]] ryb v rýži."
+      ],
+      "lat": 35.6762,
+      "lon": 139.6503,
+      "countryNum": "392",
+      "wikiCs": "Suši",
+      "wikiEn": "Sushi",
+      "artType": "food"
+    },
+    {
+      "id": "food-ramen",
+      "category": "Asie",
+      "rows": [
+        "Rámen",
+        "Japonsko",
+        "Asie",
+        "Polévka",
+        "Pšeničné nudle, vývar, vejce, vepřové",
+        "V Japonsku je slušné nudle z horké misky nahlas [[srkat|pití se zvukem]]."
+      ],
+      "lat": 35.68,
+      "lon": 139.76,
+      "countryNum": "392",
+      "wikiCs": "Rámen",
+      "wikiEn": "Ramen",
+      "artType": "food"
+    },
+    {
+      "id": "food-tempura",
+      "category": "Asie",
+      "rows": [
+        "Tempura",
+        "Japonsko",
+        "Asie",
+        "Hlavní chod / předkrm",
+        "Krevety, zelenina, lehké těstíčko",
+        "Tuto techniku smažení přinesli do Japonska v 16. století [[Portugalci|evropští misionáři]]."
+      ],
+      "lat": 32.7503,
+      "lon": 129.8777,
+      "countryNum": "392",
+      "wikiCs": "Tempura",
+      "wikiEn": "Tempura",
+      "artType": "food"
+    },
+    {
+      "id": "food-gyoza",
+      "category": "Asie",
+      "rows": [
+        "Gjóza",
+        "Japonsko",
+        "Asie",
+        "Předkrm / street food",
+        "Těstové taštičky, vepřové, česnek, zelí",
+        "Nejčastěji se kombinuje smažení na pánvi s následným [[dušením v páře|tepelná úprava]]."
+      ],
+      "lat": 36.5551,
+      "lon": 139.8828,
+      "countryNum": "392",
+      "wikiCs": "",
+      "wikiEn": "Jiaozi",
+      "photoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Gyouza_%283316390842%29.jpg/960px-Gyouza_%283316390842%29.jpg",
+      "artType": "food"
+    },
+    {
+      "id": "food-mochi",
+      "category": "Asie",
+      "rows": [
+        "Moči",
+        "Japonsko",
+        "Asie",
+        "Dezert",
+        "Lepkavá rýže, cukr, fazolová pasta",
+        "Na Nový rok se lepivé koláčky tradičně tlučou dřevěnými palicemi v [[hmoždíři|dřevěná nádoba]]."
+      ],
+      "lat": 35.0116,
+      "lon": 135.7681,
+      "countryNum": "392",
+      "wikiCs": "Moči",
+      "wikiEn": "Mochi",
+      "artType": "food"
+    },
+    {
+      "id": "food-peking-duck",
+      "category": "Asie",
+      "rows": [
+        "Pekingská kachna",
+        "Čína",
+        "Asie",
+        "Hlavní chod",
+        "Pečená kachna, palačinky, švestková omáčka",
+        "Aby kůže dokonale křupala, před pečením se pod ni vhání [[vzduch|plyn]]."
+      ],
+      "lat": 39.9042,
+      "lon": 116.4074,
+      "countryNum": "156",
+      "wikiCs": "Pekingská_kachna",
+      "wikiEn": "Peking_duck",
+      "artType": "food"
+    },
+    {
+      "id": "food-dim-sum",
+      "category": "Asie",
+      "rows": [
+        "Dim sum",
+        "Čína",
+        "Asie",
+        "Předkrm / street food",
+        "Knedlíčky, maso, krevety, zelenina",
+        "Malé porce v bambusových košíčcích se tradičně jedí u pití [[čaje|horký nápoj]]."
+      ],
+      "lat": 22.3193,
+      "lon": 114.1694,
+      "countryNum": "156",
+      "wikiCs": "Dim_sum",
+      "wikiEn": "Dim_sum",
+      "artType": "food"
+    },
+    {
+      "id": "food-spring-rolls",
+      "category": "Asie",
+      "rows": [
+        "Jarní závitky",
+        "Čína",
+        "Asie",
+        "Předkrm / street food",
+        "Rýžový nebo pšeničný papír, zelenina",
+        "Název pochází z tradice pojídat je při oslavě [[čínského Nového roku|jarní svátek]]."
+      ],
+      "lat": 23.1291,
+      "lon": 113.2644,
+      "countryNum": "156",
+      "wikiCs": "Jarní_závitky",
+      "wikiEn": "Spring_roll",
+      "artType": "food"
+    },
+    {
+      "id": "food-kimchi",
+      "category": "Asie",
+      "rows": [
+        "Kimčchi",
+        "Jižní Korea",
+        "Asie",
+        "Příloha / předkrm",
+        "Pekingské zelí, chilli, česnek, zázvor",
+        "Dříve se hliněné nádoby s kvašenou zeleninou na zimu zahrabávaly do [[země|půda]]."
+      ],
+      "lat": 37.5665,
+      "lon": 126.978,
+      "countryNum": "410",
+      "wikiCs": "Kimčchi",
+      "wikiEn": "Kimchi",
+      "artType": "food"
+    },
+    {
+      "id": "food-bibimbap",
+      "category": "Asie",
+      "rows": [
+        "Bibimbap",
+        "Jižní Korea",
+        "Asie",
+        "Hlavní chod",
+        "Rýže, zelenina, hovězí, vejce, chilli pasta",
+        "Korejský název tohoto pokrmu znamená doslova [[míchaná rýže|překlad slova]]."
+      ],
+      "lat": 35.8242,
+      "lon": 127.148,
+      "countryNum": "410",
+      "wikiCs": "Bibimbap",
+      "wikiEn": "Bibimbap",
+      "artType": "food"
+    },
+    {
+      "id": "food-pho",
+      "category": "Asie",
+      "rows": [
+        "Polévka pho",
+        "Vietnam",
+        "Asie",
+        "Polévka",
+        "Rýžové nudle, hovězí vývar, bylinky",
+        "Základ voňavého vývaru se táhne i více než [[10|počet hodin]] hodin s kořením."
+      ],
+      "lat": 21.0285,
+      "lon": 105.8542,
+      "countryNum": "704",
+      "wikiCs": "Phở",
+      "wikiEn": "Pho",
+      "artType": "food"
+    },
+    {
+      "id": "food-banh-mi",
+      "category": "Asie",
+      "rows": [
+        "Bánh mì",
+        "Vietnam",
+        "Asie",
+        "Street food",
+        "Křupavá bageta, maso, nakládaná zelenina",
+        "Křupavé bílé pečivo vzniklo díky vlivu [[Francie|bývalá koloniální mocnost]] v Indočíně."
+      ],
+      "lat": 10.8231,
+      "lon": 106.6297,
+      "countryNum": "704",
+      "wikiCs": "Bánh_mì",
+      "wikiEn": "Bánh_mì",
+      "artType": "food"
+    },
+    {
+      "id": "food-pad-thai",
+      "category": "Asie",
+      "rows": [
+        "Pad thai",
+        "Thajsko",
+        "Asie",
+        "Hlavní chod / street food",
+        "Rýžové nudle, vejce, arašídy, limetka",
+        "Jídlo bylo ve 30. letech 20. století propagováno jako národní [[symbol|pokrm země]]."
+      ],
+      "lat": 13.7563,
+      "lon": 100.5018,
+      "countryNum": "764",
+      "wikiCs": "Pad_thai",
+      "wikiEn": "Pad_thai",
+      "artType": "food"
+    },
+    {
+      "id": "food-tom-yum",
+      "category": "Asie",
+      "rows": [
+        "Tom yum",
+        "Thajsko",
+        "Asie",
+        "Polévka",
+        "Krevety, citronová tráva, galangal, chilli",
+        "Typickou kyselo-pálivou chuť jí dodává šťáva z [[limetky|zelený citrus]] a bylinky."
+      ],
+      "lat": 13.72,
+      "lon": 100.52,
+      "countryNum": "764",
+      "wikiCs": "Tom_yum",
+      "wikiEn": "Tom_yum",
+      "artType": "food"
+    },
+    {
+      "id": "food-butter-chicken",
+      "category": "Asie",
+      "rows": [
+        "Butter chicken",
+        "Indie",
+        "Asie",
+        "Hlavní chod",
+        "Kuřecí maso, rajčata, máslo, smetana",
+        "Jemná omáčka vznikla v 50. letech v Dillí z masa pečeného v peci [[tandoor|hliněná pec]]."
+      ],
+      "lat": 28.6139,
+      "lon": 77.209,
+      "countryNum": "356",
+      "wikiCs": "Butter_chicken",
+      "wikiEn": "Butter_chicken",
+      "artType": "food"
+    },
+    {
+      "id": "food-biryani",
+      "category": "Asie",
+      "rows": [
+        "Birjání",
+        "Indie",
+        "Asie",
+        "Hlavní chod",
+        "Basmati rýže, maso, šafrán, koření",
+        "Tradičně se dusí pod pokličkou utěsněnou vrstvou [[těsta|pečivový uzávěr]], aby neunikla pára."
+      ],
+      "lat": 17.385,
+      "lon": 78.4867,
+      "countryNum": "356",
+      "wikiCs": "Birjání",
+      "wikiEn": "Biryani",
+      "artType": "food"
+    },
+    {
+      "id": "food-samosa",
+      "category": "Asie",
+      "rows": [
+        "Samosa",
+        "Indie",
+        "Asie",
+        "Street food / předkrm",
+        "Křupavé těsto, brambory, hrášek, koření",
+        "Smažené taštičky mívají nejčastěji tvar [[trojúhelníku|geometrický tvar]]."
+      ],
+      "lat": 26.9124,
+      "lon": 75.7873,
+      "countryNum": "356",
+      "wikiCs": "Samosa",
+      "wikiEn": "Samosa",
+      "artType": "food"
+    },
+    {
+      "id": "food-naan",
+      "category": "Asie",
+      "rows": [
+        "Naan",
+        "Indie",
+        "Asie",
+        "Pečivo / předkrm",
+        "Pšeničná mouka, jogurt, droždí, máslo",
+        "Placky se lepí přímo na rozpálenou vnitřní stěnu [[hliněné pece|tandoor]]."
+      ],
+      "lat": 28.65,
+      "lon": 77.23,
+      "countryNum": "356",
+      "wikiCs": "Naan",
+      "wikiEn": "Naan",
+      "artType": "food"
+    },
+    {
+      "id": "food-nasi-goreng",
+      "category": "Asie",
+      "rows": [
+        "Nasi goreng",
+        "Indonésie",
+        "Asie",
+        "Hlavní chod",
+        "Smažená rýže, vejce, sladká sójová omáčka",
+        "Tmavou karamelovou barvu dodává rýži hustá omáčka [[kecap manis|indonéská omáčka]]."
+      ],
+      "lat": -6.2088,
+      "lon": 106.8456,
+      "countryNum": "360",
+      "wikiCs": "Nasi_goreng",
+      "wikiEn": "Nasi_goreng",
+      "artType": "food"
+    },
+    {
+      "id": "food-satay",
+      "category": "Asie",
+      "rows": [
+        "Satay",
+        "Indonésie",
+        "Asie",
+        "Street food / předkrm",
+        "Grilované špízy, arašídová omáčka, rýže",
+        "Kousky masa se grilují na dřevěném uhlí a namáčí do omáčky z [[arašídů|buráky]]."
+      ],
+      "lat": -7.7956,
+      "lon": 110.3695,
+      "countryNum": "360",
+      "wikiCs": "Saté",
+      "wikiEn": "Satay",
+      "artType": "food"
+    },
+    {
+      "id": "food-khachapuri",
+      "category": "Asie",
+      "rows": [
+        "Chačapuri",
+        "Gruzie",
+        "Asie",
+        "Pečivo / hlavní chod",
+        "Kynuté těsto, slaný sýr, máslo, vejce",
+        "Verze z oblasti Adžárie má tvar [[lodičky|plavidlo]] se syrovým žloutkem uprostřed."
+      ],
+      "lat": 41.7151,
+      "lon": 44.8271,
+      "countryNum": "268",
+      "wikiCs": "Chačapuri",
+      "wikiEn": "Khachapuri",
+      "artType": "food"
+    },
+    {
+      "id": "food-plov",
+      "category": "Asie",
+      "rows": [
+        "Plov",
+        "Uzbekistán",
+        "Asie",
+        "Hlavní chod",
+        "Rýže, skopové maso, mrkev, cibule",
+        "Vaří se ve velkém litinovém kotli zvaném [[kazan|tradiční kotel]]."
+      ],
+      "lat": 41.2995,
+      "lon": 69.2401,
+      "countryNum": "860",
+      "wikiCs": "Pilaf",
+      "wikiEn": "Pilaf",
+      "artType": "food"
+    },
+    {
+      "id": "food-tacos",
+      "category": "Amerika",
+      "rows": [
+        "Tacos",
+        "Mexiko",
+        "Amerika",
+        "Street food",
+        "Kukuřičná tortilla, maso, salsa, koriandr",
+        "Svůj moderní pouliční název získalo podle [[horníků|práce ve stříbrných dolech]] v 18. století."
+      ],
+      "lat": 19.4326,
+      "lon": -99.1332,
+      "countryNum": "484",
+      "wikiCs": "Tacos",
+      "wikiEn": "Taco",
+      "artType": "food"
+    },
+    {
+      "id": "food-guacamole",
+      "category": "Amerika",
+      "rows": [
+        "Guacamole",
+        "Mexiko",
+        "Amerika",
+        "Předkrm / dip",
+        "Avokádo, limetka, cibule, rajče, sůl",
+        "Vzniklo už v době [[Aztéků|stará mexická říše]], kteří jej roztloukali v hmoždíři."
+      ],
+      "lat": 19.42,
+      "lon": -99.15,
+      "countryNum": "484",
+      "wikiCs": "Guacamole",
+      "wikiEn": "Guacamole",
+      "artType": "food"
+    },
+    {
+      "id": "food-burrito",
+      "category": "Amerika",
+      "rows": [
+        "Burrito",
+        "Mexiko",
+        "Amerika",
+        "Street food / hlavní chod",
+        "Pšeničná tortilla, rýže, fazole, maso",
+        "Název tohoto srolovaného pokrmu znamená ve španělštině [[oslík|malé zvíře]]."
+      ],
+      "lat": 31.6904,
+      "lon": -106.4245,
+      "countryNum": "484",
+      "wikiCs": "Burrito",
+      "wikiEn": "Burrito",
+      "artType": "food"
+    },
+    {
+      "id": "food-quesadilla",
+      "category": "Amerika",
+      "rows": [
+        "Quesadilla",
+        "Mexiko",
+        "Amerika",
+        "Street food / hlavní chod",
+        "Tortilla, rozpuštěný sýr, maso nebo fazole",
+        "Původně obsahuje španělské slovo queso, tedy [[sýr|mléčný výrobek]]."
+      ],
+      "lat": 19.45,
+      "lon": -99.12,
+      "countryNum": "484",
+      "wikiCs": "Quesadilla",
+      "wikiEn": "Quesadilla",
+      "artType": "food"
+    },
+    {
+      "id": "food-hamburger",
+      "category": "Amerika",
+      "rows": [
+        "Hamburger",
+        "USA",
+        "Amerika",
+        "Street food / hlavní chod",
+        "Hovězí placka, bulka, sýr, zelenina",
+        "Jméno převzal podle německého přístavního města [[Hamburk|město v Německu]]."
+      ],
+      "lat": 41.3083,
+      "lon": -72.9279,
+      "countryNum": "840",
+      "wikiCs": "Hamburger",
+      "wikiEn": "Hamburger",
+      "artType": "food"
+    },
+    {
+      "id": "food-hot-dog",
+      "category": "Amerika",
+      "rows": [
+        "Hot dog",
+        "USA",
+        "Amerika",
+        "Street food",
+        "Rohlík, párek, hořčice, kečup",
+        "Stal se neodmyslitelným symbolem amerických [[baseballových|sport s pálkou]] stadionů."
+      ],
+      "lat": 40.5755,
+      "lon": -73.9707,
+      "countryNum": "840",
+      "wikiCs": "Párek_v_rohlíku",
+      "wikiEn": "Hot_dog",
+      "artType": "food"
+    },
+    {
+      "id": "food-pancakes",
+      "category": "Amerika",
+      "rows": [
+        "Americké lívance",
+        "USA",
+        "Amerika",
+        "Dezert / snídaně",
+        "Mouka, vejce, mléko, prášek do pečiva",
+        "Klasickou polevou je sladký kanadský [[javorový sirup|míza stromu]] a máslo."
+      ],
+      "lat": 42.3601,
+      "lon": -71.0589,
+      "countryNum": "840",
+      "wikiCs": "Lívanec",
+      "wikiEn": "Pancake",
+      "artType": "food"
+    },
+    {
+      "id": "food-cheesecake",
+      "category": "Amerika",
+      "rows": [
+        "New York cheesecake",
+        "USA",
+        "Amerika",
+        "Dezert",
+        "Krémový sýr, sušenkový korpus, vejce",
+        "Americkou verzi proslavil v roce 1872 objev sýra [[Philadelphia|značka sýra]]."
+      ],
+      "lat": 40.7128,
+      "lon": -74.006,
+      "countryNum": "840",
+      "wikiCs": "Cheesecake",
+      "wikiEn": "Cheesecake",
+      "artType": "food"
+    },
+    {
+      "id": "food-donut",
+      "category": "Amerika",
+      "rows": [
+        "Donut",
+        "USA",
+        "Amerika",
+        "Dezert / pečivo",
+        "Smažené kynuté těsto, poleva, posypka",
+        "Typický otvor uprostřed umožňuje, aby se těsto při smažení [[rovnoměrně|ze všech stran]] propeklo."
+      ],
+      "lat": 40.75,
+      "lon": -73.99,
+      "countryNum": "840",
+      "wikiCs": "Donut",
+      "wikiEn": "Doughnut",
+      "artType": "food"
+    },
+    {
+      "id": "food-poutine",
+      "category": "Amerika",
+      "rows": [
+        "Poutine",
+        "Kanada",
+        "Amerika",
+        "Street food / hlavní chod",
+        "Hranolky, hnědá omáčka, čerstvý sýr",
+        "Pochází z frankofonní kanadské provincie [[Québec|provincie Kanady]]."
+      ],
+      "lat": 45.5017,
+      "lon": -73.5673,
+      "countryNum": "124",
+      "wikiCs": "Poutine",
+      "wikiEn": "Poutine",
+      "artType": "food"
+    },
+    {
+      "id": "food-empanada",
+      "category": "Amerika",
+      "rows": [
+        "Empanada",
+        "Argentina",
+        "Amerika",
+        "Street food / předkrm",
+        "Těsto, mleté hovězí, cibule, vejce",
+        "Její název vychází ze španělského slovesa znamenajícího [[obalit v těstě|pečení]]."
+      ],
+      "lat": -34.6037,
+      "lon": -58.3816,
+      "countryNum": "032",
+      "wikiCs": "Empanada",
+      "wikiEn": "Empanada",
+      "artType": "food"
+    },
+    {
+      "id": "food-ceviche",
+      "category": "Amerika",
+      "rows": [
+        "Ceviche",
+        "Peru",
+        "Amerika",
+        "Předkrm / hlavní chod",
+        "Syrová ryba, limetková šťáva, cibule, chilli",
+        "Kyselina z [[limetek|citrusová šťáva]] maso ryby bez vaření denaturuje."
+      ],
+      "lat": -12.0464,
+      "lon": -77.0428,
+      "countryNum": "604",
+      "wikiCs": "Ceviche",
+      "wikiEn": "Ceviche",
+      "artType": "food"
+    },
+    {
+      "id": "food-feijoada",
+      "category": "Amerika",
+      "rows": [
+        "Feijoada",
+        "Brazílie",
+        "Amerika",
+        "Hlavní chod",
+        "Černé fazole, vepřové maso, rýže, pomeranč",
+        "Tradičně se v Brazílii podává především ve středu a v [[sobotu|den víkendu]]."
+      ],
+      "lat": -22.9068,
+      "lon": -43.1729,
+      "countryNum": "076",
+      "wikiCs": "Feijoada",
+      "wikiEn": "Feijoada",
+      "artType": "food"
+    },
+    {
+      "id": "food-arepa",
+      "category": "Amerika",
+      "rows": [
+        "Arepa",
+        "Kolumbie / Venezuela",
+        "Amerika",
+        "Street food / pečivo",
+        "Předvařená kukuřičná mouka, voda, sůl, sýr",
+        "Kulaté placky jsou odjakživa přirozeně [[bezlepkové|neobsahují lepek]]."
+      ],
+      "lat": 4.711,
+      "lon": -74.0721,
+      "countryNum": "170",
+      "wikiCs": "Arepa",
+      "wikiEn": "Arepa",
+      "artType": "food"
+    },
+    {
+      "id": "food-hummus",
+      "category": "Blízký východ a Afrika",
+      "rows": [
+        "Hummus",
+        "Levanta / Blízký východ",
+        "Blízký východ a Afrika",
+        "Předkrm / pomazánka",
+        "Cizrna, sezamová pasta tahini, citron, česnek",
+        "Arabské slovo v názvu této krémové pomazánky znamená jednoduše [[cizrna|luštěnina]]."
+      ],
+      "lat": 33.8938,
+      "lon": 35.5018,
+      "countryNum": "422",
+      "wikiCs": "Hummus_(pokrm)",
+      "wikiEn": "Hummus",
+      "artType": "food"
+    },
+    {
+      "id": "food-falafel",
+      "category": "Blízký východ a Afrika",
+      "rows": [
+        "Falafel",
+        "Egypt / Blízký východ",
+        "Blízký východ a Afrika",
+        "Street food",
+        "Cizrna nebo boby, bylinky, česnek, koření",
+        "V původní egyptské verzi se smažené kuličky vyrábí ze sušených [[bobů|luštěnina]]."
+      ],
+      "lat": 30.0444,
+      "lon": 31.2357,
+      "countryNum": "818",
+      "wikiCs": "Falafel",
+      "wikiEn": "Falafel",
+      "artType": "food"
+    },
+    {
+      "id": "food-baklava",
+      "category": "Blízký východ a Afrika",
+      "rows": [
+        "Baklava",
+        "Turecko / Blízký východ",
+        "Blízký východ a Afrika",
+        "Dezert",
+        "Listové těsto filo, pistácie, medový sirup",
+        "Turecké město [[Gaziantep|město pistácií]] je proslulé nejlepší verzí tohoto dezertu."
+      ],
+      "lat": 37.0662,
+      "lon": 37.3833,
+      "countryNum": "792",
+      "wikiCs": "Baklava",
+      "wikiEn": "Baklava",
+      "artType": "food"
+    },
+    {
+      "id": "food-doner-kebab",
+      "category": "Blízký východ a Afrika",
+      "rows": [
+        "Döner kebab",
+        "Turecko",
+        "Blízký východ a Afrika",
+        "Street food",
+        "Grilované maso, pita chléb, zelenina, omáčka",
+        "Moderní podobu v chlebu do ruky proslavili turečtí imigranti v [[Berlíně|hlavní město Německa]]."
+      ],
+      "lat": 40.1885,
+      "lon": 29.061,
+      "countryNum": "792",
+      "wikiCs": "Döner_kebab",
+      "wikiEn": "Doner_kebab",
+      "artType": "food"
+    },
+    {
+      "id": "food-shakshuka",
+      "category": "Blízký východ a Afrika",
+      "rows": [
+        "Šakšuka",
+        "Tunisko / Blízký východ",
+        "Blízký východ a Afrika",
+        "Hlavní chod / snídaně",
+        "Vejce, rajčata, paprika, cibule, římský kmín",
+        "Název jídla v severoafrickém nářečí doslova znamená [[směs|něco promíchaného]]."
+      ],
+      "lat": 36.8065,
+      "lon": 10.1815,
+      "countryNum": "788",
+      "wikiCs": "Šakšuka",
+      "wikiEn": "Shakshouka",
+      "artType": "food"
+    },
+    {
+      "id": "food-tabbouleh",
+      "category": "Blízký východ a Afrika",
+      "rows": [
+        "Tabouleh",
+        "Libanon / Sýrie",
+        "Blízký východ a Afrika",
+        "Salát / předkrm",
+        "Petrželka, máta, rajčata, bulgur, citron",
+        "V autentické verzi tvoří naprostou většinu misky jemně nasekaná [[petržel|zelená bylina]]."
+      ],
+      "lat": 33.88,
+      "lon": 35.51,
+      "countryNum": "422",
+      "wikiCs": "Tabouleh",
+      "wikiEn": "Tabbouleh",
+      "artType": "food"
+    },
+    {
+      "id": "food-couscous",
+      "category": "Blízký východ a Afrika",
+      "rows": [
+        "Kuskus",
+        "Maroko / Maghreb",
+        "Blízký východ a Afrika",
+        "Hlavní chod",
+        "Pšeničná krupice, dušená zelenina, maso",
+        "Ačkoliv vypadá jako zrníčko, ve skutečnosti jde o drobnou [[těstovinu|druh potraviny]]."
+      ],
+      "lat": 31.6295,
+      "lon": -7.9811,
+      "countryNum": "504",
+      "wikiCs": "Kuskus",
+      "wikiEn": "Couscous",
+      "artType": "food"
+    },
+    {
+      "id": "food-tajine",
+      "category": "Blízký východ a Afrika",
+      "rows": [
+        "Tažín",
+        "Maroko",
+        "Blízký východ a Afrika",
+        "Hlavní chod",
+        "Kuřecí nebo jehněčí, olivy, citron, koření",
+        "Pokrm se pomalu dusí v nádobě s vysokou [[kuželovitou|tvar pokličky]] pokličkou."
+      ],
+      "lat": 34.0181,
+      "lon": -6.8326,
+      "countryNum": "504",
+      "wikiCs": "Tažín",
+      "wikiEn": "Tagine",
+      "artType": "food"
+    },
+    {
+      "id": "food-injera",
+      "category": "Blízký východ a Afrika",
+      "rows": [
+        "Indžera",
+        "Etiopie",
+        "Blízký východ a Afrika",
+        "Pečivo / hlavní chod",
+        "Mouka z obiloviny teff, voda, kvásek",
+        "Kyselá houbovitá placka slouží současně jako talíř i [[příbor|nástroj k jídlu]]."
+      ],
+      "lat": 8.9806,
+      "lon": 38.7578,
+      "countryNum": "231",
+      "wikiCs": "Indžera",
+      "wikiEn": "Injera",
+      "artType": "food"
+    },
+    {
+      "id": "food-jollof-rice",
+      "category": "Blízký východ a Afrika",
+      "rows": [
+        "Jollof rice",
+        "Nigérie / Ghana",
+        "Blízký východ a Afrika",
+        "Hlavní chod",
+        "Rýže, rajčata, paprika, cibule, koření",
+        "Mezi Nigérií a Ghanou panuje přátelské soupeření zvané [[rýžová válka|kulinářský souboj]]."
+      ],
+      "lat": 6.5244,
+      "lon": 3.3792,
+      "countryNum": "566",
+      "wikiCs": "Jollof_rice",
+      "wikiEn": "Jollof_rice",
+      "artType": "food"
+    }
+  ]
+}

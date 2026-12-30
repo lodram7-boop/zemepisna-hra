@@ -1,0 +1,1316 @@
+{
+  "version": 1,
+  "id": "world-cities",
+  "shortName": "Města",
+  "fullName": "Světová města",
+  "icon": "🏙️",
+  "mapType": "world",
+  "categoryLabel": "Kontinent",
+  "secondaryLabel": "Stát",
+  "fields": [
+    { "key": "name", "icon": "pin", "label": "Název města", "diceLabel": "Město" },
+    { "key": "country", "icon": "country", "label": "Stát", "diceLabel": "Stát" },
+    { "key": "continent", "icon": "continent", "label": "Kontinent", "diceLabel": "Kontinent" },
+    { "key": "location", "icon": "region", "label": "Poloha v zemi", "diceLabel": "Slepá mapa", "blindMapMode": "country" },
+    { "key": "pop", "icon": "elevation", "label": "Obyvatelé města (±20 %)", "diceLabel": "Obyvatelé města (±20 %)", "tolerance": true },
+    { "key": "fact", "icon": "landmarkStar", "label": "Doplň tajný fakt", "diceLabel": "Tajný fakt", "cloze": true }
+  ],
+  "cards": [
+    {
+      "id": "city-prague",
+      "category": "Evropa",
+      "rows": [
+        "Praha",
+        "Česko",
+        "Evropa",
+        "Střed Čech",
+        "1 384 000 obyv.",
+        "Historickým centrem města protéká řeka [[Vltava|nejdelší řeka ČR]]."
+      ],
+      "lat": 50.0755,
+      "lon": 14.4378,
+      "countryNum": "203",
+      "wikiCs": "Praha",
+      "wikiEn": "Prague",
+      "artType": "city"
+    },
+    {
+      "id": "city-paris",
+      "category": "Evropa",
+      "rows": [
+        "Paříž",
+        "Francie",
+        "Evropa",
+        "Sever země",
+        "2 103 000 obyv.",
+        "Proslavila ji věž postavená pro výstavu v roce [[1889|konec 19. století]]."
+      ],
+      "lat": 48.8566,
+      "lon": 2.3522,
+      "countryNum": "250",
+      "wikiCs": "Paříž",
+      "wikiEn": "Paris",
+      "artType": "city"
+    },
+    {
+      "id": "city-london",
+      "category": "Evropa",
+      "rows": [
+        "Londýn",
+        "Spojené království",
+        "Evropa",
+        "Jihovýchod Anglie",
+        "8 900 000 obyv.",
+        "Metro zde vyjelo poprvé na světě už v roce [[1863|19. století]]."
+      ],
+      "lat": 51.5074,
+      "lon": -0.1278,
+      "countryNum": "826",
+      "wikiCs": "Londýn",
+      "wikiEn": "London",
+      "artType": "city"
+    },
+    {
+      "id": "city-rome",
+      "category": "Evropa",
+      "rows": [
+        "Řím",
+        "Itálie",
+        "Evropa",
+        "Střed Apeninského poloostrova",
+        "2 750 000 obyv.",
+        "Uvnitř města leží samostatný městský stát [[Vatikán|sídlo papeže]]."
+      ],
+      "lat": 41.9028,
+      "lon": 12.4964,
+      "countryNum": "380",
+      "wikiCs": "Řím",
+      "wikiEn": "Rome",
+      "artType": "city"
+    },
+    {
+      "id": "city-venice",
+      "category": "Evropa",
+      "rows": [
+        "Benátky",
+        "Itálie",
+        "Evropa",
+        "Severovýchodní laguna",
+        "250 000 obyv.",
+        "Celé historické centrum stojí na více než stu [[ostrovech|kusy souše ve vodě]]."
+      ],
+      "lat": 45.4408,
+      "lon": 12.3155,
+      "countryNum": "380",
+      "wikiCs": "Benátky",
+      "wikiEn": "Venice",
+      "artType": "city"
+    },
+    {
+      "id": "city-florence",
+      "category": "Evropa",
+      "rows": [
+        "Florencie",
+        "Itálie",
+        "Evropa",
+        "Toskánsko, severní střed",
+        "362 000 obyv.",
+        "Slavný most Ponte Vecchio lemují obchůdky [[zlatníků|šperkaři]]."
+      ],
+      "lat": 43.7696,
+      "lon": 11.2558,
+      "countryNum": "380",
+      "wikiCs": "Santa_Maria_del_Fiore",
+      "wikiEn": "Florence_Cathedral",
+      "artType": "city"
+    },
+    {
+      "id": "city-berlin",
+      "category": "Evropa",
+      "rows": [
+        "Berlín",
+        "Německo",
+        "Evropa",
+        "Severovýchod země",
+        "3 780 000 obyv.",
+        "Město bývalo až do roku [[1989|konec studené války]] rozděleno zdí."
+      ],
+      "lat": 52.52,
+      "lon": 13.405,
+      "countryNum": "276",
+      "wikiCs": "Berlín",
+      "wikiEn": "Berlin",
+      "artType": "city"
+    },
+    {
+      "id": "city-munich",
+      "category": "Evropa",
+      "rows": [
+        "Mnichov",
+        "Německo",
+        "Evropa",
+        "Jih země, Bavorsko",
+        "1 510 000 obyv.",
+        "Každý podzim se tu koná největší pivní slavnost [[Oktoberfest|slavnost piva]]."
+      ],
+      "lat": 48.1351,
+      "lon": 11.582,
+      "countryNum": "276",
+      "wikiCs": "Mnichov",
+      "wikiEn": "Munich",
+      "artType": "city"
+    },
+    {
+      "id": "city-vienna",
+      "category": "Evropa",
+      "rows": [
+        "Vídeň",
+        "Rakousko",
+        "Evropa",
+        "Východ země",
+        "2 005 000 obyv.",
+        "Centrum protíná mohutný evropský veletok [[Dunaj|řeka v 10 zemích]]."
+      ],
+      "lat": 48.2082,
+      "lon": 16.3738,
+      "countryNum": "040",
+      "wikiCs": "Vídeň",
+      "wikiEn": "Vienna",
+      "artType": "city"
+    },
+    {
+      "id": "city-madrid",
+      "category": "Evropa",
+      "rows": [
+        "Madrid",
+        "Španělsko",
+        "Evropa",
+        "Geografický střed země",
+        "3 330 000 obyv.",
+        "Patří k nejvýše položeným hlavním městům [[Evropy|náš světadíl]]."
+      ],
+      "lat": 40.4168,
+      "lon": -3.7038,
+      "countryNum": "724",
+      "wikiCs": "Madrid",
+      "wikiEn": "Madrid",
+      "artType": "city"
+    },
+    {
+      "id": "city-barcelona",
+      "category": "Evropa",
+      "rows": [
+        "Barcelona",
+        "Španělsko",
+        "Evropa",
+        "Severovýchodní pobřeží",
+        "1 660 000 obyv.",
+        "Ikonický chrám Sagrada Família navrhl architekt [[Antoni Gaudí|katalánský tvůrce]]."
+      ],
+      "lat": 41.3874,
+      "lon": 2.1686,
+      "countryNum": "724",
+      "wikiCs": "Barcelona",
+      "wikiEn": "Barcelona",
+      "artType": "city"
+    },
+    {
+      "id": "city-lisbon",
+      "category": "Evropa",
+      "rows": [
+        "Lisabon",
+        "Portugalsko",
+        "Evropa",
+        "Západní pobřeží",
+        "545 000 obyv.",
+        "Proslulou kopcovitou čtvrtí jezdí historická tramvaj číslo [[28|dvouciferné číslo]]."
+      ],
+      "lat": 38.7223,
+      "lon": -9.1393,
+      "countryNum": "620",
+      "wikiCs": "Lisabon",
+      "wikiEn": "Lisbon",
+      "artType": "city"
+    },
+    {
+      "id": "city-amsterdam",
+      "category": "Evropa",
+      "rows": [
+        "Amsterdam",
+        "Nizozemsko",
+        "Evropa",
+        "Západ země",
+        "930 000 obyv.",
+        "V centru má údajně více jízdních [[kol|jednostopá doprava]] než obyvatel."
+      ],
+      "lat": 52.3676,
+      "lon": 4.9041,
+      "countryNum": "528",
+      "wikiCs": "Amsterdam",
+      "wikiEn": "Amsterdam",
+      "artType": "city"
+    },
+    {
+      "id": "city-brussels",
+      "category": "Evropa",
+      "rows": [
+        "Brusel",
+        "Belgie",
+        "Evropa",
+        "Střed země",
+        "1 240 000 obyv.",
+        "Sídlí tu většina institucí [[Evropské unie|společenství 27 států]] i NATO."
+      ],
+      "lat": 50.8503,
+      "lon": 4.3517,
+      "countryNum": "056",
+      "wikiCs": "Brusel",
+      "wikiEn": "Brussels",
+      "artType": "city"
+    },
+    {
+      "id": "city-zurich",
+      "category": "Evropa",
+      "rows": [
+        "Curych",
+        "Švýcarsko",
+        "Evropa",
+        "Sever země u jezera",
+        "434 000 obyv.",
+        "Město leží na břehu stejnojmenného jezera a řeky [[Limmat|místní řeka]]."
+      ],
+      "lat": 47.3769,
+      "lon": 8.5417,
+      "countryNum": "756",
+      "wikiCs": "Curych",
+      "wikiEn": "Zurich",
+      "artType": "city"
+    },
+    {
+      "id": "city-athens",
+      "category": "Evropa",
+      "rows": [
+        "Athény",
+        "Řecko",
+        "Evropa",
+        "Jihovýchod pevniny",
+        "643 000 obyv.",
+        "Nad městem se tyčí starověká Akropole s chrámem [[Parthenón|chrám bohyně Athény]]."
+      ],
+      "lat": 37.9838,
+      "lon": 23.7275,
+      "countryNum": "300",
+      "wikiCs": "Athény",
+      "wikiEn": "Athens",
+      "artType": "city"
+    },
+    {
+      "id": "city-budapest",
+      "category": "Evropa",
+      "rows": [
+        "Budapešť",
+        "Maďarsko",
+        "Evropa",
+        "Severní střed země",
+        "1 670 000 obyv.",
+        "Vzniklo v roce 1873 sloučením tří částí na obou březích [[Dunaje|evropský veletok]]."
+      ],
+      "lat": 47.4979,
+      "lon": 19.0402,
+      "countryNum": "348",
+      "wikiCs": "Budapešť",
+      "wikiEn": "Budapest",
+      "artType": "city"
+    },
+    {
+      "id": "city-warsaw",
+      "category": "Evropa",
+      "rows": [
+        "Varšava",
+        "Polsko",
+        "Evropa",
+        "Středovýchod země",
+        "1 860 000 obyv.",
+        "Zničené Staré Město bylo po válce věrně znovu [[postaveno|rekonstruováno]]."
+      ],
+      "lat": 52.2297,
+      "lon": 21.0122,
+      "countryNum": "616",
+      "wikiCs": "Varšava",
+      "wikiEn": "Warsaw",
+      "artType": "city"
+    },
+    {
+      "id": "city-krakow",
+      "category": "Evropa",
+      "rows": [
+        "Krakov",
+        "Polsko",
+        "Evropa",
+        "Jih země",
+        "804 000 obyv.",
+        "Pod hradem Wawel leží podle legendy jeskyně ohnivého [[draka|bájný tvor]]."
+      ],
+      "lat": 50.0647,
+      "lon": 19.945,
+      "countryNum": "616",
+      "wikiCs": "Krakov",
+      "wikiEn": "Kraków",
+      "artType": "city"
+    },
+    {
+      "id": "city-stockholm",
+      "category": "Evropa",
+      "rows": [
+        "Stockholm",
+        "Švédsko",
+        "Evropa",
+        "Východní pobřeží",
+        "988 000 obyv.",
+        "Zástavba se rozkládá celkem na [[14|počet]] ostrovech propojených mosty."
+      ],
+      "lat": 59.3293,
+      "lon": 18.0686,
+      "countryNum": "752",
+      "wikiCs": "Stockholm",
+      "wikiEn": "Stockholm",
+      "artType": "city"
+    },
+    {
+      "id": "city-copenhagen",
+      "category": "Evropa",
+      "rows": [
+        "Kodaň",
+        "Dánsko",
+        "Evropa",
+        "Východ ostrova Sjælland",
+        "660 000 obyv.",
+        "Na nábřeží sedí slavná bronzová socha [[Malé mořské víly|postava z pohádky]]."
+      ],
+      "lat": 55.6761,
+      "lon": 12.5683,
+      "countryNum": "208",
+      "wikiCs": "Kodaň",
+      "wikiEn": "Copenhagen",
+      "artType": "city"
+    },
+    {
+      "id": "city-dublin",
+      "category": "Evropa",
+      "rows": [
+        "Dublin",
+        "Irsko",
+        "Evropa",
+        "Východní pobřeží",
+        "593 000 obyv.",
+        "Středem města protéká řeka Liffey a stojí tu slavný pivovar [[Guinness|černé pivo]]."
+      ],
+      "lat": 53.3498,
+      "lon": -6.2603,
+      "countryNum": "372",
+      "wikiCs": "Dublin",
+      "wikiEn": "Dublin",
+      "artType": "city"
+    },
+    {
+      "id": "city-edinburgh",
+      "category": "Evropa",
+      "rows": [
+        "Edinburgh",
+        "Spojené království",
+        "Evropa",
+        "Východní pobřeží Skotska",
+        "512 000 obyv.",
+        "Hradní pevnost stojí přímo na vrcholu dávné [[sopky|vyhaslý vulkán]]."
+      ],
+      "lat": 55.9533,
+      "lon": -3.1883,
+      "countryNum": "826",
+      "wikiCs": "Edinburgh",
+      "wikiEn": "Edinburgh",
+      "artType": "city"
+    },
+    {
+      "id": "city-reykjavik",
+      "category": "Evropa",
+      "rows": [
+        "Reykjavík",
+        "Island",
+        "Evropa",
+        "Jihozápadní pobřeží",
+        "139 000 obyv.",
+        "Jde o nejsevernější hlavní město samostatného [[státu|suverénní země]] světa."
+      ],
+      "lat": 64.1466,
+      "lon": -21.9426,
+      "countryNum": "352",
+      "wikiCs": "Reykjavík",
+      "wikiEn": "Reykjavík",
+      "artType": "city"
+    },
+    {
+      "id": "city-tokyo",
+      "category": "Asie",
+      "rows": [
+        "Tokio",
+        "Japonsko",
+        "Asie",
+        "Východ ostrova Honšú",
+        "14 090 000 obyv.",
+        "Původně se město až do roku 1868 jmenovalo [[Edo|historický název]]."
+      ],
+      "lat": 35.6762,
+      "lon": 139.6503,
+      "countryNum": "392",
+      "wikiCs": "Tokio",
+      "wikiEn": "Tokyo",
+      "artType": "city"
+    },
+    {
+      "id": "city-kyoto",
+      "category": "Asie",
+      "rows": [
+        "Kjóto",
+        "Japonsko",
+        "Asie",
+        "Středozápad Honšú",
+        "1 440 000 obyv.",
+        "Více než tisíc let sloužilo jako císařské [[hlavní město|sídlo panovníka]]."
+      ],
+      "lat": 35.0116,
+      "lon": 135.7681,
+      "countryNum": "392",
+      "wikiCs": "Kjóto",
+      "wikiEn": "Kyoto",
+      "artType": "city"
+    },
+    {
+      "id": "city-osaka",
+      "category": "Asie",
+      "rows": [
+        "Ósaka",
+        "Japonsko",
+        "Asie",
+        "Západní pobřeží Honšú",
+        "2 760 000 obyv.",
+        "Přezdívá se mu kuchyně země a leží u stejnojmenného [[zálivu|mořský záliv]]."
+      ],
+      "lat": 34.6937,
+      "lon": 135.5023,
+      "countryNum": "392",
+      "wikiCs": "Ósaka",
+      "wikiEn": "Osaka",
+      "artType": "city"
+    },
+    {
+      "id": "city-beijing",
+      "category": "Asie",
+      "rows": [
+        "Peking",
+        "Čína",
+        "Asie",
+        "Severovýchod země",
+        "21 850 000 obyv.",
+        "V samém centru stojí rozlehlý císařský komplex [[Zakázané město|bývalý palác]]."
+      ],
+      "lat": 39.9042,
+      "lon": 116.4074,
+      "countryNum": "156",
+      "wikiCs": "Peking",
+      "wikiEn": "Beijing",
+      "artType": "city"
+    },
+    {
+      "id": "city-shanghai",
+      "category": "Asie",
+      "rows": [
+        "Šanghaj",
+        "Čína",
+        "Asie",
+        "Východní pobřeží",
+        "24 870 000 obyv.",
+        "Město má nejvytíženější kontejnerový [[přístav|místo pro lodě]] na světě."
+      ],
+      "lat": 31.2304,
+      "lon": 121.4737,
+      "countryNum": "156",
+      "wikiCs": "Šanghaj",
+      "wikiEn": "Shanghai",
+      "artType": "city"
+    },
+    {
+      "id": "city-hong-kong",
+      "category": "Asie",
+      "rows": [
+        "Hongkong",
+        "Čína",
+        "Asie",
+        "Jihovýchodní pobřeží",
+        "7 500 000 obyv.",
+        "Až do roku [[1997|konec 20. století]] byl pod správou Spojeného království."
+      ],
+      "lat": 22.3193,
+      "lon": 114.1694,
+      "countryNum": "156",
+      "wikiCs": "Hongkong",
+      "wikiEn": "Hong_Kong",
+      "artType": "city"
+    },
+    {
+      "id": "city-seoul",
+      "category": "Asie",
+      "rows": [
+        "Soul",
+        "Jižní Korea",
+        "Asie",
+        "Severozápad země",
+        "9 400 000 obyv.",
+        "Rozlehlou metropoli dělí na severní a jižní část řeka [[Han|hlavní řeka]]."
+      ],
+      "lat": 37.5665,
+      "lon": 126.978,
+      "countryNum": "410",
+      "wikiCs": "Soul",
+      "wikiEn": "Seoul",
+      "artType": "city"
+    },
+    {
+      "id": "city-bangkok",
+      "category": "Asie",
+      "rows": [
+        "Bangkok",
+        "Thajsko",
+        "Asie",
+        "Jih centrální části",
+        "10 800 000 obyv.",
+        "Jeho oficiální název je [[nejdelším|světový rekord]] názvem města na světě."
+      ],
+      "lat": 13.7563,
+      "lon": 100.5018,
+      "countryNum": "764",
+      "wikiCs": "Bangkok",
+      "wikiEn": "Bangkok",
+      "artType": "city"
+    },
+    {
+      "id": "city-mumbai",
+      "category": "Asie",
+      "rows": [
+        "Bombaj",
+        "Indie",
+        "Asie",
+        "Západní pobřeží",
+        "12 440 000 obyv.",
+        "Sídlí zde proslulý indický filmový průmysl zvaný [[Bollywood|indický Hollywood]]."
+      ],
+      "lat": 19.076,
+      "lon": 72.8777,
+      "countryNum": "356",
+      "wikiCs": "Bombaj",
+      "wikiEn": "Mumbai",
+      "artType": "city"
+    },
+    {
+      "id": "city-new-delhi",
+      "category": "Asie",
+      "rows": [
+        "Nové Dillí",
+        "Indie",
+        "Asie",
+        "Sever země",
+        "16 790 000 obyv.",
+        "Vzniklo na počátku 20. století jako nová [[metropole|hlavní město]] Britské Indie."
+      ],
+      "lat": 28.6139,
+      "lon": 77.209,
+      "countryNum": "356",
+      "wikiCs": "India_Gate",
+      "wikiEn": "India_Gate",
+      "artType": "city"
+    },
+    {
+      "id": "city-jaipur",
+      "category": "Asie",
+      "rows": [
+        "Džajpur",
+        "Indie",
+        "Asie",
+        "Severozápad, Rádžasthán",
+        "3 070 000 obyv.",
+        "Kvůli jednotné barvě fasád historického centra se mu říká [[Růžové město|barevná přezdívka]]."
+      ],
+      "lat": 26.9124,
+      "lon": 75.7873,
+      "countryNum": "356",
+      "wikiCs": "Hawa_Mahal",
+      "wikiEn": "Jaipur",
+      "artType": "city"
+    },
+    {
+      "id": "city-dubai",
+      "category": "Asie",
+      "rows": [
+        "Dubaj",
+        "Spojené arabské emiráty",
+        "Asie",
+        "Severovýchodní pobřeží",
+        "3 650 000 obyv.",
+        "Stojí zde nejvyšší mrakodrap světa zvaný [[Burdž Chalífa|828 metrů vysoký]]."
+      ],
+      "lat": 25.2048,
+      "lon": 55.2708,
+      "countryNum": "784",
+      "wikiCs": "Dubaj",
+      "wikiEn": "Dubai",
+      "artType": "city"
+    },
+    {
+      "id": "city-istanbul",
+      "category": "Asie",
+      "rows": [
+        "Istanbul",
+        "Turecko",
+        "Evropa / Asie",
+        "Severozápad u průlivu",
+        "15 650 000 obyv.",
+        "Jako jediné velkoměsto leží na dvou kontinentech oddělených úžinou [[Bospor|mořský průliv]]."
+      ],
+      "lat": 41.0082,
+      "lon": 28.9784,
+      "countryNum": "792",
+      "wikiCs": "Istanbul",
+      "wikiEn": "Istanbul",
+      "artType": "city"
+    },
+    {
+      "id": "city-jerusalem",
+      "category": "Asie",
+      "rows": [
+        "Jeruzalém",
+        "Izrael",
+        "Asie",
+        "Východní vnitrozemí",
+        "980 000 obyv.",
+        "Je posvátným městem hned tří velkých světových [[náboženství|víry světa]]."
+      ],
+      "lat": 31.7683,
+      "lon": 35.2137,
+      "countryNum": "376",
+      "wikiCs": "Jeruzalém",
+      "wikiEn": "Jerusalem",
+      "artType": "city"
+    },
+    {
+      "id": "city-kuala-lumpur",
+      "category": "Asie",
+      "rows": [
+        "Kuala Lumpur",
+        "Malajsie",
+        "Asie",
+        "Západ poloostrova",
+        "2 000 000 obyv.",
+        "Dominantou města jsou dvojčata mrakodrapů [[Petronas Towers|slavné věže]]."
+      ],
+      "lat": 3.139,
+      "lon": 101.6869,
+      "countryNum": "458",
+      "wikiCs": "Kuala_Lumpur",
+      "wikiEn": "Kuala_Lumpur",
+      "artType": "city"
+    },
+    {
+      "id": "city-hanoi",
+      "category": "Asie",
+      "rows": [
+        "Hanoj",
+        "Vietnam",
+        "Asie",
+        "Sever země",
+        "8 500 000 obyv.",
+        "Město leží na břehu [[Rudé řeky|řeka s červenou vodou]] nedaleko zátoky Ha Long."
+      ],
+      "lat": 21.0285,
+      "lon": 105.8542,
+      "countryNum": "704",
+      "wikiCs": "Hanoj",
+      "wikiEn": "Hanoi",
+      "artType": "city"
+    },
+    {
+      "id": "city-kathmandu",
+      "category": "Asie",
+      "rows": [
+        "Káthmándú",
+        "Nepál",
+        "Asie",
+        "Střed země, Himálaj",
+        "862 000 obyv.",
+        "Metropole leží ve vysokém údolí v nadmořské výšce asi [[1 400|číslo v metrech]] metrů."
+      ],
+      "lat": 27.7172,
+      "lon": 85.324,
+      "countryNum": "524",
+      "wikiCs": "Káthmándú",
+      "wikiEn": "Kathmandu",
+      "artType": "city"
+    },
+    {
+      "id": "city-taipei",
+      "category": "Asie",
+      "rows": [
+        "Tchaj-pej",
+        "Tchaj-wan",
+        "Asie",
+        "Sever ostrova",
+        "2 500 000 obyv.",
+        "Až do roku 2010 tu stál nejvyšší mrakodrap světa [[Taipei 101|věž se 101 patry]]."
+      ],
+      "lat": 25.033,
+      "lon": 121.5654,
+      "countryNum": "158",
+      "wikiCs": "Tchaj-pej_101",
+      "wikiEn": "Taipei",
+      "artType": "city"
+    },
+    {
+      "id": "city-new-york",
+      "category": "Severní Amerika",
+      "rows": [
+        "New York",
+        "USA",
+        "Severní Amerika",
+        "Severovýchodní pobřeží",
+        "8 258 000 obyv.",
+        "Velkoměsto tvoří pět částí a přezdívá se mu [[Velké jablko|ovocná přezdívka]]."
+      ],
+      "lat": 40.7128,
+      "lon": -74.006,
+      "countryNum": "840",
+      "wikiCs": "New_York",
+      "wikiEn": "New_York_City",
+      "artType": "city"
+    },
+    {
+      "id": "city-san-francisco",
+      "category": "Severní Amerika",
+      "rows": [
+        "San Francisco",
+        "USA",
+        "Severní Amerika",
+        "Západní pobřeží, Kalifornie",
+        "808 000 obyv.",
+        "Úžinu překlenuje ikonický červenooranžový most [[Golden Gate|zlatá brána]]."
+      ],
+      "lat": 37.7749,
+      "lon": -122.4194,
+      "countryNum": "840",
+      "wikiCs": "San_Francisco",
+      "wikiEn": "San_Francisco",
+      "artType": "city"
+    },
+    {
+      "id": "city-los-angeles",
+      "category": "Severní Amerika",
+      "rows": [
+        "Los Angeles",
+        "USA",
+        "Severní Amerika",
+        "Jihozápadní pobřeží",
+        "3 820 000 obyv.",
+        "Ve čtvrti [[Hollywood|centrum filmu]] vzniká většina amerických velkofilmů."
+      ],
+      "lat": 34.0522,
+      "lon": -118.2437,
+      "countryNum": "840",
+      "wikiCs": "Los_Angeles",
+      "wikiEn": "Los_Angeles",
+      "artType": "city"
+    },
+    {
+      "id": "city-chicago",
+      "category": "Severní Amerika",
+      "rows": [
+        "Chicago",
+        "USA",
+        "Severní Amerika",
+        "Středozápad u jezera",
+        "2 664 000 obyv.",
+        "Leží na břehu [[Michiganského jezera|jedno z Velkých jezer]] a vznikl tu mrakodrap."
+      ],
+      "lat": 41.8781,
+      "lon": -87.6298,
+      "countryNum": "840",
+      "wikiCs": "Chicago",
+      "wikiEn": "Chicago",
+      "artType": "city"
+    },
+    {
+      "id": "city-washington",
+      "category": "Severní Amerika",
+      "rows": [
+        "Washington, D.C.",
+        "USA",
+        "Severní Amerika",
+        "Východ země",
+        "679 000 obyv.",
+        "Prezident Spojených států sídlí v budově zvané [[Bílý dům|slavné sídlo]]."
+      ],
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "countryNum": "840",
+      "wikiCs": "Kapitol_Spojených_států_amerických",
+      "wikiEn": "United_States_Capitol",
+      "artType": "city"
+    },
+    {
+      "id": "city-las-vegas",
+      "category": "Severní Amerika",
+      "rows": [
+        "Las Vegas",
+        "USA",
+        "Severní Amerika",
+        "Jihozápad, Nevada",
+        "660 000 obyv.",
+        "Světově známé město kasin vyrostlo uprostřed [[Mohavské pouště|suchá oblast]]."
+      ],
+      "lat": 36.1699,
+      "lon": -115.1398,
+      "countryNum": "840",
+      "wikiCs": "Las_Vegas",
+      "wikiEn": "Las_Vegas",
+      "artType": "city"
+    },
+    {
+      "id": "city-miami",
+      "category": "Severní Amerika",
+      "rows": [
+        "Miami",
+        "USA",
+        "Severní Amerika",
+        "Jihovýchod, Florida",
+        "455 000 obyv.",
+        "Velká část obyvatel zde mluví doma především [[španělsky|jazyk z Kuby]]."
+      ],
+      "lat": 25.7617,
+      "lon": -80.1918,
+      "countryNum": "840",
+      "wikiCs": "Miami",
+      "wikiEn": "Miami",
+      "artType": "city"
+    },
+    {
+      "id": "city-toronto",
+      "category": "Severní Amerika",
+      "rows": [
+        "Toronto",
+        "Kanada",
+        "Severní Amerika",
+        "Jihovýchod u jezera",
+        "2 930 000 obyv.",
+        "Nad jezerem Ontario ční 553 metrů vysoká věž [[CN Tower|slavná rozhledna]]."
+      ],
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "countryNum": "124",
+      "wikiCs": "Toronto",
+      "wikiEn": "Toronto",
+      "artType": "city"
+    },
+    {
+      "id": "city-vancouver",
+      "category": "Severní Amerika",
+      "rows": [
+        "Vancouver",
+        "Kanada",
+        "Severní Amerika",
+        "Jihozápadní pobřeží",
+        "662 000 obyv.",
+        "Město hostilo v roce [[2010|začátek dekády]] zimní olympijské hry."
+      ],
+      "lat": 49.2827,
+      "lon": -123.1207,
+      "countryNum": "124",
+      "wikiCs": "Vancouver",
+      "wikiEn": "Vancouver",
+      "artType": "city"
+    },
+    {
+      "id": "city-montreal",
+      "category": "Severní Amerika",
+      "rows": [
+        "Montréal",
+        "Kanada",
+        "Severní Amerika",
+        "Východ, Québec",
+        "1 760 000 obyv.",
+        "Po Paříži jde o největší město, kde se mluví [[francouzsky|úřední jazyk Québecu]]."
+      ],
+      "lat": 45.5017,
+      "lon": -73.5673,
+      "countryNum": "124",
+      "wikiCs": "Montréal",
+      "wikiEn": "Montreal",
+      "artType": "city"
+    },
+    {
+      "id": "city-mexico-city",
+      "category": "Severní Amerika",
+      "rows": [
+        "Ciudad de México",
+        "Mexiko",
+        "Severní Amerika",
+        "Střed země",
+        "9 210 000 obyv.",
+        "Vyrostlo na troskách aztéckého města [[Tenochtitlán|sídlo Aztéků]] uprostřed jezera."
+      ],
+      "lat": 19.4326,
+      "lon": -99.1332,
+      "countryNum": "484",
+      "wikiCs": "Ciudad_de_México",
+      "wikiEn": "Mexico_City",
+      "artType": "city"
+    },
+    {
+      "id": "city-havana",
+      "category": "Severní Amerika",
+      "rows": [
+        "Havana",
+        "Kuba",
+        "Severní Amerika",
+        "Severozápadní pobřeží",
+        "2 130 000 obyv.",
+        "Jejími ulicemi dodnes jezdí tisíce amerických [[veteránů|historická auta]] z 50. let."
+      ],
+      "lat": 23.1136,
+      "lon": -82.3666,
+      "countryNum": "192",
+      "wikiCs": "Havana",
+      "wikiEn": "Havana",
+      "artType": "city"
+    },
+    {
+      "id": "city-rio-de-janeiro",
+      "category": "Jižní Amerika",
+      "rows": [
+        "Rio de Janeiro",
+        "Brazílie",
+        "Jižní Amerika",
+        "Jihovýchodní pobřeží",
+        "6 211 000 obyv.",
+        "Nad městem se tyčí slavná socha [[Krista Spasitele|38 metrů vysoká]]."
+      ],
+      "lat": -22.9068,
+      "lon": -43.1729,
+      "countryNum": "076",
+      "wikiCs": "Rio_de_Janeiro",
+      "wikiEn": "Rio_de_Janeiro",
+      "artType": "city"
+    },
+    {
+      "id": "city-sao-paulo",
+      "category": "Jižní Amerika",
+      "rows": [
+        "São Paulo",
+        "Brazílie",
+        "Jižní Amerika",
+        "Jihovýchod země",
+        "11 450 000 obyv.",
+        "Je to nejlidnatější město celé [[jižní polokoule|polovina Země]]."
+      ],
+      "lat": -23.5505,
+      "lon": -46.6333,
+      "countryNum": "076",
+      "wikiCs": "São_Paulo",
+      "wikiEn": "São_Paulo",
+      "artType": "city"
+    },
+    {
+      "id": "city-buenos-aires",
+      "category": "Jižní Amerika",
+      "rows": [
+        "Buenos Aires",
+        "Argentina",
+        "Jižní Amerika",
+        "Východní pobřeží",
+        "3 120 000 obyv.",
+        "Právě v přístavních čtvrtích tohoto města se zrodil tanec [[tango|vášnivý tanec]]."
+      ],
+      "lat": -34.6037,
+      "lon": -58.3816,
+      "countryNum": "032",
+      "wikiCs": "Buenos_Aires",
+      "wikiEn": "Buenos_Aires",
+      "artType": "city"
+    },
+    {
+      "id": "city-lima",
+      "category": "Jižní Amerika",
+      "rows": [
+        "Lima",
+        "Peru",
+        "Jižní Amerika",
+        "Středozápadní pobřeží",
+        "10 100 000 obyv.",
+        "Ačkoliv leží u oceánu, v tomto pouštním městě téměř vůbec [[neprší|nedostatek srážek]]."
+      ],
+      "lat": -12.0464,
+      "lon": -77.0428,
+      "countryNum": "604",
+      "wikiCs": "Lima",
+      "wikiEn": "Lima",
+      "artType": "city"
+    },
+    {
+      "id": "city-cusco",
+      "category": "Jižní Amerika",
+      "rows": [
+        "Cusco",
+        "Peru",
+        "Jižní Amerika",
+        "Jihovýchod v Andách",
+        "428 000 obyv.",
+        "Bývalo hlavním městem mocné říše [[Inků|předkolumbovská říše]] a branou k Machu Picchu."
+      ],
+      "lat": -13.5319,
+      "lon": -71.9675,
+      "countryNum": "604",
+      "wikiCs": "Cusco",
+      "wikiEn": "Cusco",
+      "artType": "city"
+    },
+    {
+      "id": "city-santiago",
+      "category": "Jižní Amerika",
+      "rows": [
+        "Santiago de Chile",
+        "Chile",
+        "Jižní Amerika",
+        "Střed země",
+        "6 250 000 obyv.",
+        "Metropole leží v údolí obklopeném zasněženými vrcholy [[And|nejdelší pohoří]]."
+      ],
+      "lat": -33.4489,
+      "lon": -70.6693,
+      "countryNum": "152",
+      "wikiCs": "Santiago_de_Chile",
+      "wikiEn": "Santiago",
+      "artType": "city"
+    },
+    {
+      "id": "city-bogota",
+      "category": "Jižní Amerika",
+      "rows": [
+        "Bogotá",
+        "Kolumbie",
+        "Jižní Amerika",
+        "Střed země v Andách",
+        "7 900 000 obyv.",
+        "Leží na náhorní plošině ve výšce přes [[2 600|nadmořská výška]] metrů nad mořem."
+      ],
+      "lat": 4.711,
+      "lon": -74.0721,
+      "countryNum": "170",
+      "wikiCs": "Bogotá",
+      "wikiEn": "Bogotá",
+      "artType": "city"
+    },
+    {
+      "id": "city-quito",
+      "category": "Jižní Amerika",
+      "rows": [
+        "Quito",
+        "Ekvádor",
+        "Jižní Amerika",
+        "Sever země v Andách",
+        "2 010 000 obyv.",
+        "Rozkládá se těsně u čáry [[rovníku|nultá rovnoběžka]] ve výšce 2 850 metrů."
+      ],
+      "lat": -0.1807,
+      "lon": -78.4678,
+      "countryNum": "218",
+      "wikiCs": "Quito",
+      "wikiEn": "Quito",
+      "artType": "city"
+    },
+    {
+      "id": "city-cairo",
+      "category": "Afrika",
+      "rows": [
+        "Káhira",
+        "Egypt",
+        "Afrika",
+        "Sever u delty Nilu",
+        "10 200 000 obyv.",
+        "Na jejím okraji v Gíze stojí starověké [[pyramidy|hrobky faraonů]] a Sfinga."
+      ],
+      "lat": 30.0444,
+      "lon": 31.2357,
+      "countryNum": "818",
+      "wikiCs": "Káhira",
+      "wikiEn": "Cairo",
+      "artType": "city"
+    },
+    {
+      "id": "city-cape-town",
+      "category": "Afrika",
+      "rows": [
+        "Kapské Město",
+        "Jihoafrická republika",
+        "Afrika",
+        "Jihozápadní pobřeží",
+        "4 770 000 obyv.",
+        "Nad přístavem se vypíná plochá dominanta zvaná [[Stolová hora|známá hora]]."
+      ],
+      "lat": -33.9249,
+      "lon": 18.4241,
+      "countryNum": "710",
+      "wikiCs": "Kapské_Město",
+      "wikiEn": "Cape_Town",
+      "artType": "city"
+    },
+    {
+      "id": "city-marrakesh",
+      "category": "Afrika",
+      "rows": [
+        "Marrákeš",
+        "Maroko",
+        "Afrika",
+        "Středozápad pod Atlasem",
+        "1 014 000 obyv.",
+        "Středověké hradby i domy z červeného písku mu daly jméno [[Červené město|barevná přezdívka]]."
+      ],
+      "lat": 31.6295,
+      "lon": -7.9811,
+      "countryNum": "504",
+      "wikiCs": "Marrákeš",
+      "wikiEn": "Marrakesh",
+      "artType": "city"
+    },
+    {
+      "id": "city-casablanca",
+      "category": "Afrika",
+      "rows": [
+        "Casablanca",
+        "Maroko",
+        "Afrika",
+        "Západní pobřeží",
+        "3 700 000 obyv.",
+        "Jeho název znamená ve španělštině [[Bílý dům|překlad názvu]]."
+      ],
+      "lat": 33.5731,
+      "lon": -7.5898,
+      "countryNum": "504",
+      "wikiCs": "Casablanca",
+      "wikiEn": "Casablanca",
+      "artType": "city"
+    },
+    {
+      "id": "city-nairobi",
+      "category": "Afrika",
+      "rows": [
+        "Nairobi",
+        "Keňa",
+        "Afrika",
+        "Středozápad země",
+        "4 400 000 obyv.",
+        "Těsně u hranic metropole se rozkládá divoký [[národní park|rezervace se lvy]]."
+      ],
+      "lat": -1.2921,
+      "lon": 36.8219,
+      "countryNum": "404",
+      "wikiCs": "Nairobi",
+      "wikiEn": "Nairobi",
+      "artType": "city"
+    },
+    {
+      "id": "city-addis-ababa",
+      "category": "Afrika",
+      "rows": [
+        "Addis Abeba",
+        "Etiopie",
+        "Afrika",
+        "Střed země",
+        "3 950 000 obyv.",
+        "Sídlí zde ústředí [[Africké unie|organizace států Afriky]] ve výšce 2 355 m."
+      ],
+      "lat": 8.9806,
+      "lon": 38.7578,
+      "countryNum": "231",
+      "wikiCs": "Addis_Abeba",
+      "wikiEn": "Addis_Ababa",
+      "artType": "city"
+    },
+    {
+      "id": "city-tunis",
+      "category": "Afrika",
+      "rows": [
+        "Tunis",
+        "Tunisko",
+        "Afrika",
+        "Severovýchodní pobřeží",
+        "602 000 obyv.",
+        "Na předměstí leží rozvaliny slavného starověkého města [[Kartágo|soupeř Říma]]."
+      ],
+      "lat": 36.8065,
+      "lon": 10.1815,
+      "countryNum": "788",
+      "wikiCs": "Tunis",
+      "wikiEn": "Tunis",
+      "artType": "city"
+    },
+    {
+      "id": "city-sydney",
+      "category": "Austrálie a Oceánie",
+      "rows": [
+        "Sydney",
+        "Austrálie",
+        "Austrálie a Oceánie",
+        "Jihovýchodní pobřeží",
+        "5 312 000 obyv.",
+        "Střechu slavné budovy opery navrhl dánský architekt [[Jørn Utzon|autor návrhu]]."
+      ],
+      "lat": -33.8688,
+      "lon": 151.2093,
+      "countryNum": "036",
+      "wikiCs": "Sydney",
+      "wikiEn": "Sydney",
+      "artType": "city"
+    },
+    {
+      "id": "city-melbourne",
+      "category": "Austrálie a Oceánie",
+      "rows": [
+        "Melbourne",
+        "Austrálie",
+        "Austrálie a Oceánie",
+        "Jihovýchod, Viktorie",
+        "5 207 000 obyv.",
+        "V roce 1956 hostilo město letní [[olympijské hry|světové sportovní hry]]."
+      ],
+      "lat": -37.8136,
+      "lon": 144.9631,
+      "countryNum": "036",
+      "wikiCs": "Melbourne",
+      "wikiEn": "Melbourne",
+      "artType": "city"
+    },
+    {
+      "id": "city-auckland",
+      "category": "Austrálie a Oceánie",
+      "rows": [
+        "Auckland",
+        "Nový Zéland",
+        "Austrálie a Oceánie",
+        "Sever Severního ostrova",
+        "1 715 000 obyv.",
+        "Pro množství jachet v zátokách se mu říká [[Město plachet|námořní přezdívka]]."
+      ],
+      "lat": -36.8485,
+      "lon": 174.7633,
+      "countryNum": "554",
+      "wikiCs": "Auckland",
+      "wikiEn": "Auckland",
+      "artType": "city"
+    }
+  ]
+}
