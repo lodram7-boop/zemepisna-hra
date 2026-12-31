@@ -801,8 +801,32 @@
       commonsQuery: String(r[10] || r[1]).replace(/_/g, ' ')
     }));
 
+    var ANIMAL_HABITAT_TYPES = {
+      // Mořští živočichové (maska pouze na moře a oceány)
+      'an-bluewhale': 'marine',
+      'an-orca': 'marine',
+      'an-dolphin': 'marine',
+      'an-albatross': 'marine',
+      'an-seaturtle': 'marine',
+      'an-greatwhite': 'marine',
+      'an-whaleshark': 'marine',
+      'an-manta': 'marine',
+      'an-clownfish': 'marine',
+      'an-seahorse': 'marine',
+      'an-sailfish': 'marine',
+      'an-octopus': 'marine',
+      'an-jellyfish': 'marine',
+      // Obojživelné / pobřežní druhy (bez destruktivního ořezu souš/moře)
+      'an-polarbear': 'both',
+      'an-penguin': 'both',
+      'an-crocodile': 'both',
+      'an-iguana': 'both',
+      'an-salmon': 'both'
+    };
+
     var ANIMAL_CARDS = RAW_ANIMALS.map((r) => {
       var fact = parseClozeFact(r[6]);
+      var habitatType = ANIMAL_HABITAT_TYPES[r[0]] || 'land';
       return {
         deck: 'animals',
         id: r[0],
@@ -816,6 +840,7 @@
         lon: Number(r[8]),
         mapScale: Number(r[9]),
         rangePts: r[10],
+        habitatType,
         wikiEn: r[11],
         wikiCs: r[12],
         artType: r[13],

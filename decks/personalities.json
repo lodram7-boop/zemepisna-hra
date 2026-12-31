@@ -12,7 +12,7 @@
     { "key": "country", "icon": "country", "label": "Země původu", "diceLabel": "Země původu" },
     { "key": "field", "icon": "artStyle", "label": "Obor", "diceLabel": "Obor" },
     { "key": "era", "icon": "era", "label": "Období / století", "diceLabel": "Období" },
-    { "key": "work", "icon": "trophy", "label": "Klíčové dílo / objev", "diceLabel": "Dílo / objev" },
+    { "key": "work", "icon": "trophy", "label": "Čím se proslavil", "diceLabel": "Čím se proslavil" },
     { "key": "fact", "icon": "landmarkStar", "label": "Doplň tajný fakt", "diceLabel": "Tajný fakt", "cloze": true }
   ],
   "cards": [
@@ -114,7 +114,7 @@
         "Itálie",
         "Věda a objevy",
         "16.–17. století",
-        "Astronomický dalekohled",
+        "Podpora heliocentrismu a astronomické objevy",
         "Pomocí dalekohledu jako první objevil čtyři velké měsíce [[Jupiteru|největší planeta]]."
       ],
       "lat": 43.7228,
@@ -150,7 +150,7 @@
         "Spojené království",
         "Věda a objevy",
         "20. století",
-        "Základy informatiky",
+        "Základy informatiky a Turingův stroj",
         "Za druhé světové války pomohl prolomit německou šifru [[Enigma|šifrovací stroj]]."
       ],
       "lat": 51.525,
@@ -258,7 +258,7 @@
         "Itálie",
         "Umění a hudba",
         "15.–16. století",
-        "Socha Davida a fresky",
+        "Socha Davida a Pieta",
         "Strop [[Sixtinské kaple|kaple ve Vatikánu]] maloval převážně vstoje přes čtyři roky."
       ],
       "lat": 43.643,
@@ -330,7 +330,7 @@
         "Mexiko",
         "Umění a hudba",
         "20. století",
-        "Autoportréty",
+        "Osobité autoportréty a mexické malířství",
         "Svůj typický styl rozvinula po vážné nehodě [[autobusu|veřejná doprava]] v mládí."
       ],
       "lat": 19.3551,
@@ -348,7 +348,7 @@
         "Česko",
         "Umění a hudba",
         "19.–20. století",
-        "Slovanská epopej a plakáty",
+        "Secesní plakáty a Slovanská epopej",
         "Slávu v Paříži mu přinesl plakát pro herečku [[Sarah Bernhardtovou|slavná herečka]]."
       ],
       "lat": 49.103,
@@ -384,7 +384,7 @@
         "Německo / Rakousko",
         "Umění a hudba",
         "18.–19. století",
-        "Devátá symfonie",
+        "Devátá symfonie a Osudová",
         "Svou nejslavnější symfonii s Ódou na radost napsal zcela [[hluchý|ztráta sluchu]]."
       ],
       "lat": 50.7374,
@@ -420,7 +420,7 @@
         "Německo",
         "Umění a hudba",
         "17.–18. století",
-        "Braniborské koncerty",
+        "Barokní hudba a Braniborské koncerty",
         "Mistrovsky ovládal zejména hru na kostelní [[varhany|klávesový nástroj]]."
       ],
       "lat": 50.9803,
@@ -438,7 +438,7 @@
         "Spojené království",
         "Umění a hudba",
         "20. století",
-        "Zpěvák skupiny Queen",
+        "Frontman skupiny Queen, Bohemian Rhapsody",
         "Narodil se jako Farrokh Bulsara na africkém ostrově [[Zanzibar|ostrov v Tanzanii]]."
       ],
       "lat": 51.5074,
@@ -492,7 +492,7 @@
         "Česko (něm. píšící)",
         "Literatura",
         "19.–20. století",
-        "Proměna a Proces",
+        "Absurdní romány Proces a Proměna",
         "Požádal přítele Maxe Broda, aby jeho rukopisy po smrti [[spálil|zničil ohněm]]."
       ],
       "lat": 50.0875,
@@ -546,7 +546,7 @@
         "Spojené království",
         "Literatura",
         "20. století",
-        "Detektivky s Herculem Poirotem",
+        "Královna detektivek (Hercule Poirot)",
         "Stvořila kromě Poirota i bystrou vesnickou vyšetřovatelku [[slečnu Marplovou|starší dáma]]."
       ],
       "lat": 50.4619,
@@ -564,7 +564,7 @@
         "USA",
         "Literatura",
         "20. století",
-        "Stařec a moře",
+        "Román Stařec a moře, Nobelova cena",
         "Dlouhá léta žil a psal na karibském ostrově [[Kuba|ostrovní stát]]."
       ],
       "lat": 41.885,
@@ -582,7 +582,7 @@
         "Anglie",
         "Literatura",
         "18.–19. století",
-        "Pýcha a předsudek",
+        "Společenské romány (Pýcha a předsudek)",
         "Za života vydávala své slavné romány zcela [[anonymně|bez vlastního jména]]."
       ],
       "lat": 51.23,
@@ -636,7 +636,7 @@
         "Dánsko",
         "Literatura",
         "19. století",
-        "Pohádky a Malá mořská víla",
+        "Světoznámé pohádky (Malá mořská víla)",
         "V jeho rodném městě [[Odense|dánské město]] dnes stojí muzeum pohádek."
       ],
       "lat": 55.4038,
@@ -654,7 +654,7 @@
         "Kolumbie",
         "Literatura",
         "20. století",
-        "Sto roků samoty",
+        "Román Sto roků samoty, Nobelova cena",
         "Proslavil se jako mistr literárního směru zvaného [[magický realismus|realita s kouzly]]."
       ],
       "lat": 10.59,
@@ -672,7 +672,7 @@
         "Česko",
         "Historie a politika",
         "14. století",
-        "Římský císař a český král",
+        "Český král, římský císař, Karlův most",
         "V roce [[1348|střed 14. století]] založil v Praze nejstarší univerzitu ve střední Evropě."
       ],
       "lat": 50.0875,
@@ -690,7 +690,7 @@
         "Starověký Řím",
         "Historie a politika",
         "1. století př. n. l.",
-        "Válečník a diktátor Říma",
+        "Dobytí Galie a vláda nad Římem",
         "Při překročení řeky [[Rubikon|říčka v Itálii]] pronesl slavná slova o vržených kostkách."
       ],
       "lat": 41.9028,
@@ -708,7 +708,7 @@
         "Starověký Egypt",
         "Historie a politika",
         "1. století př. n. l.",
-        "Poslední královna Egypta",
+        "Poslední vládkyně starověkého Egypta",
         "Ačkoliv vládla Egyptu, pocházela z řeckého rodu [[Ptolemaiovců|makedonská dynastie]]."
       ],
       "lat": 31.2001,
@@ -744,7 +744,7 @@
         "USA",
         "Historie a politika",
         "19. století",
-        "16. prezident USA",
+        "16. prezident USA, zachování Unie",
         "Během občanské války prosadil v USA zrušení [[otroctví|nesvoboda lidí]]."
       ],
       "lat": 37.5305,
@@ -762,7 +762,7 @@
         "Indie",
         "Historie a politika",
         "19.–20. století",
-        "Nenásilný boj za nezávislost",
+        "Nenásilný boj za nezávislost Indie",
         "V roce 1930 vedl protestní pochod k moři za získání [[soli|kuchyňské koření]]."
       ],
       "lat": 21.6417,
@@ -780,7 +780,7 @@
         "Jihoafrická republika",
         "Historie a politika",
         "20.–21. století",
-        "Bojovník proti apartheidu",
+        "Boj proti apartheidu, 1. černošský prezident JAR",
         "Za své politické přesvědčení strávil ve vězení dlouhých [[27|počet let]] let."
       ],
       "lat": -31.894,
@@ -798,7 +798,7 @@
         "Spojené království",
         "Historie a politika",
         "20. století",
-        "Britský válečný premiér",
+        "Britský premiér ve 2. světové válce",
         "Překvapivě získal Nobelovu cenu nikoli za mír, ale za [[literaturu|psaní knih]]."
       ],
       "lat": 51.8419,
@@ -816,7 +816,7 @@
         "Francie",
         "Historie a politika",
         "15. století",
-        "Vojevůdkyně stoleté války",
+        "Vedení Francouzů ve stoleté válce",
         "Největšího vítězství dosáhla při osvobození města [[Orléans|francouzské město]]."
       ],
       "lat": 48.442,
@@ -834,7 +834,7 @@
         "Spojené království",
         "Historie a politika",
         "20.–21. století",
-        "Britská královna (70 let)",
+        "Nejdéle vládnoucí britská panovnice (70 let)",
         "Na trůn nastoupila v roce [[1952|po smrti otce]] jako pětadvacetiletá."
       ],
       "lat": 51.5014,
@@ -852,7 +852,7 @@
         "USA",
         "Historie a politika",
         "20. století",
-        "Boj za občanská práva",
+        "Boj za občanská práva v USA, Nobelova cena",
         "Jeho nejslavnější projev ve Washingtonu začínal slovy [[Mám sen|slavný citát]]."
       ],
       "lat": 33.749,
@@ -870,7 +870,7 @@
         "USA",
         "Historie a politika",
         "18. století",
-        "1. prezident USA",
+        "První prezident USA, válka za nezávislost",
         "Jako jediný prezident v historii USA byl zvolen [[jednomyslně|všemi hlasy]]."
       ],
       "lat": 38.7078,
@@ -888,7 +888,7 @@
         "Česko / USA",
         "Film a kultura",
         "20.–21. století",
-        "Režisér Přeletu a Amadea",
+        "Režisér Přeletu nad kukaččím hnízdem",
         "Dva Oscary za režii získal i díky filmovému portrétu [[Mozarta|slavný skladatel]]."
       ],
       "lat": 49.9108,
@@ -906,7 +906,7 @@
         "Spojené království",
         "Film a kultura",
         "20. století",
-        "Němé grotesky a Tulák",
+        "Král němé grotesky, postava Tuláka",
         "Typickým znakem jeho slavného tuláka byly buřinka, knírek a [[hůlka|dřevěná opora]]."
       ],
       "lat": 51.49,
@@ -924,7 +924,7 @@
         "USA",
         "Film a kultura",
         "20. století",
-        "Někdo to rád horké",
+        "Hollywoodská ikona, Někdo to rád horké",
         "Její skutečné rodné jméno znělo [[Norma Jeane Mortensonová|rodné jméno]]."
       ],
       "lat": 34.0522,
@@ -942,7 +942,7 @@
         "Spojené království",
         "Film a kultura",
         "20. století",
-        "Prázdniny v Římě, Snídaně u Tiffanyho",
+        "Filmy Prázdniny v Římě a Snídaně u Tiffanyho",
         "Narodila se v belgickém [[Bruselu|hlavní město Belgie]] a pomáhala UNICEF."
       ],
       "lat": 51.5074,
@@ -960,7 +960,7 @@
         "USA",
         "Film a kultura",
         "20. století",
-        "Mickey Mouse a Disneyland",
+        "Animované filmy, Mickey Mouse a Disneyland",
         "Během své kariéry posbíral rekordních [[26|dvouciferný počet]] Oscarů."
       ],
       "lat": 41.8781,
@@ -978,7 +978,7 @@
         "USA",
         "Film a kultura",
         "20.–21. století",
-        "Jurský park, E.T., Čelisti",
+        "Režisér filmů Jurský park, E.T. a Čelisti",
         "Oscarový snímek Schindlerův seznam točil převážně v [[Polsku|sousední země ČR]]."
       ],
       "lat": 39.1031,
@@ -996,7 +996,7 @@
         "Spojené království",
         "Film a kultura",
         "20. století",
-        "Psycho a Ptáci",
+        "Mistr napětí, filmy Psycho a Ptáci",
         "Téměř v každém svém filmu se sám na vteřinu mihl v drobné [[roli|herecké cameo]]."
       ],
       "lat": 51.56,
@@ -1014,7 +1014,7 @@
         "Japonsko",
         "Film a kultura",
         "20.–21. století",
-        "Cesta do fantazie, Totoro",
+        "Japonské anime filmy (Cesta do fantazie)",
         "Je spoluzakladatelem světoznámého animačního studia [[Ghibli|japonské studio]]."
       ],
       "lat": 35.6762,
@@ -1032,7 +1032,7 @@
         "USA",
         "Film a kultura",
         "20. století",
-        "Král rock'n'rollu",
+        "Král rock'n'rollu, hudební ikona",
         "Jeho slavné sídlo v Memphisu dodnes nese jméno [[Graceland|muzeum zpěváka]]."
       ],
       "lat": 35.1495,
@@ -1050,7 +1050,7 @@
         "Francie",
         "Film a kultura",
         "20. století",
-        "Módní dům a parfém No. 5",
+        "Módní návrhářka, značka a parfém No. 5",
         "Do dámské módy zavedla kalhoty a jednoduché [[malé černé|ikonické šaty]]."
       ],
       "lat": 47.26,
@@ -1068,7 +1068,7 @@
         "Hongkong / USA",
         "Film a kultura",
         "20. století",
-        "Akční filmy a bojová umění",
+        "Mistr kung-fu a filmy bojových umění",
         "Založil vlastní praktický styl bojového umění zvaný [[Jeet Kune Do|bojové umění]]."
       ],
       "lat": 37.7749,
@@ -1086,7 +1086,7 @@
         "USA",
         "Film a kultura",
         "20.–21. století",
-        "Sophiina volba, Ďábel nosí Pradu",
+        "Filmy Sophiina volba, Ďábel nosí Pradu",
         "S více než dvaceti nominacemi drží rekord v nominacích na [[Oscara|filmová cena]]."
       ],
       "lat": 40.71,
@@ -1104,7 +1104,7 @@
         "Česko",
         "Sport",
         "20.–21. století",
-        "Lední hokej, Stanley Cup",
+        "2× Stanley Cup, olympijské zlato z Nagana",
         "Po celý život nosí na dresu číslo [[68|dvouciferné číslo]] na památku pražského jara."
       ],
       "lat": 50.1473,
@@ -1122,7 +1122,7 @@
         "Česko",
         "Sport",
         "20. století",
-        "4× olympijské zlato v běhu",
+        "4× olympijský vítěz ve vytrvalostním běhu",
         "Na olympiádě v [[Helsinkách|hlavní město Finska]] 1952 vyhrál 5 km, 10 km i maraton."
       ],
       "lat": 49.5938,
@@ -1140,7 +1140,7 @@
         "Brazílie",
         "Sport",
         "20. století",
-        "3× mistr světa ve fotbale",
+        "Král fotbalu, přes 1 000 vstřelených gólů",
         "Zůstává jediným fotbalistou, který vyhrál mistrovství světa [[třikrát|počet titulů]]."
       ],
       "lat": -21.69,
@@ -1158,7 +1158,7 @@
         "Argentina",
         "Sport",
         "20. století",
-        "Mistr světa 1986",
+        "Fotbalová legenda, mistr světa 1986",
         "Slavný gól rukou na MS 1986 označil sám jako [[Boží ruku|slavná přezdívka]]."
       ],
       "lat": -34.7,
@@ -1176,7 +1176,7 @@
         "Argentina",
         "Sport",
         "21. století",
-        "Mistr světa 2022, 8× Zlatý míč",
+        "8× Zlatý míč, mistr světa ve fotbale 2022",
         "V roce 2022 dovedl svou zemi ke zlatu na šampionátu v [[Kataru|země v Perském zálivu]]."
       ],
       "lat": -32.9442,
@@ -1194,7 +1194,7 @@
         "USA",
         "Sport",
         "20. století",
-        "6× šampion NBA (Chicago Bulls)",
+        "Basketbalová ikona, 6× šampion NBA",
         "Jeho přezdívka [[Air|anglicky vzduch]] dala jméno slavným basketbalovým botám."
       ],
       "lat": 40.6782,
@@ -1212,7 +1212,7 @@
         "Jamajka",
         "Sport",
         "21. století",
-        "Světový rekord na 100 m",
+        "8× olympijské zlato, nejrychlejší sprinter",
         "Svůj rekord 9,58 sekundy zaběhl v roce 2009 na MS v [[Berlíně|hlavní město Německa]]."
       ],
       "lat": 18.42,
@@ -1230,7 +1230,7 @@
         "USA",
         "Sport",
         "20. století",
-        "Legendární boxer těžké váhy",
+        "Trojnásobný mistr světa v boxu těžké váhy",
         "Původně vybojoval olympijské zlato ještě pod jménem [[Cassius Clay|rodné jméno]]."
       ],
       "lat": 38.2527,
@@ -1248,7 +1248,7 @@
         "Švýcarsko",
         "Sport",
         "21. století",
-        "20 grandslamových titulů",
+        "Tenisová legenda, 20 grandslamových titulů",
         "Na travnatém [[Wimbledonu|londýnský turnaj]] dokázal triumfovat celkem osmkrát."
       ],
       "lat": 47.5596,
@@ -1266,7 +1266,7 @@
         "USA",
         "Sport",
         "21. století",
-        "23 grandslamových titulů",
+        "Tenisová šampionka, 23 grandslamů ve dvouhře",
         "Ve čtyřhře vyhrála čtrnáct grandslamů po boku své sestry [[Venus|křestní jméno]]."
       ],
       "lat": 43.42,
@@ -1284,7 +1284,7 @@
         "Kanada",
         "Sport",
         "20. století",
-        "Nejproduktivnější hráč NHL",
+        "Nejproduktivnější hokejista NHL, 4× Stanley Cup",
         "Jeho dres s číslem [[99|nejvyšší číslo]] vyřadily z používání všechny kluby NHL."
       ],
       "lat": 43.1394,

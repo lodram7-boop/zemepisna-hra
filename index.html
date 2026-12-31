@@ -121,25 +121,28 @@
       -webkit-backface-visibility: hidden;
     }
 
-    /* Líc karty: vlajka přes celou plochu */
+    /* Líc karty: vlajky bez ořezu a deformace v plném nativním poměru stran */
     .card-front {
-      background-color: #252b3b;
+      background-color: #f6f2ea;
       transform: rotateY(0deg);
       -webkit-transform: rotateY(0deg);
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 2.5%;
     }
 
     .card-front img.flag-img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      object-position: center center;
       display: block;
       pointer-events: none;
+      filter: drop-shadow(0 2px 6px rgba(28, 25, 23, 0.14));
     }
 
-    /* Čtvercové a netradiční vlajky (Nepál, Švýcarsko, Vatikán aj.) bez ořezu */
+    /* Čtvercové a netradiční vlajky (Nepál, Švýcarsko, Vatikán aj.) */
     .card-front.flag-contain {
       background-color: #f6f2ea;
       padding: 4%;
@@ -153,6 +156,7 @@
     /* Fotografické a ilustrované karty (Česko, Památky, Zvířata) */
     .card-front.is-photo-card {
       background-color: #2b241d;
+      padding: 0;
     }
 
     .card-front .photo-svg-bg {
@@ -384,142 +388,135 @@
       color: #57534e;
     }
 
-    /* Kontextový řádek s vylosovaným polem a doplňkovou akcí (Slepá mapa / Tajný fakt / Tolerance) */
-    .stage-topic-row {
-      width: 100%;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: calc(6px * var(--ui-scale, 1));
-    }
-
-    .stage-topic-row .stage-topic-bar {
-      flex: 1 1 0%;
-      min-width: 110px;
-      width: auto;
-    }
-
-    .stage-special-slot {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex: 0 0 auto;
-    }
-
-    .stage-special-slot.is-empty {
+    /* Jemný nevtíravý odznak režimu na líci karty (Mapa / Tajný fakt) */
+    .card-mode-badge {
       display: none;
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 6;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: rgba(24, 20, 16, 0.78);
+      color: #fef3c7;
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      font-size: clamp(10px, calc(11.5px * var(--card-scale, 1)), 15px);
+      font-weight: 800;
+      line-height: 1.15;
+      pointer-events: none;
+      box-shadow: 0 3px 10px rgba(20, 14, 8, 0.28);
     }
 
-    .stage-special-slot.is-full-row {
-      flex: 1 0 100%;
-      width: 100%;
-    }
-
-    .stage-map-btn,
-    .stage-fact-claim-btn {
+    #table-arena .card-front.blind-map-active .card-mode-badge.is-map,
+    #table-arena .card-front.has-fact-clue.fact-mode-active .card-mode-badge.is-fact {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 4px;
-      min-height: clamp(32px, calc(36px * var(--ui-scale, 1)), 48px);
-      padding: calc(5px * var(--ui-scale, 1)) calc(11px * var(--ui-scale, 1));
-      border-radius: calc(11px * var(--ui-scale, 1));
+    }
+
+    /* Čistý rub karty pro režim „Tajný fakt“ (pouze hádanka + „Odhalit odpověď“) */
+    .card-cloze-panel {
+      display: none;
+      position: absolute;
+      inset: 0;
+      z-index: 8;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(10px, calc(14px * var(--card-scale, 1)), 22px);
+      padding: clamp(14px, 5%, 28px);
+      text-align: center;
+      background: linear-gradient(155deg, #fffdf8 0%, #f5ebd8 100%);
+      color: #1c1917;
+    }
+
+    .card-scene.is-cloze-back .card-cloze-panel {
+      display: flex;
+    }
+
+    .card-scene.is-cloze-back .card-info-col,
+    .card-scene.is-cloze-back .card-map-col {
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .card-cloze-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      background: rgba(217, 119, 6, 0.14);
+      border: 1px solid rgba(217, 119, 6, 0.32);
+      color: #92400e;
+      font-size: clamp(10.5px, calc(12px * var(--card-scale, 1)), 17px);
+      font-weight: 900;
+    }
+
+    .card-cloze-text {
+      max-width: 96%;
+      font-size: clamp(13px, calc(17px * var(--card-scale, 1)), 26px);
+      font-weight: 700;
+      line-height: 1.38;
+      color: #292524;
+    }
+
+    .card-cloze-text .fact-blank {
+      background: rgba(251, 191, 36, 0.28);
+      border-bottom: 2.5px solid #d97706;
+      color: #92400e;
+    }
+
+    .card-cloze-text .fact-answer {
+      color: #7c2d12;
+      background: rgba(251, 191, 36, 0.50);
+      padding: 0 5px;
+      border-radius: 5px;
+    }
+
+    .card-cloze-reveal-btn {
+      padding: calc(8px * var(--card-scale, 1)) calc(18px * var(--card-scale, 1));
+      min-height: clamp(38px, calc(46px * var(--card-scale, 1)), 60px);
+      border-radius: 9999px;
+      border: 0;
       background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
       color: #fff;
-      font-size: clamp(10.5px, calc(12px * var(--ui-scale, 1)), 17px);
+      font-size: clamp(12px, calc(14px * var(--card-scale, 1)), 20px);
       font-weight: 900;
-      line-height: 1.15;
-      white-space: nowrap;
-      border: 1.5px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 0 4px 10px rgba(120, 53, 15, 0.24);
+      box-shadow: 0 6px 16px rgba(180, 83, 9, 0.28);
       cursor: pointer;
       touch-action: manipulation;
     }
 
-    .stage-map-btn:hover,
-    .stage-fact-claim-btn:hover {
+    .card-cloze-reveal-btn:hover {
       filter: brightness(1.06);
     }
 
-    .stage-fact-box,
-    .stage-stat-box {
-      width: 100%;
-      padding: calc(5px * var(--ui-scale, 1)) calc(9px * var(--ui-scale, 1));
-      border-radius: calc(10px * var(--ui-scale, 1));
-      font-size: clamp(10px, calc(11.5px * var(--ui-scale, 1)), 16px);
+    .card-cloze-reveal-btn.hidden,
+    .card-cloze-full-btn.hidden {
+      display: none;
+    }
+
+    .card-cloze-full-btn {
+      background: transparent;
+      border: 0;
+      padding: 4px 10px;
+      font-size: clamp(10.5px, calc(12px * var(--card-scale, 1)), 16px);
       font-weight: 700;
-      line-height: 1.25;
-      text-align: center;
-      word-break: break-word;
-    }
-
-    .stage-fact-box {
-      background: rgba(24, 18, 12, 0.90);
-      color: #fef3c7;
-      border: 1px solid rgba(251, 191, 36, 0.55);
-    }
-
-    .stage-fact-box .fact-clue-tag {
-      color: #fbbf24;
-      font-weight: 900;
-      margin-right: 4px;
-    }
-
-    .stage-stat-box {
-      background: rgba(16, 28, 42, 0.88);
-      color: #e0f2fe;
-      border: 1px solid rgba(56, 189, 248, 0.55);
-      font-weight: 800;
-    }
-
-    .stage-stat-box.is-population {
-      background: rgba(30, 24, 52, 0.90);
-      color: #ede9fe;
-      border-color: rgba(167, 139, 250, 0.55);
-    }
-
-    .stage-stat-box .stat-tol-pill {
-      display: inline-block;
-      margin-left: 4px;
-      padding: 1px 6px;
-      border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.16);
-      font-size: 0.9em;
-      font-weight: 900;
-    }
-
-    .stage-flip-btn {
-      display: inline-flex;
-      width: 100%;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: calc(7px * var(--ui-scale, 1)) calc(12px * var(--ui-scale, 1));
-      min-height: clamp(36px, calc(42px * var(--ui-scale, 1)), 56px);
-      border-radius: calc(12px * var(--ui-scale, 1));
-      border: 1.5px solid rgba(120, 102, 78, 0.30);
-      background: rgba(255, 252, 246, 0.94);
-      color: #292524;
-      font-size: clamp(11.5px, calc(13px * var(--ui-scale, 1)), 18px);
-      font-weight: 800;
-      line-height: 1.15;
-      box-shadow: 0 2px 6px rgba(41, 37, 36, 0.08);
+      color: #78716c;
+      text-decoration: underline;
+      text-underline-offset: 2px;
       cursor: pointer;
       touch-action: manipulation;
     }
 
-    .stage-flip-btn:hover {
-      background: #fff;
-      border-color: rgba(120, 102, 78, 0.50);
+    .card-cloze-full-btn:hover {
+      color: #292524;
     }
 
-    .stage-flip-btn.is-flipped-state {
-      background: #fef3c7;
-      border-color: rgba(217, 119, 6, 0.55);
-      color: #78350f;
-    }
-
-    /* Na stole zůstává fotka naprosto čistá – všechny akce a texty jsou v .table-card-controls */
+    /* Na stole zůstává fotka/vlajka čistá – interakce jde přímo ťuknutím na kartu */
     #table-arena .card-front .card-flip-hint,
     #table-arena .card-front .card-map-claim-btn,
     #table-arena .card-front .card-fact-claim-btn,
@@ -531,6 +528,10 @@
 
     #table-arena .card-front.photo-contain-mode.has-fact-clue.fact-revealed img.photo-img {
       padding-bottom: 0;
+    }
+
+    #table-dice-picker {
+      display: none !important;
     }
 
     /* Jednotný panel ovládacích prvků u karty (hlavička, úkol, Otočit, Nevěděl/Věděl, krádež) */
@@ -1400,10 +1401,6 @@
 
     #table-arena:not(.is-mobile-mode) .player-stage.stage-wide.stage-wide-narrow .stage-actions {
       grid-template-columns: 1fr;
-    }
-
-    #table-arena:not(.is-mobile-mode) .player-stage.stage-wide .stage-topic-row .stage-topic-bar {
-      min-width: 96px;
     }
 
     /* Slepá mapa musí vždy vyplnit celý slot bez ohledu na režim stage-wide */
@@ -2443,7 +2440,7 @@
         `;
 
         const svg = `
-          <svg viewBox="0 0 200 190" aria-label="Mapa ČR: ${escapeHtml(card.name)}">
+          <svg viewBox="0 0 200 190" preserveAspectRatio="xMidYMid meet" aria-label="Mapa ČR: ${escapeHtml(card.name)}">
             <rect width="200" height="190" fill="transparent"/>
             <polygon points="${polyPts}" fill="#edd09c" stroke="#c79e5e" stroke-width="1.4" stroke-linejoin="round"/>
             ${riverPaths}
@@ -2479,7 +2476,7 @@
         }
         const footer = card.continent || card.rows[2] || card.category || '';
         return `
-          <svg viewBox="0 0 200 180" aria-label="Mapa: ${escapeHtml(card.name)}">
+          <svg viewBox="0 0 200 180" preserveAspectRatio="xMidYMid meet" aria-label="Mapa: ${escapeHtml(card.name)}">
             <rect width="200" height="180" fill="transparent"/>
             <g stroke="#e7d6b7" stroke-width="0.7" fill="none" opacity="0.65">
               <line x1="0" y1="90" x2="200" y2="90" stroke-dasharray="3 3"/>
@@ -2584,7 +2581,7 @@
             `;
           }
 
-          const svg = `<svg viewBox="0 0 ${width} ${height}" aria-label="Mapa: ${escapeHtml(card.name)}">${landPaths}${targetMarkup}</svg>`;
+          const svg = `<svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="xMidYMid meet" aria-label="Mapa: ${escapeHtml(card.name)}">${landPaths}${targetMarkup}</svg>`;
           this.cache.set(cacheKey, svg);
           return svg;
         } catch (error) {
@@ -2631,17 +2628,18 @@
           `;
         }
 
-        const svg = `<svg viewBox="0 0 ${width} ${height}" aria-label="Mapa: ${escapeHtml(card.name)}">${landPaths}${pinMarkup}</svg>`;
+        const svg = `<svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="xMidYMid meet" aria-label="Mapa: ${escapeHtml(card.name)}">${landPaths}${pinMarkup}</svg>`;
         this.cache.set(cacheKey, svg);
         return svg;
       },
 
       renderAnimalWorldSVG(card, cacheKey, width, height) {
-        const isGlobal = (card.mapScale || 150) < 110;
-        const includeAntarctica = card.id === 'an-penguin' || card.lat < -55;
+        const habitatType = getAnimalHabitatType(card);
+        const isGlobal = (card.mapScale || 150) < 110 || habitatType === 'marine';
+        const includeAntarctica = habitatType === 'marine' || card.id === 'an-penguin' || card.lat < -55;
 
         const projection = isGlobal
-          ? window.d3.geoNaturalEarth1().fitExtent([[6, 20], [width - 6, height - 22]], { type: 'Sphere' })
+          ? window.d3.geoNaturalEarth1().fitExtent([[6, 18], [width - 6, height - 20]], { type: 'Sphere' })
           : window.d3.geoMercator().center([card.lon, card.lat]).scale(card.mapScale || 160).translate([width * 0.5, height * 0.5]);
 
         const path = window.d3.geoPath(projection);
@@ -2666,20 +2664,27 @@
         const hasDetailedRange = hasDetailedRangeData(card);
         if (hasDetailedRange) {
           const rangeData = getRangeAreaData(card);
-          const clipId = `animal-land-clip-${++this.rangeClipCounter}`;
-          const useSeaMask = card.habitatClip === 'sea';
-          const clippingMarkup = useSeaMask
-            ? `<mask id="${clipId}" maskUnits="userSpaceOnUse" mask-type="luminance"><rect width="${width}" height="${height}" fill="#fff"/>${landClipPaths.replace(/<path /g, '<path fill="#000" ')}</mask>`
-            : `<clipPath id="${clipId}" clipPathUnits="userSpaceOnUse">${landClipPaths}</clipPath>`;
+          const clipId = `animal-range-clip-${++this.rangeClipCounter}`;
+          const styleAttr = habitatType === 'marine'
+            ? 'fill="#0284c7" fill-opacity="0.34" stroke="#0369a1" stroke-width="0.9" stroke-opacity="0.45"'
+            : habitatType === 'both'
+              ? 'fill="#0d9488" fill-opacity="0.30" stroke="#0f766e" stroke-width="1.0" stroke-opacity="0.48"'
+              : 'fill="#10b981" fill-opacity="0.30" stroke="#047857" stroke-width="1.0" stroke-opacity="0.45"';
+
           const rangePaths = rangeData.entries.map((entry) => {
             const d = rangeFeaturePath(entry, projection, path);
             return d ? `<path d="${d}"/>` : '';
           }).join('');
-          zonesMarkup = `
-            <defs>${clippingMarkup}</defs>
-            <g ${useSeaMask ? `mask="url(#${clipId})"` : `clip-path="url(#${clipId})"`}
-              fill="#10b981" fill-opacity="0.28" stroke="#047857" stroke-width="1.2" stroke-opacity="0.45">${rangePaths}</g>
-          `;
+
+          if (habitatType === 'marine') {
+            const maskMarkup = `<mask id="${clipId}" maskUnits="userSpaceOnUse" mask-type="luminance"><rect width="${width}" height="${height}" fill="#fff"/>${landClipPaths.replace(/<path /g, '<path fill="#000" ')}</mask>`;
+            zonesMarkup = `<defs>${maskMarkup}</defs><g mask="url(#${clipId})" ${styleAttr}>${rangePaths}</g>`;
+          } else if (habitatType === 'both') {
+            zonesMarkup = `<g ${styleAttr}>${rangePaths}</g>`;
+          } else {
+            const clipMarkup = `<clipPath id="${clipId}" clipPathUnits="userSpaceOnUse">${landClipPaths}</clipPath>`;
+            zonesMarkup = `<defs>${clipMarkup}</defs><g clip-path="url(#${clipId})" ${styleAttr}>${rangePaths}</g>`;
+          }
         } else {
           const pts = Array.isArray(card.rangePts) && card.rangePts.length
             ? card.rangePts
@@ -2696,11 +2701,20 @@
           });
         }
 
-        const svg = `<svg viewBox="0 0 ${width} ${height}" aria-label="Výskyt: ${escapeHtml(card.name)}">${bgSphere}${landPaths}${zonesMarkup}</svg>`;
+        const svg = `<svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="xMidYMid meet" aria-label="Výskyt: ${escapeHtml(card.name)}">${bgSphere}${landPaths}${zonesMarkup}</svg>`;
         if (!hasDetailedRange) this.cache.set(cacheKey, svg);
         return svg;
       }
     };
+
+    function getAnimalHabitatType(card) {
+      if (!card) return 'land';
+      if (card.habitatType === 'marine' || card.habitatType === 'both' || card.habitatType === 'land') {
+        return card.habitatType;
+      }
+      if (card.habitatClip === 'sea') return 'marine';
+      return 'land';
+    }
 
     function getBlindMapMode(card, topicIdx = null) {
       const meta = DECK_META[card.deck];
@@ -2807,14 +2821,7 @@
     }
 
     function rangeFeaturePath(entry, projection, geoPath) {
-      if (!entry || entry.source !== 'polygon') return geoPath(entry ? entry.feature : null);
-      const ring = featureRings(entry.feature)[0];
-      if (!ring || ring.length < 4) return geoPath(entry.feature);
-      const points = ring.slice(0, -1).map((point) => projection(point))
-        .filter((point) => point && point.every(Number.isFinite));
-      if (points.length < 3) return geoPath(entry.feature);
-      return window.d3.line()
-        .curve(window.d3.curveCatmullRomClosed.alpha(0.5))(points);
+      return geoPath(entry ? entry.feature : null);
     }
 
     function nearestPointOnFeature(feature, pointPx, projection) {
@@ -3341,23 +3348,31 @@
       appendBlindMapFilter(svg);
       const zoomLayer = svg.append('g').attr('class', 'map-zoom-layer');
 
+      const habitatType = mode === 'range' ? getAnimalHabitatType(card) : 'land';
+      const maskSuffix = ++MapEngine.rangeClipCounter;
+      const landClipId = `blind-land-clip-${maskSuffix}`;
+      const seaMaskId = `blind-sea-mask-${maskSuffix}`;
+
       if (mode === 'range') {
         const defs = svg.select('defs');
-        const clip = defs.append('clipPath').attr('id', 'land-clip').attr('clipPathUnits', 'userSpaceOnUse');
-        clip.selectAll('path')
-          .data(worldFeatures)
-          .join('path')
-          .attr('d', path);
-        const mask = defs.append('mask')
-          .attr('id', 'sea-mask')
-          .attr('maskUnits', 'userSpaceOnUse')
-          .attr('mask-type', 'luminance');
-        mask.append('rect').attr('width', width).attr('height', height).attr('fill', '#ffffff');
-        mask.selectAll('path')
-          .data(worldFeatures)
-          .join('path')
-          .attr('d', path)
-          .attr('fill', '#000000');
+        if (habitatType === 'land') {
+          const clip = defs.append('clipPath').attr('id', landClipId).attr('clipPathUnits', 'userSpaceOnUse');
+          clip.selectAll('path')
+            .data(worldFeatures)
+            .join('path')
+            .attr('d', path);
+        } else if (habitatType === 'marine') {
+          const mask = defs.append('mask')
+            .attr('id', seaMaskId)
+            .attr('maskUnits', 'userSpaceOnUse')
+            .attr('mask-type', 'luminance');
+          mask.append('rect').attr('width', width).attr('height', height).attr('fill', '#ffffff');
+          mask.selectAll('path')
+            .data(worldFeatures)
+            .join('path')
+            .attr('d', path)
+            .attr('fill', '#000000');
+        }
       }
 
       zoomLayer.selectAll('.blind-map-world-country')
@@ -3374,8 +3389,8 @@
       const targetCountryLayer = zoomLayer.append('g').attr('class', 'blind-map-world-target-country');
       const rangeLayer = zoomLayer.append('g').attr('class', 'blind-map-world-range');
       if (mode === 'range') {
-        if (card.habitatClip === 'sea') rangeLayer.attr('mask', 'url(#sea-mask)');
-        else rangeLayer.attr('clip-path', 'url(#land-clip)');
+        if (habitatType === 'marine') rangeLayer.attr('mask', `url(#${seaMaskId})`);
+        else if (habitatType === 'land') rangeLayer.attr('clip-path', `url(#${landClipId})`);
       }
 
       const markers = zoomLayer.append('g').attr('class', 'blind-map-markers');
@@ -3400,6 +3415,8 @@
         targetFeature,
         radiusPx: mode === 'world' ? 28 : null,
         rangeData,
+        habitatType,
+        worldFeatures,
         layers: { targetCountryLayer, rangeLayer, lineLayer, distanceLayer, toleranceLayer, targetLayer }
       };
     }
@@ -3651,41 +3668,54 @@
     }
 
     function evaluateRangeBlindMapGuess(session) {
-      const markers = window.d3.select(session.node).select('.blind-map-markers');
       const path = window.d3.geoPath(session.projection);
       const [guessX, guessY] = session.guessPx;
+      const habitatType = session.habitatType || getAnimalHabitatType(session.card);
+      const onLand = Array.isArray(session.worldFeatures) &&
+        session.worldFeatures.some((feature) => window.d3.geoContains(feature, session.guessLonLat));
       let hit = false;
       let nearest = null;
-      let nearestEntry = null;
 
       for (const entry of session.rangeData.entries) {
         if (window.d3.geoContains(entry.feature, session.guessLonLat)) {
+          if (habitatType === 'marine' && onLand) continue;
+          if (habitatType === 'land' && !onLand) continue;
           hit = true;
           break;
         }
       }
+
       if (!hit) {
         session.rangeData.entries.forEach((entry) => {
           const candidate = nearestPointOnFeature(entry.feature, session.guessPx, session.projection);
           if (candidate && (!nearest || candidate.distancePx < nearest.distancePx)) {
             nearest = candidate;
-            nearestEntry = entry;
           }
         });
-        if (nearest && nearestEntry.source === 'polygon' &&
-            nearest.distancePx * session.zoomTransform.k <= 14) hit = true;
+        // Dotyková tolerance pro iPad (~3,5° od nejbližší hrany polygonu), respektující souš vs. moře
+        if (nearest) {
+          const distDeg = window.d3.geoDistance(session.guessLonLat, nearest.lonLat) * 180 / Math.PI;
+          const allowEdgeTolerance = habitatType === 'marine' ? !onLand : true;
+          if (allowEdgeTolerance && distDeg <= 3.5) {
+            hit = true;
+          }
+        }
       }
+
+      const rangeFill = habitatType === 'marine' ? '#0284c7' : (habitatType === 'both' ? '#0d9488' : '#10b981');
+      const rangeStroke = habitatType === 'marine' ? '#0369a1' : (habitatType === 'both' ? '#0f766e' : '#047857');
+      const rangeOpacity = habitatType === 'marine' ? 0.34 : 0.30;
 
       session.rangeData.entries.forEach((entry) => {
         const d = rangeFeaturePath(entry, session.projection, path);
         if (d) {
           session.layers.rangeLayer.append('path')
             .attr('d', d)
-            .attr('fill', '#10b981')
-            .attr('fill-opacity', 0.28)
-            .attr('stroke', '#047857')
+            .attr('fill', rangeFill)
+            .attr('fill-opacity', rangeOpacity)
+            .attr('stroke', rangeStroke)
             .attr('stroke-width', 1.2)
-            .attr('stroke-opacity', 0.45)
+            .attr('stroke-opacity', 0.48)
             .attr('data-zoom-stroke', 1.2);
         }
       });
@@ -3694,7 +3724,7 @@
         session.layers.lineLayer.append('line')
           .attr('x1', guessX).attr('y1', guessY)
           .attr('x2', nearest.pointPx[0]).attr('y2', nearest.pointPx[1])
-          .attr('stroke', '#047857')
+          .attr('stroke', rangeStroke)
           .attr('stroke-width', 1.8)
           .attr('data-zoom-stroke', 1.8)
           .attr('stroke-dasharray', '4 5')
@@ -3713,13 +3743,16 @@
           .attr('cy', nearest.pointPx[1])
           .attr('r', 4)
           .attr('data-zoom-radius', 4)
-          .attr('fill', '#059669')
+          .attr('fill', rangeStroke)
           .attr('stroke', '#ffffff')
           .attr('stroke-width', 1.5)
           .attr('data-zoom-stroke', 1.5)
           .attr('filter', 'url(#blind-map-marker-shadow)');
+        const note = habitatType === 'marine' && onLand
+          ? ' (tip leží na souši)'
+          : ` Nejbližší okraj: ${new Intl.NumberFormat('cs-CZ', { maximumFractionDigits: 1 }).format(distanceKm)} km.`;
         session.overlay.querySelector('.blind-map-local-result').textContent =
-          `❌ Mimo oblasti výskytu. Nejbližší okraj: ${new Intl.NumberFormat('cs-CZ', { maximumFractionDigits: 1 }).format(distanceKm)} km.`;
+          `❌ Mimo oblasti výskytu.${note}`;
       } else {
         session.overlay.querySelector('.blind-map-local-result').textContent = '🎯 Trefa! Tip leží v oblasti výskytu.';
       }
@@ -4301,7 +4334,7 @@
 
         const shape = silhouettes[card.artType] || silhouettes.monument;
         return `
-          <svg viewBox="0 0 320 186" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <svg viewBox="0 0 320 186" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="background:linear-gradient(135deg,${c1} 0%,${c2} 58%,${c3} 100%)">
             <defs>
               <linearGradient id="${gradId}" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stop-color="${c1}"/>
@@ -4690,6 +4723,7 @@
               alt="Vlajka státu ${escapeHtml(card.name)}"
               loading="lazy"
             />
+            ${hasBlindMap && playerIdx !== null ? '<span class="card-mode-badge is-map" aria-hidden="true">🗺️ Mapa</span>' : ''}
             ${hasBlindMap && playerIdx !== null ? '<button type="button" class="card-map-claim-btn">🗺️ Slepá mapa</button>' : ''}
             ${allowFlip ? `<span class="card-flip-hint">${escapeHtml(hintText)}</span>` : ''}
           </div>
@@ -4707,6 +4741,9 @@
           : '';
         const blindMapBtnMarkup = (hasBlindMap && playerIdx !== null)
           ? `<button type="button" class="card-map-claim-btn">🗺️ Slepá mapa</button>`
+          : '';
+        const modeBadgeMarkup = playerIdx !== null
+          ? `${hasBlindMap ? '<span class="card-mode-badge is-map" aria-hidden="true">🗺️ Mapa</span>' : ''}${hasCloze ? '<span class="card-mode-badge is-fact" aria-hidden="true">❓ Tajný fakt</span>' : ''}`
           : '';
         const statBannerMarkup = hasStatClue
           ? `<div class="card-stat-clue${card.statInfo.type === 'population' ? ' is-population' : ''}">${card.statInfo.promptIcon} Hádej: ${escapeHtml(card.statInfo.promptLabel)} <span class="stat-tol-pill">±${card.statInfo.tolerancePct} %</span></div>`
@@ -4730,6 +4767,7 @@
               loading="lazy"
             />
             <button type="button" class="photo-retry-btn" title="Zkusit načíst fotografii znovu">↻ Načíst fotku</button>
+            ${modeBadgeMarkup}
             ${statBannerMarkup}
             ${factBannerMarkup}
             ${factClaimBtnMarkup}
@@ -4758,6 +4796,17 @@
         `;
       }).join('');
 
+      const clozeBackMarkup = (hasCloze && playerIdx !== null)
+        ? `
+            <div class="card-cloze-panel" aria-label="Tajný fakt">
+              <div class="card-cloze-tag">❓ Doplň tajný fakt</div>
+              <div class="card-cloze-text">${formatFactPromptHtml(card.fact)}</div>
+              <button type="button" class="card-cloze-reveal-btn btn-game">Odhalit odpověď</button>
+              <button type="button" class="card-cloze-full-btn hidden">Zobrazit celou kartu</button>
+            </div>
+          `
+        : '';
+
       scene.innerHTML = `
         <div class="card-inner">
           ${frontMarkup}
@@ -4768,6 +4817,7 @@
             <div class="card-map-col" data-card-key="${escapeHtml(cardKey)}" data-country-code="${escapeHtml(card.code)}" data-map-hydrated="${lazyMap ? '0' : '1'}">
               ${mapMarkup}
             </div>
+            ${clozeBackMarkup}
           </div>
         </div>
       `;
@@ -4869,14 +4919,71 @@
         });
       }
 
-      if (allowFlip) {
-        scene.addEventListener('click', () => {
+      const clozePanel = scene.querySelector('.card-cloze-panel');
+      const clozeText = scene.querySelector('.card-cloze-text');
+      const clozeRevealBtn = scene.querySelector('.card-cloze-reveal-btn');
+      const clozeFullBtn = scene.querySelector('.card-cloze-full-btn');
+
+      const resetClozePanelState = () => {
+        if (!clozePanel || !card.fact) return;
+        if (clozeText) clozeText.innerHTML = formatFactPromptHtml(card.fact);
+        if (clozeRevealBtn) clozeRevealBtn.classList.remove('hidden');
+        if (clozeFullBtn) clozeFullBtn.classList.add('hidden');
+      };
+
+      if (clozeRevealBtn) {
+        clozeRevealBtn.addEventListener('click', (event) => {
+          event.stopPropagation();
+          if (clozeText && card.fact) clozeText.innerHTML = formatFactRevealHtml(card.fact);
+          clozeRevealBtn.classList.add('hidden');
+          if (clozeFullBtn) clozeFullBtn.classList.remove('hidden');
+          Sound.tap();
+        });
+      }
+
+      if (clozeFullBtn) {
+        clozeFullBtn.addEventListener('click', (event) => {
+          event.stopPropagation();
+          scene.classList.remove('is-cloze-back');
           const mapCol = scene.querySelector('.card-map-col');
           if (mapCol && mapCol.dataset.mapHydrated !== '1') {
             mapCol.innerHTML = MapEngine.renderSVG(card);
             mapCol.dataset.mapHydrated = '1';
           }
+          Sound.tap();
+        });
+      }
+
+      if (allowFlip) {
+        scene.addEventListener('click', () => {
+          const isCurrentlyFlipped = scene.classList.contains('is-flipped');
+          const hasActiveTableTopic = playerIdx !== null && state.tableActive && state.diceTopic !== '';
+          const topicIdx = hasActiveTableTopic ? Number(state.diceTopic) : null;
+
+          // Přímé spuštění Slepé mapy / Map výskytu ťuknutím na samotnou kartu
+          if (!isCurrentlyFlipped && hasActiveTableTopic && getBlindMapMode(card, topicIdx)) {
+            openBlindMap(card, playerIdx, scene);
+            return;
+          }
+
+          const field = hasActiveTableTopic ? getDeckFieldForCard(card, topicIdx) : null;
+          const isClozeTopic = Boolean(field && field.cloze && card.fact && card.fact.hasCloze);
+
+          const mapCol = scene.querySelector('.card-map-col');
+          if (mapCol && mapCol.dataset.mapHydrated !== '1') {
+            mapCol.innerHTML = MapEngine.renderSVG(card);
+            mapCol.dataset.mapHydrated = '1';
+          }
+
           const flipped = scene.classList.toggle('is-flipped');
+          if (flipped && isClozeTopic && clozePanel) {
+            resetClozePanelState();
+            scene.classList.add('is-cloze-back');
+          } else {
+            scene.classList.remove('is-cloze-back');
+            resetClozePanelState();
+          }
+
           Sound.flip();
           if (typeof onFlip === 'function') onFlip(flipped);
         });
@@ -5011,45 +5118,9 @@
     function renderTableDicePicker() {
       const picker = document.getElementById('table-dice-picker');
       if (!picker) return;
-      const clozePiles = getActiveClozePiles();
-      const shouldShow = (
-        state.tableActive &&
-        state.diceTopic !== '' &&
-        clozePiles.length > 0 &&
-        !state.tableMobileMode &&
-        state.tablePlayersCount > 1
-      );
-
-      if (!shouldShow) {
-        picker.classList.add('hidden');
-        picker.innerHTML = '';
-        return;
-      }
-
-      picker.classList.remove('hidden');
-      const titleText = state.diceFactPlayerIdx === null
-        ? 'Kdo hodil tajný fakt? Vyber hráče:'
-        : 'Tajný fakt zobrazen pro:';
-
-      picker.innerHTML = `
-        <div class="die-picker-title">${titleText}</div>
-        <div class="die-picker-btns"></div>
-      `;
-      const btnsBox = picker.querySelector('.die-picker-btns');
-
-      clozePiles.forEach((p) => {
-        const theme = PLAYER_THEMES[p.playerIdx];
-        const isSelected = state.diceFactPlayerIdx === p.playerIdx;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `die-picker-btn${isSelected ? ' is-selected' : ''}`;
-        btn.textContent = `${theme.dot} ${p.name}`;
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          selectFactPlayer(p.playerIdx);
-        });
-        btnsBox.appendChild(btn);
-      });
+      // Každý hráč otáčí tajný fakt přímo ťuknutím na svou kartu (bez výběru u kostky)
+      picker.classList.add('hidden');
+      picker.innerHTML = '';
     }
 
     function updateTopicBarElement(barEl, card, topicIdx) {
@@ -5066,7 +5137,10 @@
         barEl.innerHTML = `<span>🎲 Úkol č. ${topicIdx + 1}</span>`;
         return;
       }
-      const label = field.diceLabel || field.label;
+      let label = field.diceLabel || field.label;
+      if (field.tolerance && card && card.statInfo) {
+        label = `${card.statInfo.promptIcon} ${card.statInfo.promptLabel} (±${card.statInfo.tolerancePct} %)`;
+      }
       const prefix = isMixMode() && deckMeta ? `${escapeHtml(deckMeta.icon)} ` : '';
       const iconSvg = CARD_ICONS[field.icon] || CARD_ICONS.pin;
       barEl.classList.remove('is-idle');
@@ -5081,7 +5155,6 @@
         const card = CARD_LOOKUP.get(sceneEl.dataset.cardKey);
         const frontEl = sceneEl.querySelector('.card-front');
         const field = (hasTopic && card) ? getDeckFieldForCard(card, topicIdx) : null;
-        const playerIdx = frontEl && frontEl.dataset.playerIdx !== undefined ? Number(frontEl.dataset.playerIdx) : null;
 
         // Zvýraznění vylosovaného řádku na rubu karty
         sceneEl.querySelectorAll('.info-row').forEach((rowEl) => {
@@ -5091,27 +5164,19 @@
 
         const isClozeTopic = Boolean(field && field.cloze && card && card.fact && card.fact.hasCloze);
         sceneEl.classList.toggle('is-topic-fact', isClozeTopic);
-
-        if (!frontEl) return;
-
-        // Tajný fakt
         if (!isClozeTopic) {
-          frontEl.classList.remove('fact-revealed', 'fact-claimable');
-        } else if (state.tablePlayersCount === 1 || state.tableMobileMode || state.diceFactPlayerIdx === playerIdx) {
-          frontEl.classList.add('fact-revealed');
-          frontEl.classList.remove('fact-claimable');
-        } else {
-          frontEl.classList.remove('fact-revealed');
-          frontEl.classList.add('fact-claimable');
+          sceneEl.classList.remove('is-cloze-back');
         }
 
-        // Tolerance (počet obyvatel / nadmořská výška)
+        if (!frontEl) return;
+        frontEl.classList.remove('fact-revealed', 'fact-claimable');
+        frontEl.classList.toggle('fact-mode-active', isClozeTopic);
+
         const isStatTopic = Boolean(field && field.tolerance && card && card.statInfo);
         frontEl.classList.toggle('stat-clue-active', isStatTopic);
 
-        // Slepá mapa
-        const showMapAction = Boolean(hasTopic && card && getBlindMapMode(card, topicIdx));
-        frontEl.classList.toggle('blind-map-active', showMapAction);
+        const showMapBadge = Boolean(hasTopic && card && getBlindMapMode(card, topicIdx));
+        frontEl.classList.toggle('blind-map-active', showMapBadge);
       });
 
       // Aktualizace otočených štítků u každého hráče
@@ -5121,73 +5186,6 @@
         const card = pile && !pile.done ? pile.cards[pile.index] : null;
         updateTopicBarElement(barEl, card, topicIdx);
       });
-
-      // Kontextová akce / nápověda v jednotném panelu .table-card-controls (mimo fotku)
-      let specialChanged = false;
-      document.querySelectorAll('#table-arena-grid .stage-special-slot[data-player-idx]').forEach((slotEl) => {
-        const pIdx = Number(slotEl.dataset.playerIdx);
-        const pile = state.tablePiles[pIdx];
-        const card = pile && !pile.done ? pile.cards[pile.index] : null;
-        const field = (hasTopic && card) ? getDeckFieldForCard(card, topicIdx) : null;
-        const blindMode = (hasTopic && card) ? getBlindMapMode(card, topicIdx) : null;
-        const isClozeTopic = Boolean(field && field.cloze && card && card.fact && card.fact.hasCloze);
-        const isClozeRevealed = Boolean(isClozeTopic && (state.tablePlayersCount === 1 || state.tableMobileMode || state.diceFactPlayerIdx === pIdx));
-        const isStatTopic = Boolean(field && field.tolerance && card && card.statInfo);
-
-        let kind = 'none';
-        if (blindMode) kind = 'map';
-        else if (isClozeRevealed) kind = 'fact-revealed';
-        else if (isClozeTopic) kind = 'fact-claim';
-        else if (isStatTopic) kind = 'stat';
-
-        const sig = `${kind}:${card ? card.id : ''}:${topicIdx ?? ''}`;
-        if (slotEl.dataset.specialSig === sig) return;
-        slotEl.dataset.specialSig = sig;
-        specialChanged = true;
-
-        slotEl.innerHTML = '';
-        slotEl.classList.remove('is-empty', 'is-full-row');
-
-        if (kind === 'map') {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'stage-map-btn btn-game';
-          btn.textContent = '🗺️ Slepá mapa';
-          btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            openBlindMap(card, pIdx, btn);
-          });
-          slotEl.appendChild(btn);
-        } else if (kind === 'fact-claim') {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'stage-fact-claim-btn btn-game';
-          btn.textContent = '❓ Tajný fakt';
-          btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            selectFactPlayer(pIdx);
-          });
-          slotEl.appendChild(btn);
-        } else if (kind === 'fact-revealed') {
-          slotEl.classList.add('is-full-row');
-          const box = document.createElement('div');
-          box.className = 'stage-fact-box';
-          box.innerHTML = `<span class="fact-clue-tag">❓ Doplň fakt:</span>${formatFactPromptHtml(card.fact)}`;
-          slotEl.appendChild(box);
-        } else if (kind === 'stat') {
-          slotEl.classList.add('is-full-row');
-          const box = document.createElement('div');
-          box.className = `stage-stat-box${card.statInfo.type === 'population' ? ' is-population' : ''}`;
-          box.innerHTML = `${card.statInfo.promptIcon} Hádej: ${escapeHtml(card.statInfo.promptLabel)} <span class="stat-tol-pill">±${card.statInfo.tolerancePct} %</span>`;
-          slotEl.appendChild(box);
-        } else {
-          slotEl.classList.add('is-empty');
-        }
-      });
-
-      if (specialChanged && state.tableActive && !state.tableMobileMode) {
-        scheduleTableLayout();
-      }
     }
 
     function syncTableFactRevealUI() {
@@ -5868,48 +5866,25 @@
       } else {
         const country = pile.cards[pile.index];
         const remaining = pile.cards.length - pile.index - 1;
-        const isFlagDeck = (DECK_META[country.deck] || DECK_META.flags).mediaType === 'flag';
-        const backFlipLabel = isFlagDeck ? '↻ Zpět na vlajku' : '↻ Zpět na fotku';
 
         const stackWrap = document.createElement('div');
         stackWrap.className = `pile-stack-wrap${remaining > 0 ? ' has-depth' : ''}`;
-
-        const flipBtn = document.createElement('button');
-        flipBtn.type = 'button';
-        flipBtn.className = 'stage-flip-btn btn-game';
-        flipBtn.textContent = '↻ Otočit kartu';
 
         const cardEl = createCardElement(country, {
           compact: false,
           lazyMap: false,
           hintText: 'Otočit ↻',
-          playerIdx: pile.playerIdx,
-          onFlip: (flipped) => {
-            flipBtn.textContent = flipped ? backFlipLabel : '↻ Otočit kartu';
-            flipBtn.classList.toggle('is-flipped-state', flipped);
-          }
+          playerIdx: pile.playerIdx
         });
         cardEl.style.position = 'relative';
         cardEl.style.zIndex = '2';
         stackWrap.appendChild(cardEl);
         wrap.appendChild(stackWrap);
 
-        flipBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          cardEl.click();
-        });
-
-        const topicRow = document.createElement('div');
-        topicRow.className = 'stage-topic-row';
         const topicBar = document.createElement('div');
         topicBar.className = 'stage-topic-bar is-idle';
         topicBar.dataset.playerIdx = String(pile.playerIdx);
         updateTopicBarElement(topicBar, country, state.diceTopic !== '' ? Number(state.diceTopic) : null);
-        const specialSlot = document.createElement('div');
-        specialSlot.className = 'stage-special-slot is-empty';
-        specialSlot.dataset.playerIdx = String(pile.playerIdx);
-        topicRow.appendChild(topicBar);
-        topicRow.appendChild(specialSlot);
 
         const actions = document.createElement('div');
         actions.className = 'w-full grid grid-cols-2 gap-3 pt-1';
@@ -5936,8 +5911,7 @@
         actions.appendChild(btnKnow);
 
         controls.appendChild(header);
-        controls.appendChild(topicRow);
-        controls.appendChild(flipBtn);
+        controls.appendChild(topicBar);
         controls.appendChild(actions);
 
         const stealCtrl = buildStealControlElement(pile.playerIdx, renderMobileTableArena);
@@ -6037,49 +6011,25 @@
       } else {
         const country = pile.cards[pile.index];
         const remaining = pile.cards.length - pile.index - 1;
-        const isFlagDeck = (DECK_META[country.deck] || DECK_META.flags).mediaType === 'flag';
-        const backFlipLabel = isFlagDeck ? '↻ Zpět na vlajku' : '↻ Zpět na fotku';
 
         const stackWrap = document.createElement('div');
         stackWrap.className = `pile-stack-wrap${remaining > 0 ? ' has-depth' : ''}`;
-
-        // Vždy viditelné a pohodlné tlačítko otočení uvnitř jednotného panelu
-        const flipBtn = document.createElement('button');
-        flipBtn.type = 'button';
-        flipBtn.className = 'stage-flip-btn btn-game';
-        flipBtn.textContent = '↻ Otočit kartu';
 
         const cardEl = createCardElement(country, {
           compact: false,
           lazyMap: false,
           hintText: 'Otočit ↻',
-          playerIdx: pile.playerIdx,
-          onFlip: (flipped) => {
-            flipBtn.textContent = flipped ? backFlipLabel : '↻ Otočit kartu';
-            flipBtn.classList.toggle('is-flipped-state', flipped);
-          }
+          playerIdx: pile.playerIdx
         });
         cardEl.style.position = 'relative';
         cardEl.style.zIndex = '2';
         stackWrap.appendChild(cardEl);
         stage.appendChild(stackWrap);
 
-        flipBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          cardEl.click();
-        });
-
-        const topicRow = document.createElement('div');
-        topicRow.className = 'stage-topic-row';
         const topicBar = document.createElement('div');
         topicBar.className = 'stage-topic-bar is-idle';
         topicBar.dataset.playerIdx = String(pile.playerIdx);
         updateTopicBarElement(topicBar, country, state.diceTopic !== '' ? Number(state.diceTopic) : null);
-        const specialSlot = document.createElement('div');
-        specialSlot.className = 'stage-special-slot is-empty';
-        specialSlot.dataset.playerIdx = String(pile.playerIdx);
-        topicRow.appendChild(topicBar);
-        topicRow.appendChild(specialSlot);
 
         // Ovládací tlačítka hráče
         const actions = document.createElement('div');
@@ -6107,8 +6057,7 @@
         actions.appendChild(btnKnow);
 
         controls.appendChild(header);
-        controls.appendChild(topicRow);
-        controls.appendChild(flipBtn);
+        controls.appendChild(topicBar);
         controls.appendChild(actions);
 
         const stealCtrl = buildStealControlElement(pile.playerIdx, () => renderPlayerSeat(seat, pile, rot));
@@ -6216,13 +6165,11 @@
       const clampNum = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
       const hasStealWrap = Boolean(stage.querySelector('.stage-steal-wrap'));
       const isDone = Boolean(stage.querySelector('.stage-done-card'));
-      const specialSlot = stage.querySelector('.stage-special-slot');
-      const hasFullRowSpecial = Boolean(specialSlot && specialSlot.classList.contains('is-full-row'));
       const isWide = (availW / availH) > 1.35 && availW >= 460 && availH >= 200;
 
       const uiScale = isWide
-        ? clampNum(Math.min(availW / 680, availH / 340), 0.68, 1.42)
-        : clampNum(Math.min(availW / 460, availH / 400), 0.68, 1.42);
+        ? clampNum(Math.min(availW / 680, availH / 340), 0.70, 1.42)
+        : clampNum(Math.min(availW / 460, availH / 360), 0.70, 1.45);
 
       let cardW;
       let cardH;
@@ -6231,11 +6178,11 @@
       let sideW = 0;
 
       if (isWide) {
-        // Poměr ~58–62 % fotka / ~38–42 % jednotný vyvážený panel vpravo
-        sideW = Math.round(clampNum(availW * 0.39, 210, 420));
-        const colGap = Math.round(16 * uiScale);
+        // Zeštíhlený panel (~32 % šířky) -> maximální prostor pro fotku / vlajku (~66–68 %)
+        sideW = Math.round(clampNum(availW * 0.32, 185, 320));
+        const colGap = Math.round(14 * uiScale);
         const boxW = Math.max(180, availW - sideW - colGap);
-        const fit = fitCardInBox(boxW, availH, 1.25, 1.80);
+        const fit = fitCardInBox(boxW, availH, 1.35, 1.80);
         cardW = fit.cardW;
         cardH = fit.cardH;
         stageW = cardW + colGap + sideW;
@@ -6244,14 +6191,13 @@
         const innerGap = 7 * uiScale;
         const outerGap = 8 * uiScale;
         const headerH = 34 * uiScale;
-        const topicH = isDone ? 0 : ((hasFullRowSpecial ? 74 : 36) * uiScale);
-        const flipH = isDone ? 0 : Math.max(36, 42 * uiScale);
+        const topicH = isDone ? 0 : (30 * uiScale);
         const actionsH = isDone ? 0 : Math.max(38, 46 * uiScale);
         const stealH = (!isDone && hasStealWrap) ? Math.max(28, 33 * uiScale) : 0;
-        const innerRows = isDone ? 1 : (hasStealWrap ? 5 : 4);
-        const chromeH = Math.ceil(headerH + topicH + flipH + actionsH + stealH + (innerRows - 1) * innerGap + outerGap + 4);
+        const innerRows = isDone ? 1 : (hasStealWrap ? 4 : 3);
+        const chromeH = Math.ceil(headerH + topicH + actionsH + stealH + (innerRows - 1) * innerGap + outerGap + 4);
         const boxH = Math.max(96, availH - chromeH);
-        const fit = fitCardInBox(availW, boxH, 1.35, 1.85);
+        const fit = fitCardInBox(availW, boxH, 1.35, 1.80);
         cardW = fit.cardW;
         cardH = fit.cardH;
         stageW = cardW;
@@ -6260,7 +6206,7 @@
       const cardScale = clampNum(Math.min(cardW / 370, cardH / 225), 0.65, 1.72);
 
       stage.classList.toggle('stage-wide', isWide);
-      stage.classList.toggle('stage-wide-narrow', isWide && sideW < 220);
+      stage.classList.toggle('stage-wide-narrow', isWide && sideW < 215);
       stage.style.setProperty('--ui-scale', uiScale.toFixed(3));
       stage.style.setProperty('--card-scale', cardScale.toFixed(3));
       if (isWide) {
@@ -6808,11 +6754,35 @@
       });
     }
 
+    async function loadAnimalRanges() {
+      try {
+        const res = await fetch('./data/animal-ranges.json');
+        if (!res.ok) return;
+        const ranges = await res.json();
+        if (!ranges || typeof ranges !== 'object') return;
+        const animals = DECK_CARDS.animals || [];
+        let applied = 0;
+        animals.forEach((card) => {
+          const geom = ranges[card.id];
+          if (geom && (geom.type === 'Polygon' || geom.type === 'MultiPolygon') && Array.isArray(geom.coordinates)) {
+            card.rangePolygons = [geom];
+            MapEngine.cache.delete(`${card.deck}:${card.id}`);
+            applied++;
+          }
+        });
+        if (applied > 0) {
+          MapEngine.refreshRenderedMaps();
+        }
+      } catch (err) {
+        console.warn('Vektorové areály zvířat nebyly načteny; použiji záložní body.', err);
+      }
+    }
+
     async function initApp() {
       try {
         installAppZoomLock();
         registerAppServiceWorker();
-        await loadRepositoryDecks();
+        await Promise.all([loadRepositoryDecks(), loadAnimalRanges()]);
         configureBuiltinBlindMapModes();
         state.mixDeckIds = new Set(getRealDeckIds());
         renderDeckTabs();
