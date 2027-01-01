@@ -730,12 +730,33 @@
       box-shadow: 0 12px 28px rgba(41, 37, 36, 0.22);
     }
 
+    .card-scene.is-blindmap-back .card-info-col,
+    .card-scene.is-blindmap-back .card-map-col {
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .card-back .blind-map-local-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 9;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      overflow: hidden;
+      padding: 4px 5px;
+      border: 0;
+      border-radius: inherit;
+      background: #fbf8f1;
+      box-shadow: none;
+    }
+
     .blind-map-local-header,
     .blind-map-local-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 5px;
       flex: 0 0 auto;
       min-width: 0;
     }
@@ -743,18 +764,20 @@
     .blind-map-local-title {
       overflow: hidden;
       color: #292524;
-      font-size: clamp(11px, 1.4vw, 16px);
+      font-size: clamp(10px, calc(12px * var(--card-scale, 1)), 15px);
       font-weight: 900;
       text-overflow: ellipsis;
       white-space: nowrap;
+      flex: 1 1 auto;
+      min-width: 0;
     }
 
     .blind-map-local-legend {
       display: none;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       color: #57534e;
-      font-size: clamp(8px, 1vw, 11px);
+      font-size: clamp(8px, calc(9.5px * var(--card-scale, 1)), 11px);
       font-weight: 800;
       white-space: nowrap;
     }
@@ -763,20 +786,35 @@
       display: inline-flex;
     }
 
+    .blind-map-local-message {
+      flex: 0 0 auto;
+      font-size: 10px;
+      font-weight: 700;
+      color: #78716c;
+      text-align: center;
+    }
+
+    .blind-map-local-message:empty {
+      display: none;
+    }
+
     .blind-map-close-local,
     .blind-map-zoom-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex: 0 0 auto;
-      min-width: 38px;
-      min-height: 38px;
+      min-width: 28px;
+      min-height: 28px;
       border: 1px solid #e7d8c0;
-      border-radius: 11px;
+      border-radius: 8px;
       background: #fffaf1;
       color: #44403c;
+      font-size: 16px;
+      line-height: 1;
       font-weight: 900;
       touch-action: manipulation;
+      cursor: pointer;
     }
 
     .blind-map-local-container {
@@ -784,32 +822,32 @@
       flex: 1 1 auto;
       min-height: 0;
       overflow: hidden;
-      border-radius: 12px;
+      border-radius: 9px;
     }
 
     .blind-map-local-zoom {
       position: absolute;
-      top: 42px;
+      top: 5px;
       right: 5px;
       z-index: 3;
       display: flex;
-      gap: 4px;
+      gap: 3px;
     }
 
     .blind-map-zoom-btn {
-      min-width: 34px;
-      min-height: 34px;
-      border-radius: 10px;
+      min-width: 28px;
+      min-height: 28px;
+      border-radius: 8px;
       background: rgba(255, 250, 241, 0.94);
-      font-size: 17px;
-      box-shadow: 0 2px 7px rgba(41, 37, 36, 0.16);
+      font-size: 14px;
+      box-shadow: 0 2px 6px rgba(41, 37, 36, 0.16);
     }
 
     .blind-map-local-help,
     .blind-map-local-result {
       overflow: hidden;
       color: #57534e;
-      font-size: clamp(8px, 1vw, 12px);
+      font-size: clamp(8.5px, calc(10px * var(--card-scale, 1)), 12px);
       font-weight: 800;
       line-height: 1.15;
       text-overflow: ellipsis;
@@ -817,22 +855,52 @@
 
     .blind-map-local-result {
       color: #292524;
-      text-align: center;
+      text-align: left;
+    }
+
+    .blind-map-local-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex: 0 0 auto;
+    }
+
+    .blind-map-full-btn {
+      background: transparent;
+      border: 0;
+      padding: 2px 6px;
+      color: #78716c;
+      font-size: clamp(9px, calc(10.5px * var(--card-scale, 1)), 12.5px);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      white-space: nowrap;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .blind-map-full-btn:hover {
+      color: #292524;
+    }
+
+    .blind-map-full-btn.hidden {
+      display: none;
     }
 
     .blind-map-local-action {
       flex: 0 0 auto;
-      min-height: 42px;
-      padding: 5px 12px;
+      min-height: 30px;
+      padding: 4px 10px;
       border: 0;
-      border-radius: 12px;
+      border-radius: 9px;
       background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
       color: #fff;
-      font-size: clamp(10px, 1.2vw, 14px);
+      font-size: clamp(10px, calc(11.5px * var(--card-scale, 1)), 13.5px);
       font-weight: 900;
       white-space: nowrap;
-      box-shadow: 0 4px 10px rgba(120, 53, 15, 0.2);
+      box-shadow: 0 3px 8px rgba(120, 53, 15, 0.2);
       touch-action: manipulation;
+      cursor: pointer;
     }
 
     .card-fact-claim-btn:hover {
@@ -2862,7 +2930,7 @@
       return nearest;
     }
 
-    let blindMapSession = null;
+    const blindMapSessions = new Map();
 
     function isCzechiaCard(card) {
       return DECK_META[card.deck].mapType === 'czechia' ||
@@ -3059,6 +3127,7 @@
 
     function clientToSvgPoint(svgNode, clientX, clientY, rotationDeg, width, height) {
       const rect = svgNode.getBoundingClientRect();
+      if (rect.width < 40 || rect.height < 40) return null;
       const cx = rect.left + rect.width / 2;
       const cy = rect.top + rect.height / 2;
       const sx = clientX - cx;
@@ -3089,7 +3158,7 @@
       return [ux / scale + width / 2, uy / scale + height / 2];
     }
 
-    function attachBlindMapInteraction(svg, zoomLayer, width, height, rotationDeg) {
+    function attachBlindMapInteraction(svg, zoomLayer, width, height, rotationDeg, getSession = () => null) {
       const node = svg.node();
       const stateZoom = { k: 1, x: 0, y: 0 };
       const pointers = new Map();
@@ -3113,7 +3182,7 @@
         stateZoom.x = next.x;
         stateZoom.y = next.y;
         zoomLayer.attr('transform', `translate(${next.x},${next.y}) scale(${next.k})`);
-        const session = blindMapSession;
+        const session = getSession();
         if (session && session.node === node) {
           session.zoomTransform = window.d3.zoomIdentity.translate(next.x, next.y).scale(next.k);
           updateBlindMapMarkerScale(zoomLayer.node(), next.k);
@@ -3130,6 +3199,7 @@
 
       const onPointerDown = (event) => {
         const svgPt = clientToSvgPoint(node, event.clientX, event.clientY, rotationDeg, width, height);
+        if (!svgPt) return;
         pointers.set(event.pointerId, {
           clientX: event.clientX,
           clientY: event.clientY,
@@ -3164,6 +3234,7 @@
         const entry = pointers.get(event.pointerId);
         if (!entry) return;
         const svgPt = clientToSvgPoint(node, event.clientX, event.clientY, rotationDeg, width, height);
+        if (!svgPt) return;
         entry.clientX = event.clientX;
         entry.clientY = event.clientY;
         entry.svgPt = svgPt;
@@ -3207,9 +3278,9 @@
           pointers.size === 0;
         const tapSvgPt = entry ? entry.svgPt : clientToSvgPoint(node, event.clientX, event.clientY, rotationDeg, width, height);
         gesture = null;
-        if (!isTap) return;
+        if (!isTap || !tapSvgPt) return;
 
-        const session = blindMapSession;
+        const session = getSession();
         if (!session || session.node !== node || session.evaluated) return;
         const point = [
           (tapSvgPt[0] - stateZoom.x) / stateZoom.k,
@@ -3235,6 +3306,7 @@
       const onWheel = (event) => {
         event.preventDefault();
         const svgPt = clientToSvgPoint(node, event.clientX, event.clientY, rotationDeg, width, height);
+        if (!svgPt) return;
         const factor = event.deltaY < 0 ? 1.2 : 1 / 1.2;
         zoomAtPoint(factor, svgPt);
       };
@@ -3255,7 +3327,7 @@
       };
     }
 
-    function createCountryBlindMapSvg(card, rotationDeg = 0) {
+    function createCountryBlindMapSvg(card, rotationDeg = 0, getSession = () => null) {
       if (!window.d3) throw new Error('D3 se nepodařilo načíst.');
       const width = 900;
       const height = 560;
@@ -3313,11 +3385,11 @@
       markers.append('g').attr('class', 'blind-map-guess');
       markers.append('g').attr('class', 'blind-map-target');
 
-      const zoom = attachBlindMapInteraction(svg, zoomLayer, width, height, rotationDeg);
+      const zoom = attachBlindMapInteraction(svg, zoomLayer, width, height, rotationDeg, getSession);
       return { node: svg.node(), projection, targetPx, radiusPx, zoom, zoomLayer: zoomLayer.node() };
     }
 
-    function createWorldBlindMapSvg(card, mode, rotationDeg = 0) {
+    function createWorldBlindMapSvg(card, mode, rotationDeg = 0, getSession = () => null) {
       if (!window.d3) throw new Error('D3 se nepodařilo načíst.');
       const width = 900;
       const height = 560;
@@ -3404,7 +3476,7 @@
         throw new Error('Polohu karty nelze vykreslit na mapě.');
       }
 
-      const zoom = attachBlindMapInteraction(svg, zoomLayer, width, height, rotationDeg);
+      const zoom = attachBlindMapInteraction(svg, zoomLayer, width, height, rotationDeg, getSession);
 
       return {
         node: svg.node(),
@@ -3421,52 +3493,27 @@
       };
     }
 
-    function createBlindMapSvg(card, mode, rotationDeg = 0) {
+    function createBlindMapSvg(card, mode, rotationDeg = 0, getSession = () => null) {
       return mode === 'country'
-        ? createCountryBlindMapSvg(card, rotationDeg)
-        : createWorldBlindMapSvg(card, mode, rotationDeg);
+        ? createCountryBlindMapSvg(card, rotationDeg, getSession)
+        : createWorldBlindMapSvg(card, mode, rotationDeg, getSession);
     }
 
-    function prepareBlindMapHost(triggerButton) {
-      const seat = triggerButton.closest('.player-seat');
-      const stage = seat && seat.querySelector('.player-stage');
-      if (seat && stage) {
-        const rect = seat.getBoundingClientRect();
-        const rotation = Number(stage.dataset.rot || 0);
-        const sideways = Math.abs(rotation) === 90;
-        const previousStyle = {
-          width: stage.style.width,
-          height: stage.style.height,
-          position: stage.style.position,
-          zIndex: stage.style.zIndex,
-          transform: stage.style.transform
-        };
-        stage.classList.add('blind-map-stage-host');
-        stage.style.width = `${Math.floor(sideways ? rect.height : rect.width)}px`;
-        stage.style.height = `${Math.floor(sideways ? rect.width : rect.height)}px`;
-        stage.style.transform = `rotate(${rotation}deg)`;
-        return {
-          node: stage,
-          mobile: false,
-          rotation,
-          restore() {
-            stage.classList.remove('blind-map-stage-host');
-            Object.assign(stage.style, previousStyle);
-          }
-        };
-      }
-
-      const mobileHost = triggerButton.closest('.mobile-player-card-wrap');
-      if (mobileHost) {
-        mobileHost.classList.add('blind-map-mobile-host');
-        return {
-          node: mobileHost,
-          mobile: true,
-          rotation: 0,
-          restore() { mobileHost.classList.remove('blind-map-mobile-host'); }
-        };
-      }
-      return null;
+    function prepareBlindMapHost(triggerEl) {
+      const scene = triggerEl && triggerEl.classList && triggerEl.classList.contains('card-scene')
+        ? triggerEl
+        : (triggerEl && typeof triggerEl.closest === 'function' ? triggerEl.closest('.card-scene') : null);
+      const cardBack = scene && scene.querySelector('.card-back');
+      if (!scene || !cardBack) return null;
+      const seat = scene.closest('.player-seat');
+      const stage = scene.closest('.player-stage');
+      const rotation = Number((seat && seat.dataset.rot) || (stage && stage.dataset.rot) || 0);
+      return {
+        node: cardBack,
+        scene,
+        mobile: !seat,
+        rotation
+      };
     }
 
     function buildBlindMapOverlay(card) {
@@ -3481,7 +3528,7 @@
           <span class="blind-map-local-legend">
             <span class="text-stone-800">●</span><span>Tip</span>
             <span class="text-stone-400">•</span>
-            <span class="text-emerald-600">●</span><span>Skutečná poloha</span>
+            <span class="text-emerald-600">●</span><span>Cíl</span>
           </span>
         </div>
         <div class="blind-map-local-message" aria-live="polite">Načítám mapu…</div>
@@ -3493,32 +3540,39 @@
           </div>
         </div>
         <div class="blind-map-local-footer">
-          <div class="min-w-0">
+          <div class="min-w-0 flex-1">
             <div class="blind-map-local-help">Ťukni do mapy na místo svého tipu.</div>
             <div class="blind-map-local-result" aria-live="polite"></div>
           </div>
-          <button type="button" class="blind-map-local-action" disabled>Vyhodnotit tip</button>
+          <div class="blind-map-local-actions">
+            <button type="button" class="blind-map-full-btn hidden">Celá karta</button>
+            <button type="button" class="blind-map-local-action" disabled>Vyhodnotit</button>
+          </div>
         </div>
       `;
       const title = card.name || (Array.isArray(card.rows) ? card.rows[0] : '') || '';
       overlay.querySelector('.blind-map-local-title').textContent = title;
+      // Kliknutí uvnitř mapy nikdy nesmí kartu nechtěně otočit zpět
+      overlay.addEventListener('click', (event) => event.stopPropagation());
       return overlay;
     }
 
     function finishBlindMapEvaluation(session) {
-      const subject = session.mode === 'range' ? 'Oblast výskytu' : 'Skutečná poloha';
+      const subject = session.mode === 'range' ? 'Výskyt' : 'Cíl';
       const legend = session.overlay.querySelector('.blind-map-local-legend');
-      legend.innerHTML = `<span class="text-stone-800">●</span><span>Tvůj tip</span><span class="text-stone-400">•</span><span class="text-emerald-600">●</span><span>${subject}</span>`;
+      legend.innerHTML = `<span class="text-stone-800">●</span><span>Tip</span><span class="text-stone-400">•</span><span class="text-emerald-600">●</span><span>${subject}</span>`;
       legend.classList.add('is-visible');
       session.overlay.querySelector('.blind-map-local-help').textContent = '';
+      const fullBtn = session.overlay.querySelector('.blind-map-full-btn');
+      if (fullBtn) fullBtn.classList.remove('hidden');
       const action = session.overlay.querySelector('.blind-map-local-action');
       action.disabled = false;
-      action.textContent = 'Hotovo / Zavřít';
+      action.textContent = 'Hotovo';
       action.classList.add('is-done');
     }
 
     function awardBlindMapPoint(session) {
-      if (!session.hit || session.scoreAwarded || blindMapSession !== session || !state.tableActive) return false;
+      if (!session || !session.hit || session.scoreAwarded || blindMapSessions.get(session.key) !== session || !state.tableActive) return false;
       const pile = state.tablePiles[session.playerIdx];
       if (!pile || pile.done) return false;
 
@@ -3537,8 +3591,11 @@
       return true;
     }
 
-    async function openBlindMap(card, playerIdx, triggerButton) {
-      if (blindMapSession) closeBlindMap();
+    async function openBlindMap(card, playerIdx, triggerEl) {
+      const sessionKey = (playerIdx !== null && playerIdx !== undefined) ? playerIdx : 'solo';
+      if (blindMapSessions.has(sessionKey)) {
+        closeBlindMap(sessionKey, { immediate: true });
+      }
       if (typeof closeArenaMenu === 'function') closeArenaMenu();
       const topicIdx = state.diceTopic !== '' ? Number(state.diceTopic) : null;
       const mode = getBlindMapMode(card, topicIdx) || getBlindMapMode(card);
@@ -3546,14 +3603,20 @@
         showToast('Pro toto pole není nastaven režim slepé mapy.');
         return;
       }
-      const host = prepareBlindMapHost(triggerButton);
+      const host = prepareBlindMapHost(triggerEl);
       if (!host) {
-        showToast('Slepou mapu nelze otevřít mimo hráčovu herní plochu.');
+        showToast('Slepou mapu nelze otevřít mimo kartu hráče.');
         return;
       }
       const overlay = buildBlindMapOverlay(card);
+      host.node.querySelectorAll('.blind-map-local-overlay').forEach((oldEl) => oldEl.remove());
       host.node.appendChild(overlay);
+      host.scene.classList.remove('is-cloze-back');
+      host.scene.classList.add('is-blindmap-back', 'is-flipped');
+      Sound.flip();
+
       const session = {
+        key: sessionKey,
         card,
         mode,
         playerIdx,
@@ -3561,21 +3624,40 @@
         overlay,
         node: null,
         zoom: null,
-        zoomTransform: window.d3.zoomIdentity,
+        zoomTransform: window.d3 ? window.d3.zoomIdentity : { k: 1, x: 0, y: 0, apply: (p) => p },
         guessPx: null,
         guessLonLat: null,
         evaluated: false,
-        triggerButton
+        triggerEl
       };
-      blindMapSession = session;
+      blindMapSessions.set(sessionKey, session);
 
-      overlay.querySelector('.blind-map-close-local').addEventListener('click', closeBlindMap);
-      overlay.querySelector('.blind-map-local-action').addEventListener('click', () => {
+      overlay.querySelector('.blind-map-close-local').addEventListener('click', (event) => {
+        event.stopPropagation();
+        if (session.evaluated) awardBlindMapPoint(session);
+        closeBlindMap(session, { flipBack: true });
+      });
+      const fullBtn = overlay.querySelector('.blind-map-full-btn');
+      if (fullBtn) {
+        fullBtn.addEventListener('click', (event) => {
+          event.stopPropagation();
+          awardBlindMapPoint(session);
+          const mapCol = host.scene.querySelector('.card-map-col');
+          if (mapCol && mapCol.dataset.mapHydrated !== '1') {
+            mapCol.innerHTML = MapEngine.renderSVG(card);
+            mapCol.dataset.mapHydrated = '1';
+          }
+          closeBlindMap(session, { keepFlipped: true });
+          Sound.tap();
+        });
+      }
+      overlay.querySelector('.blind-map-local-action').addEventListener('click', (event) => {
+        event.stopPropagation();
         if (session.evaluated) {
           awardBlindMapPoint(session);
-          closeBlindMap();
+          closeBlindMap(session, { flipBack: true });
         } else {
-          evaluateBlindMapGuess();
+          evaluateBlindMapGuess(session);
         }
       });
       overlay.querySelectorAll('.blind-map-zoom-btn').forEach((button) => {
@@ -3590,29 +3672,59 @@
 
       try {
         await MapEngine.load();
-        if (blindMapSession !== session) return;
+        if (blindMapSessions.get(sessionKey) !== session) return;
         if (!MapEngine.features) {
           throw new Error('Mapová data světa nejsou dostupná. Zkontroluj připojení a zkus to znovu.');
         }
-        const map = createBlindMapSvg(card, mode, host.rotation || 0);
+        const map = createBlindMapSvg(card, mode, host.rotation || 0, () => blindMapSessions.get(sessionKey) === session ? session : null);
         Object.assign(session, map);
         overlay.querySelector('.blind-map-local-container').appendChild(map.node);
         overlay.querySelector('.blind-map-local-message').textContent = '';
       } catch (error) {
-        if (blindMapSession === session) {
+        if (blindMapSessions.get(sessionKey) === session) {
           overlay.querySelector('.blind-map-local-message').textContent =
             error.message || 'Slepou mapu se nepodařilo vykreslit.';
         }
       }
     }
 
-    function closeBlindMap() {
-      const session = blindMapSession;
+    function closeBlindMap(target = null, opts = {}) {
+      if (target === null || target === undefined) {
+        [...blindMapSessions.values()].forEach((s) => closeBlindMap(s, { immediate: true }));
+        return;
+      }
+      const session = typeof target === 'object' ? target : blindMapSessions.get(target);
       if (!session) return;
-      blindMapSession = null;
+      if (blindMapSessions.get(session.key) === session) {
+        blindMapSessions.delete(session.key);
+      }
+
+      const { flipBack = false, keepFlipped = false, immediate = false } = opts;
+      const scene = session.host && session.host.scene;
+
+      if (keepFlipped) {
+        session.overlay.remove();
+        if (scene) scene.classList.remove('is-blindmap-back');
+        return;
+      }
+
+      if (flipBack && !immediate && scene) {
+        scene.classList.remove('is-flipped');
+        Sound.flip();
+        setTimeout(() => {
+          session.overlay.remove();
+          if (!scene.classList.contains('is-flipped') && blindMapSessions.get(session.key) !== session) {
+            scene.classList.remove('is-blindmap-back');
+          }
+        }, 320);
+        return;
+      }
+
       session.overlay.remove();
-      session.host.restore();
-      if (session.triggerButton && session.triggerButton.isConnected) session.triggerButton.focus();
+      if (scene) {
+        scene.classList.remove('is-blindmap-back');
+        if (!immediate) scene.classList.remove('is-flipped');
+      }
     }
 
     function evaluateWorldBlindMapGuess(session) {
@@ -3760,8 +3872,7 @@
       updateBlindMapMarkerScale(session.zoomLayer, session.zoomTransform.k);
     }
 
-    function evaluateBlindMapGuess() {
-      const session = blindMapSession;
+    function evaluateBlindMapGuess(session = null) {
       if (!session || !session.guessPx || session.evaluated) return;
       session.evaluated = true;
       if (session.mode === 'world') {
@@ -5177,6 +5288,9 @@
 
         const showMapBadge = Boolean(hasTopic && card && getBlindMapMode(card, topicIdx));
         frontEl.classList.toggle('blind-map-active', showMapBadge);
+        if (!showMapBadge) {
+          sceneEl.classList.remove('is-blindmap-back');
+        }
       });
 
       // Aktualizace otočených štítků u každého hráče
@@ -5198,7 +5312,7 @@
 
     function rollTableDice() {
       if (state.diceRolling) return;
-      if (blindMapSession) closeBlindMap();
+      if (blindMapSessions.size > 0) closeBlindMap();
       if (typeof closeArenaMenu === 'function') closeArenaMenu();
       state.diceRolling = true;
 
@@ -5770,7 +5884,7 @@
     }
 
     function renderMobileTableArena() {
-      if (blindMapSession) closeBlindMap();
+      if (blindMapSessions.size > 0) closeBlindMap();
       detachTableResizeObserver();
       const arena = document.getElementById('table-arena');
       const grid = document.getElementById('table-arena-grid');
@@ -5926,7 +6040,7 @@
     }
 
     function renderTableArena() {
-      if (blindMapSession) closeBlindMap();
+      if (blindMapSessions.size > 0) closeBlindMap();
       const mobile = isMobileTableLayout();
       state.tableMobileMode = mobile;
 
@@ -6245,7 +6359,7 @@
       const { silent = false } = opts;
       const pile = state.tablePiles[playerIdx];
       if (!pile || pile.done) return;
-      if (blindMapSession) closeBlindMap();
+      if (blindMapSessions.has(playerIdx)) closeBlindMap(playerIdx, { immediate: true });
 
       if (state.activeStealFromIdx === playerIdx) state.activeStealFromIdx = null;
 
@@ -6330,7 +6444,7 @@
     }
 
     function exitTableArena() {
-      if (blindMapSession) closeBlindMap();
+      if (blindMapSessions.size > 0) closeBlindMap();
       detachTableResizeObserver();
       closeArenaMenu();
       state.tableActive = false;
@@ -6695,7 +6809,7 @@
       window.addEventListener('resize', () => {
         updateDeckTabsScrollFade();
         if (!state.tableActive) return;
-        if (blindMapSession) closeBlindMap();
+        if (blindMapSessions.size > 0) closeBlindMap();
         if (isMobileTableLayout() !== state.tableMobileMode) {
           renderTableArena();
         } else if (!state.tableMobileMode) {
