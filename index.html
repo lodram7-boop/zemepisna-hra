@@ -18,7 +18,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <!-- D3 & TopoJSON pro vykreslování regionálních map na rubové straně karet -->
   <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js" defer></script>
@@ -39,7 +39,7 @@
       min-height: 100%;
       background-color: #f4efe6;
       color: #1c1917;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
       touch-action: manipulation;
@@ -101,8 +101,8 @@
       transition: transform 0.62s cubic-bezier(0.22, 0.9, 0.32, 1);
       border-radius: 16px;
       box-shadow:
-        0 14px 30px -10px rgba(45, 31, 14, 0.28),
-        0 4px 10px -2px rgba(45, 31, 14, 0.14);
+        0 12px 26px -10px rgba(45, 31, 14, 0.24),
+        0 3px 8px -2px rgba(45, 31, 14, 0.12);
     }
 
     .card-scene.is-flipped .card-inner {
@@ -123,13 +123,48 @@
 
     /* Líc karty: vlajky bez ořezu a deformace v plném nativním poměru stran */
     .card-front {
-      background-color: #f6f2ea;
+      background-color: #fdfbf7;
       transform: rotateY(0deg);
       -webkit-transform: rotateY(0deg);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 2.5%;
+    }
+
+    /* Hmatatelný krémový tiskový rámeček (subtilní 4 px pro 4 hráče, 6 px pro Po jednom) */
+    #table-arena .card-front {
+      border: 4px solid #fdfbf7;
+      box-shadow: inset 0 0 0 1px rgba(120, 100, 75, 0.14);
+    }
+
+    #table-arena.is-single-view .card-front {
+      border-width: 6px;
+    }
+
+    /* Čistší Galerie: jemný slonovinový podklad a tenký rámeček kolem vlajek */
+    #view-gallery .card-front:not(.is-photo-card) {
+      background-color: #fcfaf5;
+      border: 1px solid rgba(120, 100, 75, 0.14);
+    }
+
+    #view-gallery .card-back {
+      background: linear-gradient(155deg, #fcfaf5 0%, #f5efe2 100%);
+    }
+
+    #view-gallery .card-front img.flag-img {
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 100%;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 3px;
+      filter: drop-shadow(0 2px 5px rgba(28, 25, 23, 0.08));
+    }
+
+    #view-gallery .card-front img.flag-img[data-flag-code="np"] {
+      border: 0;
+      border-radius: 0;
     }
 
     .card-front img.flag-img {
@@ -298,7 +333,7 @@
       bottom: auto;
     }
 
-    /* Štítek vylosovaného pole otočený čelem ke každému hráči */
+    /* Pasivní světlý odznak vylosovaného pole (vizuálně oddělený od klikacích tlačítek) */
     .stage-topic-bar {
       width: 100%;
       display: flex;
@@ -307,29 +342,31 @@
       gap: 6px;
       padding: 4px 10px;
       border-radius: 11px;
-      background: linear-gradient(135deg, #292524 0%, #44403c 100%);
-      color: #fef3c7;
-      border: 1px solid rgba(251, 191, 36, 0.55);
-      box-shadow: 0 3px 10px rgba(28, 25, 23, 0.22);
+      background: rgba(255, 252, 246, 0.84);
+      color: #292524;
+      border: 1px solid rgba(41, 37, 36, 0.14);
+      box-shadow: none;
       font-size: 11.5px;
-      font-weight: 800;
+      font-weight: 700;
       line-height: 1.15;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      pointer-events: none;
+      user-select: none;
     }
 
     .stage-topic-bar.is-idle {
-      background: rgba(255, 250, 241, 0.72);
+      background: rgba(255, 252, 246, 0.52);
       color: #78716c;
-      border-color: rgba(168, 130, 74, 0.35);
+      border: 1px dashed rgba(41, 37, 36, 0.16);
       box-shadow: none;
     }
 
     .stage-topic-icon {
       width: 14px;
       height: 14px;
-      color: #fbbf24;
+      color: #b45309;
       flex-shrink: 0;
       display: inline-flex;
       align-items: center;
@@ -388,7 +425,7 @@
       color: #57534e;
     }
 
-    /* Jemný nevtíravý odznak režimu na líci karty (Mapa / Tajný fakt) */
+    /* Jemný nevtíravý odznak režimu na líci karty (Mapa uprostřed dole / Tajný fakt v rohu) */
     .card-mode-badge {
       display: none;
       position: absolute;
@@ -397,23 +434,70 @@
       z-index: 6;
       padding: 4px 10px;
       border-radius: 9999px;
-      background: rgba(24, 20, 16, 0.78);
-      color: #fef3c7;
-      border: 1px solid rgba(251, 191, 36, 0.55);
+      background: rgba(41, 37, 36, 0.86);
+      color: #fafaf9;
+      border: 1px solid rgba(255, 255, 255, 0.24);
       backdrop-filter: blur(5px);
       -webkit-backdrop-filter: blur(5px);
-      font-size: clamp(10px, calc(11.5px * var(--card-scale, 1)), 15px);
-      font-weight: 800;
+      font-size: clamp(10px, calc(11.5px * var(--card-scale, 1)), 14.5px);
+      font-weight: 700;
       line-height: 1.15;
       pointer-events: none;
-      box-shadow: 0 3px 10px rgba(20, 14, 8, 0.28);
+      box-shadow: 0 4px 12px rgba(20, 14, 8, 0.26);
+      white-space: nowrap;
+    }
+
+    .card-mode-badge.is-map {
+      top: auto;
+      right: auto;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 5px 12px;
+      gap: 5px;
+    }
+
+    .card-mode-badge svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+    }
+
+    .deck-svg-icon {
+      width: 18px;
+      height: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .deck-svg-icon svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .ui-svg-icon {
+      width: 16px;
+      height: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ui-svg-icon svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
     #table-arena .card-front.blind-map-active .card-mode-badge.is-map,
     #table-arena .card-front.has-fact-clue.fact-mode-active .card-mode-badge.is-fact {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
     }
 
     /* Čistý rub karty pro režim „Tajný fakt“ (pouze hádanka + „Odhalit odpověď“) */
@@ -472,8 +556,13 @@
     .card-cloze-text .fact-answer {
       color: #7c2d12;
       background: rgba(251, 191, 36, 0.50);
-      padding: 0 5px;
+      padding: 0 4px;
       border-radius: 5px;
+    }
+
+    .card-cloze-text .fact-answer.has-trailing-punct {
+      padding-right: 1px;
+      margin-right: 0;
     }
 
     .card-cloze-reveal-btn {
@@ -516,12 +605,13 @@
       color: #292524;
     }
 
-    /* Na stole zůstává fotka/vlajka čistá – interakce jde přímo ťuknutím na kartu */
-    #table-arena .card-front .card-flip-hint,
+    /* Na stole zůstává fotka/vlajka čistá – jen jemná ikonka otočení na běžných kartách */
     #table-arena .card-front .card-map-claim-btn,
     #table-arena .card-front .card-fact-claim-btn,
     #table-arena .card-front .card-fact-clue,
-    #table-arena .card-front .card-stat-clue {
+    #table-arena .card-front .card-stat-clue,
+    #table-arena .card-front.blind-map-active .card-flip-hint,
+    #table-arena .card-front.fact-mode-active .card-flip-hint {
       display: none !important;
       pointer-events: none !important;
     }
@@ -534,7 +624,7 @@
       display: none !important;
     }
 
-    /* Jednotný panel ovládacích prvků u karty (hlavička, úkol, Otočit, Nevěděl/Věděl, krádež) */
+    /* Jednotný panel ovládacích prvků u karty (hlavička, úkol, Nevěděl/Věděl, krádež) */
     .table-card-controls {
       position: relative;
       z-index: 5;
@@ -544,6 +634,147 @@
       justify-content: center;
       gap: calc(7px * var(--ui-scale, 1));
       min-width: 0;
+    }
+
+    .single-dice-slot {
+      display: none;
+    }
+
+    #table-arena.is-single-view .single-dice-slot,
+    #table-arena.is-solo-desktop .single-dice-slot {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      margin-bottom: calc(4px * var(--ui-scale, 1));
+    }
+
+    #table-arena.is-single-view .player-stage .stage-btn {
+      white-space: nowrap;
+      padding: calc(9px * var(--ui-scale)) calc(10px * var(--ui-scale));
+      font-size: clamp(12px, calc(13.5px * var(--ui-scale)), 17px);
+    }
+
+    #table-arena.is-single-view:not(.is-mix-deck) .player-stage .stage-topic-bar,
+    #table-arena.is-solo-desktop:not(.is-mix-deck) .player-stage .stage-topic-bar {
+      display: none;
+    }
+
+    .stage-row-top,
+    .stage-row-actions {
+      display: flex;
+      flex-direction: column;
+      gap: calc(7px * var(--ui-scale, 1));
+      width: 100%;
+      min-width: 0;
+    }
+
+    .steal-label-short {
+      display: none;
+    }
+
+    /* Při otevřené slepé mapě skryj konkurenční tlačítka v okolí karty – jediná akce je v patičce mapy */
+    .player-stage.is-blindmap-open .stage-row-actions,
+    .player-stage.is-blindmap-open .stage-actions,
+    .player-stage.is-blindmap-open .stage-steal-wrap,
+    .mobile-player-card-wrap.is-blindmap-open .mobile-bottom-actions {
+      display: none !important;
+    }
+
+    /* Kompaktní 2řádkové ovládání pro stolní sloty Vlevo/Vpravo (sides) a vertikální sloty */
+    #table-arena:not(.is-mobile-mode) .player-stage.stage-compact-2row .table-card-controls {
+      gap: calc(6px * var(--ui-scale, 1));
+    }
+
+    #table-arena:not(.is-mobile-mode) .player-stage.stage-compact-2row .stage-row-top {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: calc(6px * var(--ui-scale, 1));
+    }
+
+    #table-arena:not(.is-mobile-mode) .player-stage.stage-compact-2row .stage-header {
+      flex: 1 1 auto;
+      min-width: 0;
+      width: auto;
+      padding: calc(4px * var(--ui-scale, 1)) calc(8px * var(--ui-scale, 1));
+      gap: calc(6px * var(--ui-scale, 1));
+    }
+
+    #table-arena:not(.is-mobile-mode) .player-stage.stage-compact-2row .stage-stats {
+      gap: calc(5px * var(--ui-scale, 1));
+      font-size: clamp(10.5px, calc(12px * var(--ui-scale, 1)), 15px);
+    }
+
+    #table-arena:not(.is-mobile-mode) .player-stage.stage-compact-2row .stage-topic-bar {
+      flex: 0 1 auto;
+      width: auto;
+      max-width: 46%;
+      padding: calc(4px * var(--ui-scale, 1)) calc(9px * var(--ui-scale, 1));
+      font-size: clamp(10px, calc(11.5px * var(--ui-scale, 1)), 14px);
+      min-height: 28px;
+    }
+
+    #table-arena:not(.is-mobile-mode) .player-stage.stage-compact-2row .stage-row-actions {
+      flex-direction: row;
+      align-items: stretch;
+      gap: calc(6px * var(--ui-scale, 1));
+    }
+
+    #table-arena:not(.is-mobile-mode) .player-stage.stage-compact-2row .stage-actions {
+      flex: 1 1 auto;
+      display: flex;
+      gap: calc(6px * var(--ui-scale, 1));
+      min-width: 0;
+    }
+
+    #table-arena:not(.is-mobile-mode) .player-stage.stage-compact-2row .stage-btn {
+      flex: 1 1 0;
+      min-height: 42px;
+      padding: 6px 8px;
+      white-space: nowrap;
+      font-size: clamp(11.5px, calc(13px * var(--ui-scale, 1)), 16px);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #table-arena:not(.is-mobile-mode) .player-stage.stage-compact-2row .btn-bonus-tag {
+      display: none;
+    }
+
+    #table-arena:not(.is-mobile-mode) .player-stage.stage-compact-2row .stage-steal-wrap {
+      flex: 0 0 auto;
+      width: auto;
+      display: flex;
+      align-items: stretch;
+    }
+
+    #table-arena:not(.is-mobile-mode) .player-stage.stage-compact-2row .stage-steal-btn {
+      min-height: 42px;
+      padding: 6px 10px;
+      white-space: nowrap;
+      font-size: clamp(11px, calc(12px * var(--ui-scale, 1)), 14.5px);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #table-arena:not(.is-mobile-mode) .player-stage.stage-compact-2row .steal-label-full {
+      display: none;
+    }
+
+    #table-arena:not(.is-mobile-mode) .player-stage.stage-compact-2row .steal-label-short {
+      display: inline;
+    }
+
+    #table-arena:not(.is-mobile-mode) .player-stage.stage-compact-2row .stage-row-actions.is-picking-steal .stage-actions {
+      display: none;
+    }
+
+    #table-arena:not(.is-mobile-mode) .player-stage.stage-compact-2row .stage-row-actions.is-picking-steal .stage-steal-wrap {
+      flex: 1 1 auto;
+      width: 100%;
     }
 
     /* Jemný fade okraj pro horizontální scroll balíčků na malých obrazovkách */
@@ -754,18 +985,30 @@
       display: none;
     }
 
-    #table-dice-hub.die-hub-single {
-      top: calc(60px + env(safe-area-inset-top, 0px));
-      left: 50%;
-      transform: translateX(-50%);
-      --die-size: 58px;
-      --die-half: 29px;
-      gap: 5px;
+    #table-arena.is-single-view .player-stage .stage-header {
+      display: none;
     }
 
-    #table-dice-hub.die-hub-single .die-label-pill {
-      padding: 3px 11px;
-      font-size: 12px;
+    #table-arena.is-single-view .player-stage.is-done-stage .table-card-controls {
+      display: none;
+    }
+
+    #table-dice-hub.die-hub-docked,
+    #table-dice-hub.die-hub-single.die-hub-docked {
+      position: static;
+      left: auto;
+      top: auto;
+      transform: none;
+      pointer-events: auto;
+      --die-size: 68px;
+      --die-half: 34px;
+      gap: 6px;
+      width: 100%;
+    }
+
+    #table-dice-hub.die-hub-docked .die-label-pill {
+      padding: 4px 12px;
+      font-size: 13px;
     }
 
     .arena-menu-wrap.menu-pos-top {
@@ -774,10 +1017,15 @@
       transform: translateX(-50%);
     }
 
-    .arena-menu-wrap.menu-pos-bottom {
-      bottom: calc(8px + env(safe-area-inset-bottom, 0px));
-      left: 50%;
-      transform: translateX(-50%);
+    .arena-menu-wrap.menu-pos-inline {
+      position: relative;
+      top: auto;
+      left: auto;
+      right: auto;
+      bottom: auto;
+      transform: none;
+      z-index: 95;
+      flex-shrink: 0;
     }
 
     .arena-menu-wrap.menu-pos-right {
@@ -832,10 +1080,11 @@
       transform: translateX(-50%);
     }
 
-    .arena-menu-wrap.menu-pos-bottom .arena-menu-panel {
-      bottom: calc(100% + 8px);
-      left: 50%;
-      transform: translateX(-50%);
+    .arena-menu-wrap.menu-pos-inline .arena-menu-panel {
+      top: calc(100% + 8px);
+      right: 0;
+      left: auto;
+      transform: none;
     }
 
     .arena-menu-wrap.menu-pos-right .arena-menu-panel {
@@ -1063,18 +1312,28 @@
 
     .blind-map-local-action {
       flex: 0 0 auto;
-      min-height: 30px;
-      padding: 4px 10px;
+      min-height: 34px;
+      padding: 5px 12px;
       border: 0;
       border-radius: 9px;
       background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
       color: #fff;
-      font-size: clamp(10px, calc(11.5px * var(--card-scale, 1)), 13.5px);
+      font-size: clamp(10.5px, calc(12px * var(--card-scale, 1)), 14px);
       font-weight: 900;
       white-space: nowrap;
       box-shadow: 0 3px 8px rgba(120, 53, 15, 0.2);
       touch-action: manipulation;
       cursor: pointer;
+    }
+
+    .blind-map-local-action.is-done.is-hit {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      box-shadow: 0 4px 10px rgba(5, 150, 105, 0.28);
+    }
+
+    .blind-map-local-action.is-done:not(.is-hit) {
+      background: linear-gradient(135deg, #44403c 0%, #292524 100%);
+      color: #fef3c7;
     }
 
     .card-fact-claim-btn:hover {
@@ -1124,7 +1383,7 @@
 
     .fact-blank {
       display: inline-block;
-      padding: 0 6px;
+      padding: 0 5px;
       margin: 0 1px;
       border-radius: 5px;
       background: rgba(251, 191, 36, 0.24);
@@ -1132,6 +1391,11 @@
       color: #fde68a;
       font-weight: 900;
       letter-spacing: 0.02em;
+    }
+
+    .fact-blank.has-trailing-punct {
+      padding-right: 2px;
+      margin-right: 0;
     }
 
     .fact-blank .fact-hint {
@@ -1146,8 +1410,13 @@
       color: #9a3412;
       font-weight: 900;
       background: rgba(251, 191, 36, 0.28);
-      padding: 0 3px;
+      padding: 0 2.5px;
       border-radius: 4px;
+    }
+
+    .fact-answer.has-trailing-punct {
+      padding-right: 0.5px;
+      margin-right: 0;
     }
 
     .card-scene.is-topic-fact .info-row.is-fact-row .fact-answer {
@@ -1270,17 +1539,23 @@
     .card-flip-hint {
       position: absolute;
       bottom: 8px;
-      right: 10px;
-      background: rgba(20, 18, 16, 0.66);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 9px;
+      right: 8px;
+      width: 26px;
+      height: 26px;
+      padding: 0;
       border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(41, 37, 36, 0.42);
+      color: rgba(255, 255, 255, 0.90);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1;
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
       pointer-events: none;
-      letter-spacing: 0.01em;
+      z-index: 4;
     }
 
     /* Rub karty: věrný vzhled dle předlohy (údaje vlevo + svislá linka + mapa vpravo) */
@@ -1361,6 +1636,17 @@
       display: block;
     }
 
+    .info-body {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .info-field-label {
+      display: none;
+    }
+
     .info-text {
       line-height: 1.15;
       overflow: hidden;
@@ -1369,6 +1655,60 @@
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       word-break: break-word;
+    }
+
+    /* Čitelnější kniha karet s mikro-popisky POUZE v galerii Všechny karty */
+    #view-gallery .card-info-col {
+      width: 56%;
+      padding: 8px 8px 8px 10px;
+      justify-content: flex-start;
+      gap: 4.5px;
+    }
+
+    #view-gallery .card-map-col {
+      width: 44%;
+    }
+
+    #view-gallery .info-row {
+      align-items: flex-start;
+      gap: 5px;
+    }
+
+    #view-gallery .info-icon {
+      width: 14px;
+      height: 14px;
+      margin-top: 2px;
+    }
+
+    #view-gallery .info-field-label {
+      display: block;
+      font-size: 7.8px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #8c7a62;
+      line-height: 1.08;
+      margin-bottom: 1px;
+    }
+
+    #view-gallery .info-name {
+      font-size: 12.5px;
+      line-height: 1.15;
+    }
+
+    #view-gallery .info-capital {
+      font-size: 11px;
+      line-height: 1.18;
+    }
+
+    #view-gallery .info-value {
+      font-size: 10.5px;
+      line-height: 1.2;
+    }
+
+    #view-gallery .info-row.is-fact-row .info-text {
+      font-size: 9.5px;
+      line-height: 1.22;
     }
 
     /* Řádek tajného faktu se nesmí nikdy useknout, aby byla vždy vidět celá správná odpověď */
@@ -1459,9 +1799,11 @@
     }
 
     .card-compact .card-flip-hint {
-      font-size: 9px;
-      padding: 2px 6px;
-      bottom: 5px;
+      width: 24px;
+      height: 24px;
+      font-size: 12px;
+      padding: 0;
+      bottom: 6px;
       right: 6px;
     }
 
@@ -1504,10 +1846,12 @@
     }
 
     .card-large .card-flip-hint {
-      font-size: 12.5px;
-      padding: 4px 11px;
+      width: 30px;
+      height: 30px;
+      font-size: 15px;
+      padding: 0;
       bottom: 10px;
-      right: 12px;
+      right: 10px;
     }
 
     @media (max-width: 480px) {
@@ -1527,11 +1871,22 @@
       z-index: 60;
       background-color: #e8decb;
       background-image:
-        radial-gradient(circle at 50% 50%, rgba(255, 250, 240, 0.65) 0%, rgba(218, 200, 170, 0.45) 100%),
-        repeating-linear-gradient(45deg, rgba(130, 106, 72, 0.03) 0px, rgba(130, 106, 72, 0.03) 2px, transparent 2px, transparent 10px);
+        radial-gradient(circle at 50% 50%, rgba(255, 250, 240, 0.65) 0%, rgba(218, 200, 170, 0.45) 100%);
       overflow: hidden;
       overscroll-behavior: none;
       touch-action: manipulation;
+    }
+
+    /* Sotva znatelná textura teplého papíru (2,8 % SVG noise, neblokuje kliknutí) */
+    #table-arena::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
     }
 
     #table-arena:not(.is-mobile-mode) {
@@ -1548,7 +1903,7 @@
       bottom: 0;
       left: 50%;
       width: 0;
-      border-left: 1px solid rgba(120, 102, 78, 0.16);
+      border-left: 1px solid rgba(120, 100, 75, 0.14);
       pointer-events: none;
       z-index: 5;
     }
@@ -1559,7 +1914,7 @@
       right: 0;
       top: 50%;
       height: 0;
-      border-top: 1px solid rgba(120, 102, 78, 0.16);
+      border-top: 1px solid rgba(120, 100, 75, 0.14);
       pointer-events: none;
       z-index: 5;
     }
@@ -1668,10 +2023,12 @@
     }
 
     #table-arena:not(.is-mobile-mode) .player-stage .card-flip-hint {
-      font-size: clamp(9.5px, calc(11px * var(--card-scale)), 17px);
-      padding: calc(3px * var(--card-scale)) calc(9px * var(--card-scale));
+      width: clamp(22px, calc(26px * var(--card-scale)), 32px);
+      height: clamp(22px, calc(26px * var(--card-scale)), 32px);
+      font-size: clamp(11px, calc(13px * var(--card-scale)), 16px);
+      padding: 0;
       bottom: calc(8px * var(--card-scale));
-      right: calc(10px * var(--card-scale));
+      right: calc(8px * var(--card-scale));
     }
 
     #table-arena:not(.is-mobile-mode) .player-stage .card-fact-clue,
@@ -1814,6 +2171,25 @@
       grid-column: 1 / -1;
     }
 
+    /* Tabulkové číslice, aby při změně skóre/pořadí nic neposkakovalo */
+    .stage-stats,
+    .single-player-chip,
+    .mobile-turn-chip,
+    .mobile-header-stats,
+    .info-value,
+    .stat-tolerance,
+    .blind-map-local-result,
+    #gallery-count,
+    #table-deal-summary,
+    #table-results-list {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stage-btn,
+    .mobile-bottom-actions .stage-actions button {
+      white-space: nowrap;
+    }
+
     .stage-btn {
       padding: calc(9px * var(--ui-scale)) calc(12px * var(--ui-scale));
       min-height: clamp(38px, calc(46px * var(--ui-scale)), 66px);
@@ -1835,7 +2211,7 @@
       font-size: clamp(10px, calc(11.5px * var(--ui-scale)), 17px);
     }
 
-    /* Vizuální kupička karet pod aktuální kartou hráče */
+    /* Vizuální kupička karet pod aktuální kartou (subtilní pro 4 hráče, plastičtější v Po jednom) */
     .pile-stack-wrap {
       position: relative;
       width: 100%;
@@ -1846,22 +2222,30 @@
       content: '';
       position: absolute;
       inset: 0;
-      border-radius: 12px;
-      background: #faf6ee;
-      border: 1px solid #d5c3a1;
+      border-radius: 14px;
+      background: #fdfbf7;
+      border: 1px solid rgba(120, 100, 75, 0.22);
       pointer-events: none;
     }
 
     .pile-stack-wrap.has-depth::before {
-      transform: translate(3px, 4px);
+      transform: translate(2px, 2.5px);
       z-index: 0;
-      opacity: 0.78;
+      opacity: 0.86;
     }
 
     .pile-stack-wrap.has-depth::after {
-      transform: translate(6px, 7px);
+      transform: translate(4px, 5px);
       z-index: -1;
-      opacity: 0.45;
+      opacity: 0.56;
+    }
+
+    #table-arena.is-single-view .pile-stack-wrap.has-depth::before {
+      transform: translate(3px, 4px);
+    }
+
+    #table-arena.is-single-view .pile-stack-wrap.has-depth::after {
+      transform: translate(6px, 7px);
     }
 
     /* ===== 3D KOSTKA UPROSTŘED STOLU ===== */
@@ -1901,15 +2285,15 @@
       transform: translateX(-50%);
     }
 
-    /* Mobilní režim stolní hry (1 velká karta na obrazovce, střídání hráčů – tablet zůstává beze změny) */
+    /* Mobilní režim stolní hry (1 velká karta na obrazovce, tlačítka v zóně palce dole) */
     #table-arena.is-mobile-mode {
       display: flex;
       flex-direction: column;
       align-items: center;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      padding: 64px 16px 24px;
-      gap: 10px;
+      padding: calc(8px + env(safe-area-inset-top, 0px)) 12px calc(12px + env(safe-area-inset-bottom, 0px));
+      gap: 8px;
     }
 
     #table-arena.is-mobile-mode #table-dice-hub.die-hub-mobile {
@@ -1918,30 +2302,54 @@
       top: auto;
       transform: none;
       order: 1;
-      --die-size: 62px;
-      --die-half: 31px;
-      gap: 6px;
-      margin-bottom: 2px;
+      --die-size: 54px;
+      --die-half: 27px;
+      gap: 4px;
+      margin: 0;
       flex-shrink: 0;
+    }
+
+    #table-arena.is-mobile-mode #table-dice-hub.die-hub-mobile .die-label-pill {
+      padding: 3px 11px;
+      font-size: 12px;
     }
 
     #table-arena.is-mobile-mode #table-arena-grid {
       order: 2;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
+      display: contents;
+    }
+
+    .mobile-top-bar {
+      order: 0;
       width: 100%;
       max-width: 440px;
-      height: auto;
-      flex: 1 0 auto;
-      gap: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .mobile-top-bar-slot {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .mobile-solo-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 36px;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid rgba(120, 102, 78, 0.22);
     }
 
     .mobile-turn-bar {
       width: 100%;
       display: grid;
-      gap: 6px;
+      gap: 5px;
     }
 
     .mobile-turn-chip {
@@ -1949,8 +2357,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 7px 6px;
-      border-radius: 14px;
+      padding: 6px 5px;
+      border-radius: 13px;
       border: 2px solid transparent;
       background: rgba(255, 255, 255, 0.72);
       transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
@@ -1967,11 +2375,37 @@
     }
 
     .mobile-player-card-wrap {
+      order: 2;
+      flex: 1 1 auto;
       width: 100%;
+      max-width: 440px;
+      min-height: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+    }
+
+    .mobile-card-zone {
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .mobile-bottom-actions {
+      margin-top: auto;
+      width: 100%;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 6px;
+      padding-bottom: max(4px, env(safe-area-inset-bottom, 0px));
     }
 
     .die-button {
@@ -2191,12 +2625,58 @@
       z-index: 120;
       opacity: 0;
       pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      max-width: calc(100vw - 24px);
+      padding: 10px 16px;
+      border-radius: 9999px;
+      background: rgba(41, 37, 36, 0.96);
+      color: #fafaf9;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.3;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-left: 3.5px solid #f59e0b;
+      box-shadow: 0 12px 28px rgba(20, 14, 8, 0.36);
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+    }
+
+    #toast-box::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      flex-shrink: 0;
+      background: #f59e0b;
+    }
+
+    #toast-box[data-toast-type="success"] {
+      border-left-color: #10b981;
+    }
+
+    #toast-box[data-toast-type="success"]::before {
+      background: #10b981;
+    }
+
+    #toast-box[data-toast-type="warn"] {
+      border-left-color: #ef4444;
+    }
+
+    #toast-box[data-toast-type="warn"]::before {
+      background: #ef4444;
     }
 
     #toast-box.show {
       transform: translateX(-50%) translateY(0);
       opacity: 1;
+    }
+
+    @media (max-width: 639px) {
+      #toast-box {
+        bottom: calc(132px + env(safe-area-inset-bottom, 0px));
+        font-size: 12.5px;
+      }
     }
   </style>
 </head>
@@ -2207,8 +2687,8 @@
     <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2">
       <!-- Logo & název -->
       <div class="flex items-center gap-2.5">
-        <div id="header-deck-icon" class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center shadow-md font-black text-lg">
-          🌍
+        <div id="header-deck-icon" class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center shadow-md">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/></svg>
         </div>
         <div>
           <h1 class="text-base sm:text-lg font-extrabold leading-tight tracking-tight text-stone-900">
@@ -2240,10 +2720,10 @@
     <nav class="max-w-6xl mx-auto px-3 sm:px-5 pb-2">
       <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-stone-200/75 border border-stone-300/60">
         <button data-mode="table" type="button" class="mode-tab btn-game min-h-12 py-2.5 px-3 rounded-xl text-sm sm:text-base font-extrabold transition flex items-center justify-center gap-2">
-          <span>🎲</span><span>Stůl (1–4)</span>
+          <span class="ui-svg-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.2" fill="currentColor" stroke="none"/></svg></span><span>Stůl (1–4)</span>
         </button>
         <button data-mode="gallery" type="button" class="mode-tab btn-game min-h-12 py-2.5 px-3 rounded-xl text-sm sm:text-base font-extrabold transition flex items-center justify-center gap-2">
-          <span>🃏</span><span>Všechny karty</span>
+          <span class="ui-svg-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/></svg></span><span>Všechny karty</span>
         </button>
       </div>
     </nav>
@@ -2282,11 +2762,11 @@
           <div id="table-orient-wrap" class="space-y-2">
             <label class="text-xs font-extrabold uppercase tracking-wider text-stone-500">Rozložení na stole</label>
             <div class="grid grid-cols-2 gap-2">
-              <button data-orient="sides" type="button" class="tbl-orient-btn btn-game py-2.5 px-2 rounded-xl font-extrabold text-xs sm:text-sm border">
-                ↔️ Vlevo / Vpravo
+              <button data-orient="sides" type="button" class="tbl-orient-btn btn-game py-2.5 px-2 rounded-xl font-extrabold text-xs sm:text-sm border flex items-center justify-center gap-1.5">
+                <span class="ui-svg-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/><path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/></svg></span><span>Vlevo / Vpravo</span>
               </button>
-              <button data-orient="topbottom" type="button" class="tbl-orient-btn btn-game py-2.5 px-2 rounded-xl font-extrabold text-xs sm:text-sm border">
-                ↕️ Nahoře / Dole
+              <button data-orient="topbottom" type="button" class="tbl-orient-btn btn-game py-2.5 px-2 rounded-xl font-extrabold text-xs sm:text-sm border flex items-center justify-center gap-1.5">
+                <span class="ui-svg-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16"/><path d="M8 8l4-4 4 4"/><path d="M8 16l4 4 4-4"/></svg></span><span>Nahoře / Dole</span>
               </button>
             </div>
           </div>
@@ -2296,21 +2776,21 @@
         <div id="table-viewmode-wrap" class="space-y-2">
           <label class="text-xs font-extrabold uppercase tracking-wider text-stone-500">Režim zobrazení</label>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <button data-viewmode="table" type="button" class="tbl-viewmode-btn btn-game py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm border">
-              ⊞ Stůl (všichni najednou)
+            <button data-viewmode="table" type="button" class="tbl-viewmode-btn btn-game py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm border flex items-center justify-center gap-1.5">
+              <span class="ui-svg-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg></span><span>Stůl (všichni najednou)</span>
             </button>
-            <button data-viewmode="single" type="button" class="tbl-viewmode-btn btn-game py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm border">
-              👤 Po jednom (celá obrazovka)
+            <button data-viewmode="single" type="button" class="tbl-viewmode-btn btn-game py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm border flex items-center justify-center gap-1.5">
+              <span class="ui-svg-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="12.5" height="14" rx="2"/><line x1="18.5" y1="8" x2="21" y2="8"/><line x1="18.5" y1="12" x2="21" y2="12"/><line x1="18.5" y1="16" x2="21" y2="16"/></svg></span><span>Po jednom (celá obrazovka)</span>
             </button>
           </div>
         </div>
 
         <!-- Živý náhled stolu + Jména hráčů -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
-          <!-- Mini náhled tabletu -->
+          <!-- Mini náhled tabletu ve světlé pergamenové paletě -->
           <div class="flex flex-col items-center gap-1.5">
             <span class="text-[11px] font-bold text-stone-500">Náhled rozložení tabletu na stole</span>
-            <div id="table-preview-box" class="relative w-44 h-56 rounded-2xl bg-stone-800 p-2.5 border-4 border-stone-700 shadow-lg">
+            <div id="table-preview-box" class="relative w-48 h-56 rounded-2xl bg-[#efe7d8] p-2 border-4 border-[#d6c8b0] shadow-md">
               <!-- Vygenerováno v JS -->
             </div>
           </div>
@@ -2479,7 +2959,7 @@
   </div>
 
   <!-- TOAST OZNÁMENÍ -->
-  <div id="toast-box" class="px-4 py-2.5 rounded-full bg-stone-900/92 text-amber-100 text-xs sm:text-sm font-bold shadow-xl border border-amber-400/30"></div>
+  <div id="toast-box" role="status" aria-live="polite"></div>
 
   <script src="./data/builtin-decks.js"></script>
   <script>
@@ -2789,13 +3269,13 @@
             return this.renderAnimalWorldSVG(card, cacheKey, width, height);
           }
 
-          if (card.deck === 'landmarks') {
+          if (card.deck !== 'flags' && Number.isFinite(Number(card.lat)) && Number.isFinite(Number(card.lon))) {
             return this.renderLandmarkWorldSVG(card, cacheKey, width, height);
           }
 
-          // Původní vykreslení pro balíček Vlajky světa (beze změny)
-          const targetNum = String(card.num);
-          const feature = this.features.find((f) => String(f.id) === targetNum);
+          // Vykreslení pro balíček Vlajky světa (včetně dynamického halo pro mikrostáty)
+          const targetNum = String(card.num || '').padStart(3, '0');
+          const feature = targetNum ? this.features.find((f) => String(f.id).padStart(3, '0') === targetNum) : null;
 
           let scale = 230;
           let centerLon = card.lon;
@@ -2841,6 +3321,7 @@
 
           let targetMarkup = '';
           const pt = projection([card.lon, card.lat]);
+          const validPt = pt && isFinite(pt[0]) && isFinite(pt[1]);
           if (feature) {
             const td = path(feature);
             if (td) {
@@ -2849,13 +3330,22 @@
             const bounds = path.bounds(feature);
             const bw = bounds[1][0] - bounds[0][0];
             const bh = bounds[1][1] - bounds[0][1];
-            if ((bw < 10 && bh < 10) && pt && isFinite(pt[0]) && isFinite(pt[1])) {
-              targetMarkup += `<circle cx="${pt[0].toFixed(1)}" cy="${pt[1].toFixed(1)}" r="7" fill="none" stroke="#e07a24" stroke-width="1.8" opacity="0.85"/>`;
+            const areaPx = path.area(feature);
+            const isTiny = !isFinite(bw) || !isFinite(bh) || (bw < 14 && bh < 14) || !isFinite(areaPx) || areaPx < 10;
+            if (isTiny) {
+              const centroid = path.centroid(feature);
+              const useCentroid = centroid && isFinite(centroid[0]) && isFinite(centroid[1]) &&
+                centroid[0] >= -20 && centroid[0] <= width + 20 &&
+                centroid[1] >= -20 && centroid[1] <= height + 20;
+              const haloPt = useCentroid ? centroid : (validPt ? pt : null);
+              if (haloPt) {
+                targetMarkup += `<circle class="map-microstate-halo" cx="${haloPt[0].toFixed(1)}" cy="${haloPt[1].toFixed(1)}" r="11" fill="#e07a24" fill-opacity="0.22" stroke="#d9480f" stroke-width="1.5"/>`;
+              }
             }
-          } else if (pt && isFinite(pt[0]) && isFinite(pt[1])) {
+          } else if (validPt) {
             targetMarkup += `
-              <circle cx="${pt[0].toFixed(1)}" cy="${pt[1].toFixed(1)}" r="9" fill="#e07a24" opacity="0.25"/>
-              <circle cx="${pt[0].toFixed(1)}" cy="${pt[1].toFixed(1)}" r="4.5" fill="#e07a24" stroke="#fff" stroke-width="1.4"/>
+              <circle class="map-microstate-halo" cx="${pt[0].toFixed(1)}" cy="${pt[1].toFixed(1)}" r="11" fill="#e07a24" fill-opacity="0.22" stroke="#d9480f" stroke-width="1.5"/>
+              <circle cx="${pt[0].toFixed(1)}" cy="${pt[1].toFixed(1)}" r="4" fill="#d9480f" stroke="#fff" stroke-width="1.3"/>
             `;
           }
 
@@ -2869,8 +3359,10 @@
       },
 
       renderLandmarkWorldSVG(card, cacheKey, width, height) {
-        const targetNum = String(card.num || '');
-        const feature = targetNum ? this.features.find((f) => String(f.id) === targetNum) : null;
+        const targetNum = card.num !== undefined && card.num !== null && card.num !== ''
+          ? String(card.num).padStart(3, '0')
+          : '';
+        const feature = targetNum ? this.features.find((f) => String(f.id).padStart(3, '0') === targetNum) : null;
 
         let scale = 200;
         if (card.continent === 'Evropa') scale = 275;
@@ -2902,7 +3394,7 @@
           pinMarkup = `
             <circle cx="${pt[0].toFixed(1)}" cy="${pt[1].toFixed(1)}" r="13" fill="#e07a24" opacity="0.22"/>
             <circle cx="${pt[0].toFixed(1)}" cy="${pt[1].toFixed(1)}" r="7.5" fill="#e07a24" opacity="0.38"/>
-            <circle cx="${pt[0].toFixed(1)}" cy="${pt[1].toFixed(1)}" r="4.6" fill="#d9480f" stroke="#fff" stroke-width="1.6"/>
+            <circle class="map-location-pin" cx="${pt[0].toFixed(1)}" cy="${pt[1].toFixed(1)}" r="4.6" fill="#d9480f" stroke="#fff" stroke-width="1.6"/>
           `;
         }
 
@@ -2942,26 +3434,30 @@
         const hasDetailedRange = hasDetailedRangeData(card);
         if (hasDetailedRange) {
           const rangeData = getRangeAreaData(card);
+          const palette = getHabitatPalette(habitatType);
           const clipId = `animal-range-clip-${++this.rangeClipCounter}`;
-          const styleAttr = habitatType === 'marine'
-            ? 'fill="#0284c7" fill-opacity="0.34" stroke="#0369a1" stroke-width="0.9" stroke-opacity="0.45"'
-            : habitatType === 'both'
-              ? 'fill="#0d9488" fill-opacity="0.30" stroke="#0f766e" stroke-width="1.0" stroke-opacity="0.48"'
-              : 'fill="#10b981" fill-opacity="0.30" stroke="#047857" stroke-width="1.0" stroke-opacity="0.45"';
 
-          const rangePaths = rangeData.entries.map((entry) => {
-            const d = rangeFeaturePath(entry, projection, path);
-            return d ? `<path d="${d}"/>` : '';
-          }).join('');
+          const renderedPaths = rangeData.entries
+            .map((entry) => rangeFeaturePath(entry, projection, path))
+            .filter(Boolean);
+          const rangeFillPaths = renderedPaths.map((d) => `<path d="${d}" fill-opacity="1" stroke="none"/>`).join('');
+          const strokeOutlines = shouldStrokeRangeOutlines(rangeData.entries);
+          const rangeStrokeGroup = strokeOutlines
+            ? `<g class="range-stroke-group" fill="none" stroke="${palette.stroke}" stroke-opacity="${palette.strokeOpacity}" stroke-width="0.9">${renderedPaths.map((d) => `<path d="${d}"/>`).join('')}</g>`
+            : '';
+          const rangeContent = `<g class="range-fill-group" fill="${palette.fill}" opacity="${palette.fillOpacity}" stroke="none">${rangeFillPaths}</g>${rangeStrokeGroup}`;
 
           if (habitatType === 'marine') {
-            const maskMarkup = `<mask id="${clipId}" maskUnits="userSpaceOnUse" mask-type="luminance"><rect width="${width}" height="${height}" fill="#fff"/>${landClipPaths.replace(/<path /g, '<path fill="#000" ')}</mask>`;
-            zonesMarkup = `<defs>${maskMarkup}</defs><g mask="url(#${clipId})" ${styleAttr}>${rangePaths}</g>`;
+            const sphereBg = isGlobal && path({ type: 'Sphere' })
+              ? `<path d="${path({ type: 'Sphere' })}" fill="#fff"/>`
+              : `<rect width="${width}" height="${height}" fill="#fff"/>`;
+            const maskMarkup = `<mask id="${clipId}" maskUnits="userSpaceOnUse" mask-type="luminance">${sphereBg}${landClipPaths.replace(/<path /g, '<path fill="#000" ')}</mask>`;
+            zonesMarkup = `<defs>${maskMarkup}</defs><g mask="url(#${clipId})">${rangeContent}</g>`;
           } else if (habitatType === 'both') {
-            zonesMarkup = `<g ${styleAttr}>${rangePaths}</g>`;
+            zonesMarkup = `<g>${rangeContent}</g>`;
           } else {
             const clipMarkup = `<clipPath id="${clipId}" clipPathUnits="userSpaceOnUse">${landClipPaths}</clipPath>`;
-            zonesMarkup = `<defs>${clipMarkup}</defs><g clip-path="url(#${clipId})" ${styleAttr}>${rangePaths}</g>`;
+            zonesMarkup = `<defs>${clipMarkup}</defs><g clip-path="url(#${clipId})">${rangeContent}</g>`;
           }
         } else {
           const pts = Array.isArray(card.rangePts) && card.rangePts.length
@@ -3026,13 +3522,96 @@
       return ring.length >= 4 ? ring : null;
     }
 
+    function getHabitatPalette(habitatType) {
+      if (habitatType === 'marine' || habitatType === 'sea') {
+        return {
+          fill: '#0284c7',
+          fillOpacity: 0.34,
+          stroke: '#0369a1',
+          strokeOpacity: 0.48,
+          legendColor: '#0284c7',
+          accent: '#0369a1'
+        };
+      }
+      if (habitatType === 'both') {
+        return {
+          fill: '#0d9488',
+          fillOpacity: 0.32,
+          stroke: '#0f766e',
+          strokeOpacity: 0.48,
+          legendColor: '#0d9488',
+          accent: '#0f766e'
+        };
+      }
+      return {
+        fill: '#10b981',
+        fillOpacity: 0.32,
+        stroke: '#047857',
+        strokeOpacity: 0.48,
+        legendColor: '#059669',
+        accent: '#047857'
+      };
+    }
+
+    function ringHasAntimeridianJump(ring) {
+      if (!Array.isArray(ring)) return false;
+      for (let i = 1; i < ring.length; i++) {
+        if (Math.abs(ring[i][0] - ring[i - 1][0]) > 180) return true;
+      }
+      return false;
+    }
+
+    function ringTouchesMapEdge(ring) {
+      if (!Array.isArray(ring)) return false;
+      return ring.some((pt) => Math.abs(pt[0]) >= 178);
+    }
+
+    function getPolygonLonLatBounds(feature) {
+      let minLon = Infinity, maxLon = -Infinity, minLat = Infinity, maxLat = -Infinity;
+      featureRings(feature).forEach((ring) => {
+        ring.forEach((pt) => {
+          if (pt[0] < minLon) minLon = pt[0];
+          if (pt[0] > maxLon) maxLon = pt[0];
+          if (pt[1] < minLat) minLat = pt[1];
+          if (pt[1] > maxLat) maxLat = pt[1];
+        });
+      });
+      return { minLon, maxLon, minLat, maxLat };
+    }
+
+    function shouldStrokeRangeOutlines(entries) {
+      if (!Array.isArray(entries) || !entries.length) return false;
+      for (const entry of entries) {
+        const props = (entry && entry.feature && entry.feature.properties) || {};
+        if (props.isGlobalBand || props.hasAntimeridianJump) return false;
+      }
+      if (entries.length > 1) {
+        const boxes = entries.map((entry) => getPolygonLonLatBounds(entry.feature));
+        const eps = 0.5;
+        for (let i = 0; i < boxes.length; i++) {
+          for (let j = i + 1; j < boxes.length; j++) {
+            const a = boxes[i];
+            const b = boxes[j];
+            const overlapLon = a.minLon <= b.maxLon + eps && a.maxLon >= b.minLon - eps;
+            const overlapLat = a.minLat <= b.maxLat + eps && a.maxLat >= b.minLat - eps;
+            if (overlapLon && overlapLat) return false;
+          }
+        }
+      }
+      return true;
+    }
+
     function createRangePolygonFeature(coordinates, properties = {}) {
       if (!Array.isArray(coordinates) || !coordinates.length) return null;
       const rings = coordinates.map(closeGeoRing).filter(Boolean);
       if (!rings.length) return null;
       const feature = {
         type: 'Feature',
-        properties,
+        properties: {
+          ...properties,
+          isGlobalBand: Boolean(properties.isGlobalBand) || rings.some(ringTouchesMapEdge),
+          hasAntimeridianJump: Boolean(properties.hasAntimeridianJump) || rings.some(ringHasAntimeridianJump)
+        },
         geometry: { type: 'Polygon', coordinates: rings }
       };
       if (window.d3.geoArea(feature) > 2 * Math.PI) {
@@ -3053,7 +3632,18 @@
         return feature ? [feature] : [];
       }
       if (source && source.type === 'MultiPolygon') {
-        return source.coordinates.map((coordinates) => createRangePolygonFeature(coordinates, source.properties)).filter(Boolean);
+        const isGlobalBand = source.coordinates.some((coordinates) =>
+          Array.isArray(coordinates) && coordinates.some(ringTouchesMapEdge)
+        );
+        const hasAntimeridianJump = source.coordinates.some((coordinates) =>
+          Array.isArray(coordinates) && coordinates.some(ringHasAntimeridianJump)
+        );
+        const sharedProps = {
+          ...(source.properties || {}),
+          ...(isGlobalBand ? { isGlobalBand: true } : {}),
+          ...(hasAntimeridianJump ? { hasAntimeridianJump: true } : {})
+        };
+        return source.coordinates.map((coordinates) => createRangePolygonFeature(coordinates, sharedProps)).filter(Boolean);
       }
       if (!Array.isArray(source)) return [];
       const coordinates = source.length && isGeoPoint(source[0]) ? [source] : source;
@@ -3099,7 +3689,24 @@
     }
 
     function rangeFeaturePath(entry, projection, geoPath) {
-      return geoPath(entry ? entry.feature : null);
+      if (!entry || !entry.feature) return null;
+      const feature = entry.feature;
+      const props = feature.properties || {};
+      const geom = feature.geometry;
+      if (entry.source === 'polygon' && geom && geom.type === 'Polygon' &&
+          Array.isArray(geom.coordinates) && geom.coordinates.length === 1 &&
+          !props.isGlobalBand && !props.hasAntimeridianJump &&
+          window.d3 && typeof window.d3.line === 'function' && window.d3.curveCatmullRomClosed) {
+        const ring = geom.coordinates[0];
+        if (Array.isArray(ring) && ring.length >= 4) {
+          const projected = ring.slice(0, -1).map((pt) => projection(pt));
+          const allValid = projected.length >= 3 && projected.every((pt) => pt && Number.isFinite(pt[0]) && Number.isFinite(pt[1]));
+          if (allValid) {
+            return window.d3.line().curve(window.d3.curveCatmullRomClosed.alpha(0.5))(projected);
+          }
+        }
+      }
+      return geoPath(feature);
     }
 
     function nearestPointOnFeature(feature, pointPx, projection) {
@@ -3249,7 +3856,8 @@
       const target = layer.append('g').attr('transform', `translate(${point[0]},${point[1]})`);
       if (name) {
         const label = target.append('g')
-          .attr('transform', 'translate(0,-20)')
+          .attr('transform', 'translate(0,-27)')
+          .attr('data-zoom-ty', -27)
           .attr('filter', 'url(#blind-map-marker-shadow)');
         const text = label.append('text')
           .attr('text-anchor', 'middle')
@@ -3332,6 +3940,9 @@
       layer.querySelectorAll('[data-zoom-dasharray]').forEach((element) => {
         const values = element.dataset.zoomDasharray.split(/\s+/).map(Number);
         element.setAttribute('stroke-dasharray', values.map((value) => value / scale).join(' '));
+      });
+      layer.querySelectorAll('[data-zoom-ty]').forEach((element) => {
+        element.setAttribute('transform', `translate(0,${Number(element.dataset.zoomTy) / scale})`);
       });
     }
 
@@ -3649,10 +4260,16 @@
             .attr('id', seaMaskId)
             .attr('maskUnits', 'userSpaceOnUse')
             .attr('mask-type', 'luminance');
-          mask.append('rect').attr('width', width).attr('height', height).attr('fill', '#ffffff');
-          mask.selectAll('path')
+          const sphereD = path({ type: 'Sphere' });
+          if (sphereD) {
+            mask.append('path').attr('d', sphereD).attr('fill', '#ffffff');
+          } else {
+            mask.append('rect').attr('width', width).attr('height', height).attr('fill', '#ffffff');
+          }
+          mask.selectAll('path.blind-sea-cutout')
             .data(worldFeatures)
             .join('path')
+            .attr('class', 'blind-sea-cutout')
             .attr('d', path)
             .attr('fill', '#000000');
         }
@@ -3768,18 +4385,35 @@
       return overlay;
     }
 
+    function setPlayerBlindMapOpenState(playerIdx, isOpen) {
+      if (playerIdx === null || playerIdx === undefined) return;
+      const seat = document.querySelector(`#table-arena-grid .player-seat[data-player-idx="${playerIdx}"]`);
+      if (seat) {
+        const stage = seat.querySelector('.player-stage');
+        if (stage) stage.classList.toggle('is-blindmap-open', Boolean(isOpen));
+      }
+      if (state.tableMobileMode && state.tableMobileTurnIdx === playerIdx) {
+        const wrap = document.querySelector('#table-arena-grid .mobile-player-card-wrap');
+        if (wrap) wrap.classList.toggle('is-blindmap-open', Boolean(isOpen));
+      }
+    }
+
     function finishBlindMapEvaluation(session) {
       const subject = session.mode === 'range' ? 'Výskyt' : 'Cíl';
+      const legendColor = session.mode === 'range'
+        ? getHabitatPalette(session.habitatType || getAnimalHabitatType(session.card)).legendColor
+        : '#059669';
       const legend = session.overlay.querySelector('.blind-map-local-legend');
-      legend.innerHTML = `<span class="text-stone-800">●</span><span>Tip</span><span class="text-stone-400">•</span><span class="text-emerald-600">●</span><span>${subject}</span>`;
+      legend.innerHTML = `<span class="text-stone-800">●</span><span>Tip</span><span class="text-stone-400">•</span><span class="blind-map-legend-dot" style="color:${legendColor}">●</span><span>${subject}</span>`;
       legend.classList.add('is-visible');
       session.overlay.querySelector('.blind-map-local-help').textContent = '';
       const fullBtn = session.overlay.querySelector('.blind-map-full-btn');
       if (fullBtn) fullBtn.classList.remove('hidden');
       const action = session.overlay.querySelector('.blind-map-local-action');
       action.disabled = false;
-      action.textContent = 'Hotovo';
+      action.textContent = 'Pokračovat →';
       action.classList.add('is-done');
+      action.classList.toggle('is-hit', Boolean(session.hit));
 
       const pile = state.tablePiles[session.playerIdx];
       if (pile && !pile.done && state.tableActive) {
@@ -3788,6 +4422,7 @@
           awardBlindMapPoint(session);
         } else {
           Sound.wrong();
+          syncAllPlayerDisplays();
         }
         syncPlayerActionButtons(session.playerIdx);
       }
@@ -3836,6 +4471,7 @@
       host.node.appendChild(overlay);
       host.scene.classList.remove('is-cloze-back');
       host.scene.classList.add('is-blindmap-back', 'is-flipped');
+      setPlayerBlindMapOpenState(playerIdx, true);
       Sound.flip();
 
       const session = {
@@ -3855,10 +4491,22 @@
       };
       blindMapSessions.set(sessionKey, session);
 
+      const finishAndAdvance = () => {
+        awardBlindMapPoint(session);
+        if (state.tableActive && session.playerIdx !== null && session.playerIdx !== undefined) {
+          advancePlayerPile(session.playerIdx, false, { silent: true });
+        } else {
+          closeBlindMap(session, { flipBack: true });
+        }
+      };
+
       overlay.querySelector('.blind-map-close-local').addEventListener('click', (event) => {
         event.stopPropagation();
-        if (session.evaluated) awardBlindMapPoint(session);
-        closeBlindMap(session, { flipBack: true });
+        if (session.evaluated) {
+          finishAndAdvance();
+        } else {
+          closeBlindMap(session, { flipBack: true });
+        }
       });
       const fullBtn = overlay.querySelector('.blind-map-full-btn');
       if (fullBtn) {
@@ -3877,8 +4525,7 @@
       overlay.querySelector('.blind-map-local-action').addEventListener('click', (event) => {
         event.stopPropagation();
         if (session.evaluated) {
-          awardBlindMapPoint(session);
-          closeBlindMap(session, { flipBack: true });
+          finishAndAdvance();
         } else {
           evaluateBlindMapGuess(session);
         }
@@ -3929,6 +4576,7 @@
 
       const { flipBack = false, keepFlipped = false, immediate = false } = opts;
       const scene = session.host && session.host.scene;
+      setPlayerBlindMapOpenState(session.playerIdx, false);
 
       if (keepFlipped) {
         session.overlay.remove();
@@ -3953,6 +4601,7 @@
         scene.classList.remove('is-blindmap-back');
         if (!immediate) scene.classList.remove('is-flipped');
       }
+      syncAllPlayerDisplays();
     }
 
     function evaluateWorldBlindMapGuess(session) {
@@ -4042,29 +4691,42 @@
         }
       }
 
-      const rangeFill = habitatType === 'marine' ? '#0284c7' : (habitatType === 'both' ? '#0d9488' : '#10b981');
-      const rangeStroke = habitatType === 'marine' ? '#0369a1' : (habitatType === 'both' ? '#0f766e' : '#047857');
-      const rangeOpacity = habitatType === 'marine' ? 0.34 : 0.30;
+      const palette = getHabitatPalette(habitatType);
+      const renderedPaths = session.rangeData.entries
+        .map((entry) => rangeFeaturePath(entry, session.projection, path))
+        .filter(Boolean);
 
-      session.rangeData.entries.forEach((entry) => {
-        const d = rangeFeaturePath(entry, session.projection, path);
-        if (d) {
-          session.layers.rangeLayer.append('path')
-            .attr('d', d)
-            .attr('fill', rangeFill)
-            .attr('fill-opacity', rangeOpacity)
-            .attr('stroke', rangeStroke)
-            .attr('stroke-width', 1.2)
-            .attr('stroke-opacity', 0.48)
-            .attr('data-zoom-stroke', 1.2);
-        }
+      session.layers.rangeLayer.selectAll('*').remove();
+      const fillGroup = session.layers.rangeLayer.append('g')
+        .attr('class', 'range-fill-group')
+        .attr('fill', palette.fill)
+        .attr('opacity', palette.fillOpacity)
+        .attr('stroke', 'none');
+      renderedPaths.forEach((d) => {
+        fillGroup.append('path')
+          .attr('d', d)
+          .attr('fill-opacity', 1)
+          .attr('stroke', 'none');
       });
+
+      if (shouldStrokeRangeOutlines(session.rangeData.entries)) {
+        const strokeGroup = session.layers.rangeLayer.append('g')
+          .attr('class', 'range-stroke-group')
+          .attr('fill', 'none')
+          .attr('stroke', palette.stroke)
+          .attr('stroke-opacity', palette.strokeOpacity)
+          .attr('stroke-width', 1.2)
+          .attr('data-zoom-stroke', 1.2);
+        renderedPaths.forEach((d) => {
+          strokeGroup.append('path').attr('d', d);
+        });
+      }
 
       if (!hit && nearest) {
         session.layers.lineLayer.append('line')
           .attr('x1', guessX).attr('y1', guessY)
           .attr('x2', nearest.pointPx[0]).attr('y2', nearest.pointPx[1])
-          .attr('stroke', rangeStroke)
+          .attr('stroke', palette.accent)
           .attr('stroke-width', 1.8)
           .attr('data-zoom-stroke', 1.8)
           .attr('stroke-dasharray', '4 5')
@@ -4083,7 +4745,7 @@
           .attr('cy', nearest.pointPx[1])
           .attr('r', 4)
           .attr('data-zoom-radius', 4)
-          .attr('fill', rangeStroke)
+          .attr('fill', palette.accent)
           .attr('stroke', '#ffffff')
           .attr('stroke-width', 1.5)
           .attr('data-zoom-stroke', 1.5)
@@ -4877,7 +5539,7 @@
         const toleranceIndex = fields.findIndex((field) => field.tolerance);
         const fact = factIndex < 0 ? null : parseClozeFact(rows[factIndex]);
         const statInfo = toleranceIndex < 0 ? null : parseGeneratedTolerance(rows[toleranceIndex]);
-        if (fact && fact.hasCloze) rows[factIndex] = fact.plain;
+        if (fact && fact.hasCloze) rows[factIndex] = String(fact.plain || '').replace(/\s+([.,!?;:])/g, '$1');
 
         return {
           deck: definition.id,
@@ -4992,18 +5654,36 @@
     }
 
     let toastTimer = null;
-    function showToast(msg) {
+    function showToast(msg, type = 'auto') {
       const box = document.getElementById('toast-box');
       if (!box) return;
-      box.textContent = msg;
+      const text = String(msg || '');
+      let resolvedType = type;
+      if (resolvedType === 'auto') {
+        if (/(?:🎯|\+1|ukradl bod)/i.test(text)) {
+          resolvedType = 'success';
+        } else if (/(?:nepodařilo|není dost|nelze|chyba)/i.test(text)) {
+          resolvedType = 'warn';
+        } else {
+          resolvedType = 'info';
+        }
+      }
+      box.dataset.toastType = resolvedType;
+      box.textContent = text;
       box.classList.add('show');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => box.classList.remove('show'), 2200);
     }
 
+    function normalizeClozeRaw(raw) {
+      return String(raw || '')
+        .replace(/\]\]\s+([.,!?;:])/g, ']]$1')
+        .replace(/\s+([.,!?;:])/g, '$1');
+    }
+
     function formatFactPromptHtml(fact) {
-      if (!fact || !fact.hasCloze) return escapeHtml(fact ? fact.plain : '');
-      const raw = String(fact.raw || '');
+      if (!fact || !fact.hasCloze) return escapeHtml(normalizeClozeRaw(fact ? fact.plain : ''));
+      const raw = normalizeClozeRaw(fact.raw);
       let out = '';
       let lastIdx = 0;
       const re = /\[\[([^|\]]+)(?:\|([^\]]+))?\]\]/g;
@@ -5011,7 +5691,8 @@
       while ((m = re.exec(raw)) !== null) {
         out += escapeHtml(raw.slice(lastIdx, m.index));
         const hint = m[2] ? m[2].trim() : '';
-        out += `<span class="fact-blank">_____${hint ? ` <em class="fact-hint">(${escapeHtml(hint)})</em>` : ''}</span>`;
+        const hasTrailingPunct = /^[.,!?;:]/.test(raw.charAt(re.lastIndex));
+        out += `<span class="fact-blank${hasTrailingPunct ? ' has-trailing-punct' : ''}">_____${hint ? ` <em class="fact-hint">(${escapeHtml(hint)})</em>` : ''}</span>`;
         lastIdx = re.lastIndex;
       }
       out += escapeHtml(raw.slice(lastIdx));
@@ -5019,8 +5700,8 @@
     }
 
     function formatFactRevealHtml(fact) {
-      if (!fact || !fact.hasCloze) return escapeHtml(fact ? fact.plain : '');
-      const raw = String(fact.raw || '');
+      if (!fact || !fact.hasCloze) return escapeHtml(normalizeClozeRaw(fact ? fact.plain : ''));
+      const raw = normalizeClozeRaw(fact.raw);
       let out = '';
       let lastIdx = 0;
       const re = /\[\[([^|\]]+)(?:\|([^\]]+))?\]\]/g;
@@ -5028,16 +5709,46 @@
       while ((m = re.exec(raw)) !== null) {
         out += escapeHtml(raw.slice(lastIdx, m.index));
         const ans = m[1].trim();
-        out += `<strong class="fact-answer">${escapeHtml(ans)}</strong>`;
+        const hasTrailingPunct = /^[.,!?;:]/.test(raw.charAt(re.lastIndex));
+        out += `<strong class="fact-answer${hasTrailingPunct ? ' has-trailing-punct' : ''}">${escapeHtml(ans)}</strong>`;
         lastIdx = re.lastIndex;
       }
       out += escapeHtml(raw.slice(lastIdx));
       return out;
     }
 
+    function formatNeighborsValue(raw) {
+      const str = String(raw == null ? '' : raw).trim();
+      if (/^\d+$/.test(str)) {
+        const n = Number(str);
+        if (n === 1) return '1 soused';
+        if (n >= 2 && n <= 4) return `${n} sousedé`;
+        return `${n} sousedů`;
+      }
+      return str;
+    }
+
     /* =========================================================================
        6. UNIVERZÁLNÍ KOMPONENTA 3D KARTY (PRO VŠECHNY 4 BALÍČKY)
        ========================================================================= */
+    const DECK_SVG_ICONS = {
+      flags: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/></svg>`,
+      czechia: `<svg viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="cz-round-clip"><circle cx="12" cy="12" r="9.5"/></clipPath></defs><g clip-path="url(#cz-round-clip)"><rect x="2" y="2" width="20" height="10" fill="#ffffff"/><rect x="2" y="12" width="20" height="10" fill="#d7141a"/><polygon points="2,2 13,12 2,22" fill="#11457e"/></g><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.1"/></svg>`,
+      landmarks: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 17h14"/><path d="M7 17V9"/><path d="M12 17V9"/><path d="M17 17V9"/><path d="M4 9h16l-8-5-8 5z"/></svg>`,
+      animals: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="9.5" r="2"/><circle cx="10.5" cy="6.5" r="2"/><circle cx="14.5" cy="6.5" r="2"/><circle cx="18" cy="9.5" r="2"/><path d="M8 16.5c0-2.5 1.8-4.5 4-4.5s4 2 4 4.5c0 1.8-1.3 2.5-2.5 2.5-.8 0-1.2-.4-1.5-.4s-.7.4-1.5.4C9.3 19 8 18.3 8 16.5z"/></svg>`,
+      'world-cities': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 20V10h6v10"/><path d="M11 20V5h8v15"/><path d="M8 13h.01M8 16h.01M14 9h.01M16 9h.01M14 13h.01M16 13h.01M14 17h.01M16 17h.01"/></svg>`,
+      personalities: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M5 19.5c1-3.8 3.6-5.5 7-5.5s6 1.7 7 5.5"/></svg>`,
+      'world-cuisine': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16a8 8 0 0 1-16 0z"/><path d="M8 20h8"/><path d="M9 8c0-1.2 1-1.6 1-2.8"/><path d="M12 8c0-1.2 1-1.6 1-2.8"/><path d="M15 8c0-1.2 1-1.6 1-2.8"/></svg>`,
+      mix: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.2" fill="currentColor" stroke="none"/></svg>`
+    };
+
+    const MAP_HINT_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5L9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20V6.5z"/><path d="M9 4v13.5"/><path d="M15 6.5V20"/></svg>`;
+
+    function getDeckIconHtml(deckId, cls = 'deck-svg-icon') {
+      const svg = DECK_SVG_ICONS[deckId] || DECK_SVG_ICONS.mix;
+      return `<span class="${cls}" aria-hidden="true">${svg}</span>`;
+    }
+
     function createCardElement(card, opts = {}) {
       const {
         compact = false,
@@ -5070,13 +5781,14 @@
           <div class="card-face card-front${isContainFlag ? ' flag-contain' : ''}" data-card-deck="flags" data-card-key="${escapeHtml(cardKey)}"${playerIdx !== null ? ` data-player-idx="${playerIdx}"` : ''}>
             <img
               class="flag-img"
+              data-flag-code="${escapeHtml(card.code)}"
               src="${primarySrc}"
               alt="Vlajka státu ${escapeHtml(card.name)}"
               loading="lazy"
             />
-            ${hasBlindMap && playerIdx !== null ? '<span class="card-mode-badge is-map" aria-hidden="true">🗺️ Mapa</span>' : ''}
-            ${hasBlindMap && playerIdx !== null ? '<button type="button" class="card-map-claim-btn">🗺️ Slepá mapa</button>' : ''}
-            ${allowFlip ? `<span class="card-flip-hint">${escapeHtml(hintText)}</span>` : ''}
+            ${hasBlindMap && playerIdx !== null ? `<span class="card-mode-badge is-map" aria-hidden="true">${MAP_HINT_SVG}<span>Ťukni pro mapu</span></span>` : ''}
+            ${hasBlindMap && playerIdx !== null ? '<button type="button" class="card-map-claim-btn">Slepá mapa</button>' : ''}
+            ${allowFlip ? `<span class="card-flip-hint" aria-label="Otočit kartu">↻</span>` : ''}
           </div>
         `;
       } else {
@@ -5094,7 +5806,7 @@
           ? `<button type="button" class="card-map-claim-btn">🗺️ Slepá mapa</button>`
           : '';
         const modeBadgeMarkup = playerIdx !== null
-          ? `${hasBlindMap ? '<span class="card-mode-badge is-map" aria-hidden="true">🗺️ Mapa</span>' : ''}${hasCloze ? '<span class="card-mode-badge is-fact" aria-hidden="true">❓ Tajný fakt</span>' : ''}`
+          ? `${hasBlindMap ? `<span class="card-mode-badge is-map" aria-hidden="true">${MAP_HINT_SVG}<span>Ťukni pro mapu</span></span>` : ''}${hasCloze ? '<span class="card-mode-badge is-fact" aria-hidden="true">❓ Tajný fakt</span>' : ''}`
           : '';
         const statBannerMarkup = hasStatClue
           ? `<div class="card-stat-clue${card.statInfo.type === 'population' ? ' is-population' : ''}">${card.statInfo.promptIcon} Hádej: ${escapeHtml(card.statInfo.promptLabel)} <span class="stat-tol-pill">±${card.statInfo.tolerancePct} %</span></div>`
@@ -5123,13 +5835,14 @@
             ${factBannerMarkup}
             ${factClaimBtnMarkup}
             ${blindMapBtnMarkup}
-            ${allowFlip ? `<span class="card-flip-hint">${escapeHtml(hintText)}</span>` : ''}
+            ${allowFlip ? `<span class="card-flip-hint" aria-label="Otočit kartu">↻</span>` : ''}
           </div>
         `;
       }
 
       const rowsHtml = meta.fields.map((field, idx) => {
-        const val = card.rows[idx] != null ? String(card.rows[idx]) : '';
+        const rawVal = card.rows[idx] != null ? String(card.rows[idx]) : '';
+        const val = field.key === 'neighbors' ? formatNeighborsValue(rawVal) : rawVal;
         const textCls = idx === 0 ? 'info-name' : idx === 1 ? 'info-capital' : 'info-value';
         const isFactRow = idx === clozeFieldIndex && hasCloze;
         const isStatRow = idx === toleranceFieldIndex && hasStatClue;
@@ -5142,7 +5855,10 @@
         return `
           <div class="${rowCls}" data-row-index="${idx}" data-row-key="${escapeHtml(field.key)}" title="${escapeHtml(field.label)}">
             <span class="info-icon">${CARD_ICONS[field.icon] || CARD_ICONS.pin}</span>
-            <span class="info-text ${textCls}">${valueHtml}</span>
+            <span class="info-body">
+              <span class="info-field-label">${escapeHtml(field.label)}</span>
+              <span class="info-text ${textCls}">${valueHtml}</span>
+            </span>
           </div>
         `;
       }).join('');
@@ -5375,7 +6091,7 @@
         const isActive = activeCat === cat;
         btn.className = `btn-game px-3 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap border transition ${
           isActive
-            ? 'bg-stone-900 text-amber-100 border-stone-900 shadow-sm'
+            ? 'bg-[#292524] text-white border-[#292524] shadow-sm'
             : 'bg-stone-100 hover:bg-stone-200 text-stone-700 border-stone-200'
         }`;
         btn.textContent = cat === 'all' ? `Vše (${count})` : `${cat} (${count})`;
@@ -5476,33 +6192,83 @@
       picker.innerHTML = '';
     }
 
+    function getTopicDisplay(topicIdx, card = null) {
+      if (topicIdx === null || topicIdx === undefined || topicIdx === '' || Number.isNaN(Number(topicIdx))) {
+        return null;
+      }
+      const idx = Number(topicIdx);
+      if (!card) {
+        if (isMixMode()) {
+          return { iconKey: null, iconSvg: null, label: `Úkol č. ${idx + 1}`, prefix: '' };
+        }
+        const meta = getActiveDeckMeta();
+        const field = meta.fields[idx] || meta.fields[0];
+        if (!field) {
+          return { iconKey: null, iconSvg: null, label: `Úkol č. ${idx + 1}`, prefix: '' };
+        }
+        return {
+          iconKey: field.icon,
+          iconSvg: CARD_ICONS[field.icon] || CARD_ICONS.pin,
+          label: field.diceLabel || field.label,
+          prefix: ''
+        };
+      }
+      const field = getDeckFieldForCard(card, idx);
+      const deckMeta = card ? DECK_META[card.deck] : null;
+      if (!field) {
+        return { iconKey: null, iconSvg: null, label: `Úkol č. ${idx + 1}`, prefix: '' };
+      }
+      let label = field.diceLabel || field.label;
+      if (field.key === 'stat' && field.tolerance && card.statInfo) {
+        label = `${card.statInfo.promptLabel} (±${card.statInfo.tolerancePct} %)`;
+      }
+      const prefix = isMixMode() && deckMeta ? `${getDeckIconHtml(card.deck, 'ui-svg-icon')} ` : '';
+      return {
+        iconKey: field.icon,
+        iconSvg: CARD_ICONS[field.icon] || CARD_ICONS.pin,
+        label,
+        prefix
+      };
+    }
+
     function updateTopicBarElement(barEl, card, topicIdx) {
       if (!barEl) return;
-      if (topicIdx === null || topicIdx === undefined || Number.isNaN(topicIdx)) {
+      const display = getTopicDisplay(topicIdx, card);
+      if (!display) {
         barEl.classList.add('is-idle');
         barEl.innerHTML = '<span>🎲 Hoď kostkou pro úkol</span>';
         return;
       }
-      const field = getDeckFieldForCard(card, topicIdx);
-      const deckMeta = card ? DECK_META[card.deck] : null;
-      if (!field) {
+      if (!display.iconSvg) {
         barEl.classList.add('is-idle');
-        barEl.innerHTML = `<span>🎲 Úkol č. ${topicIdx + 1}</span>`;
+        barEl.innerHTML = `<span>🎲 ${escapeHtml(display.label)}</span>`;
         return;
       }
-      let label = field.diceLabel || field.label;
-      if (field.tolerance && card && card.statInfo) {
-        label = `${card.statInfo.promptIcon} ${card.statInfo.promptLabel} (±${card.statInfo.tolerancePct} %)`;
-      }
-      const prefix = isMixMode() && deckMeta ? `${escapeHtml(deckMeta.icon)} ` : '';
-      const iconSvg = CARD_ICONS[field.icon] || CARD_ICONS.pin;
       barEl.classList.remove('is-idle');
-      barEl.innerHTML = `<span class="stage-topic-icon">${iconSvg}</span><span class="truncate">${prefix}${escapeHtml(label)}</span>`;
+      barEl.innerHTML = `<span class="stage-topic-icon">${display.iconSvg}</span><span class="truncate">${display.prefix}${escapeHtml(display.label)}</span>`;
     }
 
     function syncTableTopicUI() {
       const hasTopic = state.tableActive && state.diceTopic !== '';
       const topicIdx = hasTopic ? Number(state.diceTopic) : null;
+
+      if (hasTopic && !state.diceRolling && !Number.isNaN(topicIdx)) {
+        const diceDisplay = getTopicDisplay(topicIdx);
+        const labelEl = document.getElementById('table-die-label');
+        if (labelEl && diceDisplay) {
+          labelEl.textContent = diceDisplay.label;
+        }
+        const rot = DICE_ROTATIONS[topicIdx];
+        if (rot && state.diceIndex !== topicIdx) {
+          state.diceIndex = topicIdx;
+          state.diceRotX = rot.rotX;
+          state.diceRotY = rot.rotY;
+          const cube = document.getElementById('table-die-cube');
+          if (cube) {
+            cube.style.transform = `rotateX(${state.diceRotX}deg) rotateY(${state.diceRotY}deg)`;
+          }
+        }
+      }
 
       document.querySelectorAll('#table-arena-grid .card-scene[data-card-key]').forEach((sceneEl) => {
         const card = CARD_LOOKUP.get(sceneEl.dataset.cardKey);
@@ -5619,8 +6385,9 @@
         renderTableDicePicker();
         syncTableTopicUI();
 
-        if (labelEl) {
-          labelEl.textContent = isMixMode() ? `Úkol č. ${nextIdx + 1}` : (field.diceLabel || field.label);
+        const diceDisplay = getTopicDisplay(nextIdx);
+        if (labelEl && diceDisplay) {
+          labelEl.textContent = diceDisplay.label;
           labelEl.classList.remove('pop-anim');
           void labelEl.offsetWidth;
           labelEl.classList.add('pop-anim');
@@ -5724,7 +6491,7 @@
       document.querySelectorAll('.tbl-players-btn').forEach((btn) => {
         const active = Number(btn.dataset.players) === state.tablePlayersCount;
         btn.className = `tbl-players-btn btn-game py-2.5 rounded-xl font-extrabold text-sm border transition ${
-          active ? 'bg-orange-500 text-white border-orange-600 shadow' : 'bg-stone-50 hover:bg-stone-100 text-stone-700 border-stone-200'
+          active ? 'bg-[#292524] text-white border-[#292524] shadow-sm' : 'bg-stone-50 hover:bg-stone-100 text-stone-700 border-stone-200'
         }`;
       });
 
@@ -5737,8 +6504,8 @@
       }
       document.querySelectorAll('.tbl-orient-btn').forEach((btn) => {
         const active = btn.dataset.orient === state.tableOrientation;
-        btn.className = `tbl-orient-btn btn-game py-2.5 px-2 rounded-xl font-extrabold text-xs sm:text-sm border transition ${
-          active ? 'bg-stone-900 text-amber-100 border-stone-900 shadow' : 'bg-stone-50 hover:bg-stone-100 text-stone-700 border-stone-200'
+        btn.className = `tbl-orient-btn btn-game py-2.5 px-2 rounded-xl font-extrabold text-xs sm:text-sm border transition flex items-center justify-center gap-1.5 ${
+          active ? 'bg-[#292524] text-white border-[#292524] shadow-sm' : 'bg-stone-50 hover:bg-stone-100 text-stone-700 border-stone-200'
         }`;
       });
 
@@ -5747,8 +6514,8 @@
       if (viewModeWrap) viewModeWrap.classList.toggle('hidden', state.tablePlayersCount < 2);
       document.querySelectorAll('.tbl-viewmode-btn').forEach((btn) => {
         const active = btn.dataset.viewmode === state.tableViewMode;
-        btn.className = `tbl-viewmode-btn btn-game py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm border transition ${
-          active ? 'bg-stone-900 text-amber-100 border-stone-900 shadow' : 'bg-stone-50 hover:bg-stone-100 text-stone-700 border-stone-200'
+        btn.className = `tbl-viewmode-btn btn-game py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm border transition flex items-center justify-center gap-1.5 ${
+          active ? 'bg-[#292524] text-white border-[#292524] shadow-sm' : 'bg-stone-50 hover:bg-stone-100 text-stone-700 border-stone-200'
         }`;
       });
 
@@ -5757,7 +6524,7 @@
         const val = btn.dataset.pilesize === 'all' ? 'all' : Number(btn.dataset.pilesize);
         const active = val === state.tablePileSize;
         btn.className = `tbl-size-btn btn-game py-2 rounded-xl font-extrabold text-xs border transition ${
-          active ? 'bg-amber-500 text-white border-amber-600 shadow' : 'bg-stone-50 hover:bg-stone-100 text-stone-700 border-stone-200'
+          active ? 'bg-[#292524] text-white border-[#292524] shadow-sm' : 'bg-stone-50 hover:bg-stone-100 text-stone-700 border-stone-200'
         }`;
       });
 
@@ -5781,19 +6548,28 @@
         namesBox.appendChild(wrap);
       }
 
-      // Mini náhled tabletu
+      // Mini náhled tabletu ve světlé pergamenové paletě odpovídající reálné hře
       const preview = document.getElementById('table-preview-box');
+      const PREVIEW_PASTELS = ['#fef0db', '#e8f4fa', '#eaf5ec', '#f2edfa'];
       if (isSingleSetup) {
         const pills = Array.from({ length: state.tablePlayersCount }, (_, i) =>
-          `<span class="w-3.5 h-2 rounded-full ${i === 0 ? 'bg-amber-400' : 'bg-stone-500'}"></span>`
+          `<span class="w-3.5 h-2 rounded-full ${i === 0 ? 'bg-[#d97706]' : 'bg-[#cbbe9f]'}"></span>`
         ).join('');
         preview.innerHTML = `
           <div class="w-full h-full flex flex-col gap-1.5">
-            <div class="flex items-center justify-center gap-1 py-1 rounded-md bg-stone-700/90 border border-stone-600">${pills}</div>
-            <div class="flex items-center justify-center"><span class="w-5 h-5 rounded bg-[#faf6ee] border border-amber-400 flex items-center justify-center text-[10px]">🎲</span></div>
-            <div class="flex-1 rounded-lg bg-stone-700/80 border border-amber-300/70 flex flex-col items-center justify-center gap-1">
-              <div class="w-20 h-12 rounded border border-amber-200/80 bg-amber-100/20 flex items-center justify-center text-xs font-black text-amber-100">1</div>
-              <span class="text-[9px] font-bold text-stone-300">Po jednom • 0°</span>
+            <div class="flex items-center justify-between px-1.5 py-1 rounded-md bg-[#faf6ee] border border-[#d9ccb2]">
+              <div class="flex items-center gap-1">${pills}</div>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#292524]"></span>
+            </div>
+            <div class="flex-1 flex items-stretch gap-1.5 min-h-0">
+              <div class="flex-[7] rounded-lg bg-[#fef0db] border border-[#e3d2b4] flex items-center justify-center p-1.5">
+                <div class="w-full h-24 rounded-md border-2 border-[#fdfbf7] bg-[#fdfbf7] shadow-sm flex items-center justify-center text-xs font-extrabold text-[#292524]">1</div>
+              </div>
+              <div class="flex-[3] flex flex-col items-center justify-center gap-1.5 rounded-lg bg-[#faf6ee] border border-[#dfd3bc] p-1">
+                <span class="w-5 h-5 rounded bg-[#fdfbf7] border border-[#d6b67c] flex items-center justify-center text-[#b45309]">${getDeckIconHtml('mix', 'w-3.5 h-3.5')}</span>
+                <span class="w-full h-3 rounded bg-rose-100 border border-rose-300"></span>
+                <span class="w-full h-3 rounded bg-emerald-600"></span>
+              </div>
             </div>
           </div>
         `;
@@ -5803,13 +6579,17 @@
 
         const slotsHtml = cfg.slots.map((s) => {
           const theme = PLAYER_THEMES[s.playerIdx];
+          const bg = PREVIEW_PASTELS[s.playerIdx] || '#faf6ee';
           const isVert = Math.abs(s.rot) === 90;
           return `
-            <div class="${s.span} rounded-lg bg-stone-700/80 border border-stone-600 flex flex-col items-center justify-center p-1 gap-0.5">
-              <div class="${isVert ? 'w-5 h-9' : 'w-9 h-5'} rounded border border-amber-300/70 bg-amber-100/20 flex items-center justify-center text-[10px] font-black text-amber-200">
+            <div class="${s.span} rounded-lg border border-[#d5c6ac] flex flex-col items-center justify-center p-1 gap-0.5" style="background:${bg}">
+              <div class="${isVert ? 'w-5 h-9' : 'w-9 h-5'} rounded border-2 border-[#fdfbf7] bg-[#fdfbf7] shadow-sm flex items-center justify-center text-[10px] font-extrabold text-[#292524]">
                 ${s.playerIdx + 1}
               </div>
-              <span class="text-[9px] font-bold text-stone-300">${theme.dot} ${arrowForRot(s.rot)}</span>
+              <div class="flex items-center gap-1 text-[10px] font-extrabold text-[#292524]">
+                <span class="w-2 h-2 rounded-full" style="background:${theme.accent}"></span>
+                <span>${arrowForRot(s.rot)}</span>
+              </div>
             </div>
           `;
         }).join('');
@@ -5817,8 +6597,8 @@
         preview.innerHTML = `
           <div class="w-full h-full grid ${cfg.gridClass} gap-1">${slotsHtml}</div>
           ${state.tablePlayersCount >= 2 ? `
-            <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-md bg-[#faf6ee] border border-amber-400 shadow flex items-center justify-center text-[11px]" title="3D kostka uprostřed stolu">
-              🎲
+            <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-md bg-[#fdfbf7] border border-[#d6b67c] shadow-sm flex items-center justify-center text-[#b45309]" title="3D kostka uprostřed stolu">
+              ${getDeckIconHtml('mix', 'w-4 h-4')}
             </div>
           ` : ''}
         `;
@@ -5846,12 +6626,12 @@
             const checked = state.mixDeckIds.has(id);
             const btn = document.createElement('button');
             btn.type = 'button';
-            btn.className = `btn-game px-2.5 py-1.5 rounded-xl text-xs font-extrabold border transition flex items-center gap-1 ${
+            btn.className = `btn-game px-2.5 py-1.5 rounded-xl text-xs font-extrabold border transition flex items-center gap-1.5 ${
               checked
-                ? 'bg-orange-500 text-white border-orange-600 shadow-sm'
+                ? 'bg-[#292524] text-white border-[#292524] shadow-sm'
                 : 'bg-stone-100 hover:bg-stone-200 text-stone-600 border-stone-300'
             }`;
-            btn.innerHTML = `<span>${checked ? '✓' : '+'}</span><span>${escapeHtml(dMeta.icon)} ${escapeHtml(dMeta.shortName)}</span><span class="opacity-80">(${dCount})</span>`;
+            btn.innerHTML = `<span>${checked ? '✓' : '+'}</span>${getDeckIconHtml(id, 'ui-svg-icon')}<span>${escapeHtml(dMeta.shortName)}</span><span class="opacity-80">(${dCount})</span>`;
             btn.addEventListener('click', () => {
               Sound.tap();
               if (state.mixDeckIds.has(id)) {
@@ -5984,18 +6764,76 @@
       }
     }
 
+    function unmountTableDiceHub() {
+      const diceHub = document.getElementById('table-dice-hub');
+      const arena = document.getElementById('table-arena');
+      if (!diceHub || !arena) return;
+      diceHub.classList.remove('die-hub-docked');
+      if (diceHub.parentElement !== arena) {
+        const anchor = document.getElementById('arena-menu-wrap');
+        if (anchor && anchor.parentElement === arena) arena.insertBefore(diceHub, anchor);
+        else arena.appendChild(diceHub);
+      }
+    }
+
+    function mountTableDiceHub() {
+      const diceHub = document.getElementById('table-dice-hub');
+      const arena = document.getElementById('table-arena');
+      if (!diceHub || !arena) return;
+      const single = isSingleViewActive();
+      const soloDesktop = Boolean(state.tableActive && !state.tableMobileMode && state.tablePlayersCount === 1);
+      if (single || soloDesktop) {
+        const targetSeat = single
+          ? document.querySelector(`#table-arena-grid .player-seat[data-player-idx="${state.tableSingleTurnIdx}"]`)
+          : document.querySelector('#table-arena-grid .player-seat');
+        const slot = targetSeat && targetSeat.querySelector('.single-dice-slot');
+        if (slot) {
+          diceHub.classList.add('die-hub-docked');
+          diceHub.classList.toggle('die-hub-single', single);
+          diceHub.classList.remove('die-hub-solo', 'die-hub-mobile');
+          if (diceHub.parentElement !== slot) slot.appendChild(diceHub);
+          return;
+        }
+      }
+      unmountTableDiceHub();
+      diceHub.classList.toggle('die-hub-single', single);
+      diceHub.classList.toggle('die-hub-solo', soloDesktop);
+      diceHub.classList.toggle('die-hub-mobile', Boolean(state.tableMobileMode));
+    }
+
+    function unmountArenaMenu() {
+      const wrap = document.getElementById('arena-menu-wrap');
+      const arena = document.getElementById('table-arena');
+      if (!wrap || !arena) return;
+      wrap.classList.remove('menu-pos-inline');
+      if (wrap.parentElement !== arena) {
+        arena.appendChild(wrap);
+      }
+    }
+
     function positionArenaMenu() {
       const wrap = document.getElementById('arena-menu-wrap');
-      if (!wrap) return;
-      const isLandscape = window.innerWidth >= window.innerHeight;
-      wrap.classList.remove('menu-pos-top', 'menu-pos-bottom', 'menu-pos-right');
-      if (state.tableMobileMode || (isLandscape && (state.tablePlayersCount === 1 || isSingleViewActive()))) {
-        wrap.classList.add('menu-pos-bottom');
-      } else if (isLandscape) {
-        wrap.classList.add('menu-pos-top');
-      } else {
-        wrap.classList.add('menu-pos-right');
+      const arena = document.getElementById('table-arena');
+      if (!wrap || !arena) return;
+      wrap.classList.remove('menu-pos-top', 'menu-pos-bottom', 'menu-pos-right', 'menu-pos-inline');
+      if (isSingleViewActive()) {
+        const target = document.querySelector('#single-view-bar .single-view-actions');
+        if (target) {
+          wrap.classList.add('menu-pos-inline');
+          if (wrap.parentElement !== target) target.appendChild(wrap);
+          return;
+        }
       }
+      if (state.tableMobileMode) {
+        const target = document.querySelector('#table-arena-grid .mobile-top-bar');
+        if (target) {
+          wrap.classList.add('menu-pos-inline');
+          if (wrap.parentElement !== target) target.appendChild(wrap);
+          return;
+        }
+      }
+      unmountArenaMenu();
+      wrap.classList.add('menu-pos-top');
     }
 
     function toggleArenaMenu(forceOpen = null) {
@@ -6050,35 +6888,42 @@
         : `${scorePart}${sep}${cardPart}`;
     }
 
-    function updatePlayerScoreDisplays(pile) {
-      const seat = document.querySelector(`#table-arena-grid .player-seat[data-player-idx="${pile.playerIdx}"]`);
-      if (seat) {
-        const stats = seat.querySelector('.stage-stats');
-        if (stats) {
-          stats.innerHTML = formatStageStatsHtml(pile, false);
+    function syncAllPlayerDisplays() {
+      state.tablePiles.forEach((pile) => {
+        if (!pile) return;
+        const seat = document.querySelector(`#table-arena-grid .player-seat[data-player-idx="${pile.playerIdx}"]`);
+        if (seat) {
+          const stats = seat.querySelector('.stage-stats');
+          if (stats) {
+            stats.innerHTML = formatStageStatsHtml(pile, false);
+          }
         }
-      }
 
-      const mobileTurnScore = document.querySelector(
-        `#table-arena-grid .mobile-turn-chip[data-player-idx="${pile.playerIdx}"] > div:last-child`
-      );
-      if (mobileTurnScore) {
-        const stealTxt = (state.tableStealEnabled && state.tablePlayersCount >= 2) ? ` • ⚡${pile.stealTokens || 0}` : '';
-        mobileTurnScore.textContent = pile.done
-          ? `🎉 ${pile.score}/${pile.cards.length}${stealTxt}`
-          : `✓ ${pile.score} • ${Math.min(pile.index + 1, pile.cards.length)}/${pile.cards.length}${stealTxt}`;
-      }
-      if (state.tableMobileMode && state.tableMobileTurnIdx === pile.playerIdx) {
-        const mobileHeaderScore = document.querySelector(
-          '#table-arena-grid .mobile-player-card-wrap .mobile-header-stats'
+        const mobileTurnScore = document.querySelector(
+          `#table-arena-grid .mobile-turn-chip[data-player-idx="${pile.playerIdx}"] > div:last-child`
         );
-        if (mobileHeaderScore) {
-          mobileHeaderScore.innerHTML = formatStageStatsHtml(pile, true);
+        if (mobileTurnScore) {
+          const stealTxt = (state.tableStealEnabled && state.tablePlayersCount >= 2) ? ` • ⚡${pile.stealTokens || 0}` : '';
+          mobileTurnScore.textContent = pile.done
+            ? `🎉 ${pile.score}/${pile.cards.length}${stealTxt}`
+            : `✓ ${pile.score} • ${Math.min(pile.index + 1, pile.cards.length)}/${pile.cards.length}${stealTxt}`;
         }
-      }
+        if (state.tableMobileMode && state.tableMobileTurnIdx === pile.playerIdx) {
+          const mobileHeaderScore = document.querySelector(
+            '#table-arena-grid .mobile-player-card-wrap .mobile-header-stats'
+          );
+          if (mobileHeaderScore) {
+            mobileHeaderScore.innerHTML = formatStageStatsHtml(pile, true);
+          }
+        }
+      });
       if (isSingleViewActive()) {
         renderSingleViewBar();
       }
+    }
+
+    function updatePlayerScoreDisplays() {
+      syncAllPlayerDisplays();
     }
 
     function getEligibleStealers(ownerIdx) {
@@ -6108,6 +6953,7 @@
       wrap.className = 'stage-steal-wrap';
 
       if (state.activeStealFromIdx === ownerIdx) {
+        wrap.classList.add('is-picking-steal');
         const picker = document.createElement('div');
         picker.className = 'stage-steal-picker';
         stealers.forEach((p) => {
@@ -6137,7 +6983,7 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'stage-steal-btn btn-game';
-        btn.textContent = '⚡ Ukradl jiný hráč';
+        btn.innerHTML = '<span class="steal-label-full">⚡ Ukradl jiný hráč</span><span class="steal-label-short">⚡ Krádež</span>';
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
           Sound.tap();
@@ -6194,7 +7040,7 @@
       btnKnow.className = isMobile
         ? 'btn-game py-3.5 px-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 border-2 border-emerald-700 text-white font-extrabold text-sm shadow-md'
         : 'stage-btn btn-game bg-emerald-600 hover:bg-emerald-700 border-2 border-emerald-700 text-white shadow-md';
-      btnKnow.textContent = '✓ Věděl (+1)';
+      btnKnow.innerHTML = '✓ Věděl<span class="btn-bonus-tag"> (+1)</span>';
       btnKnow.addEventListener('click', (e) => {
         e.stopPropagation();
         advancePlayerPile(pile.playerIdx, true);
@@ -6253,14 +7099,18 @@
     function renderMobileTableArena() {
       if (blindMapSessions.size > 0) closeBlindMap();
       detachTableResizeObserver();
+      unmountTableDiceHub();
+      unmountArenaMenu();
       const arena = document.getElementById('table-arena');
       const grid = document.getElementById('table-arena-grid');
       const diceHub = document.getElementById('table-dice-hub');
       const rotateBtn = document.getElementById('btn-arena-rotate');
 
       arena.classList.add('is-mobile-mode');
+      arena.classList.remove('is-solo-desktop');
+      arena.classList.toggle('is-mix-deck', isMixMode());
       document.documentElement.classList.remove('arena-open');
-      diceHub.classList.remove('die-hub-solo');
+      diceHub.classList.remove('die-hub-solo', 'die-hub-docked', 'die-hub-single');
       diceHub.classList.add('die-hub-mobile');
       document.getElementById('table-div-v').classList.add('hidden');
       document.getElementById('table-div-h').classList.add('hidden');
@@ -6275,25 +7125,34 @@
       grid.className = 'w-full relative';
       grid.innerHTML = '';
 
-      // 1) Přehled všech hráčů (pro 2–4 hráče) s možností kliknutím přepnout
+      const pile = state.tablePiles[state.tableMobileTurnIdx];
+      if (!pile) return;
+      const theme = PLAYER_THEMES[pile.playerIdx];
+
+      // 1) Horní lišta: přepínač hráčů (nebo stav sólo hráče) + zadokované ⚙️
+      const topBar = document.createElement('div');
+      topBar.className = 'mobile-top-bar';
+      const topSlot = document.createElement('div');
+      topSlot.className = 'mobile-top-bar-slot';
+
       if (state.tablePiles.length > 1) {
         const turnBar = document.createElement('div');
         turnBar.className = 'mobile-turn-bar';
         turnBar.style.gridTemplateColumns = `repeat(${state.tablePiles.length}, minmax(0, 1fr))`;
 
         state.tablePiles.forEach((p, idx) => {
-          const theme = PLAYER_THEMES[p.playerIdx];
+          const pTheme = PLAYER_THEMES[p.playerIdx];
           const isActive = idx === state.tableMobileTurnIdx;
           const chip = document.createElement('button');
           chip.type = 'button';
           chip.className = `mobile-turn-chip btn-game${isActive ? ' is-active border-amber-500' : ' border-stone-200/80'}${p.done ? ' is-done' : ''}`;
           chip.dataset.playerIdx = String(p.playerIdx);
           chip.innerHTML = `
-            <div class="flex items-center gap-1.5 max-w-full">
-              <span class="w-2 h-2 rounded-full flex-shrink-0" style="background:${theme.accent}"></span>
+            <div class="flex items-center gap-1 max-w-full">
+              <span class="w-2 h-2 rounded-full flex-shrink-0" style="background:${pTheme.accent}"></span>
               <span class="text-[11px] font-extrabold text-stone-900 truncate">${escapeHtml(p.name)}</span>
             </div>
-            <div class="text-[11px] font-bold mt-0.5 ${p.done ? 'text-emerald-700' : 'text-stone-500'}">
+            <div class="text-[10.5px] font-bold mt-0.5 ${p.done ? 'text-emerald-700' : 'text-stone-500'}">
               ${p.done ? `🎉 ${p.score}/${p.cards.length}` : `✓ ${p.score} • ${Math.min(p.index + 1, p.cards.length)}/${p.cards.length}`}${(state.tableStealEnabled && state.tablePlayersCount >= 2) ? ` • ⚡${p.stealTokens || 0}` : ''}
             </div>
           `;
@@ -6305,33 +7164,30 @@
           });
           turnBar.appendChild(chip);
         });
-
-        grid.appendChild(turnBar);
+        topSlot.appendChild(turnBar);
+      } else {
+        const soloPill = document.createElement('div');
+        soloPill.className = 'mobile-solo-pill';
+        soloPill.innerHTML = `
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-2.5 h-2.5 rounded-full flex-shrink-0" style="background:${theme.accent}"></span>
+            <span class="text-sm font-extrabold text-stone-900 truncate">${escapeHtml(pile.name)}</span>
+          </div>
+          <div class="mobile-header-stats flex items-center gap-2 text-xs font-extrabold whitespace-nowrap">
+            ${formatStageStatsHtml(pile, true)}
+          </div>
+        `;
+        topSlot.appendChild(soloPill);
       }
+      topBar.appendChild(topSlot);
+      grid.appendChild(topBar);
 
-      // 2) Aktivní hráč – karta + jednotný panel .table-card-controls
-      const pile = state.tablePiles[state.tableMobileTurnIdx];
-      if (!pile) return;
-      const theme = PLAYER_THEMES[pile.playerIdx];
-
+      // 2) Aktivní hráč – zvětšená karta uprostřed + akce ukotvené u spodní hrany v zóně palce
       const wrap = document.createElement('div');
       wrap.className = 'mobile-player-card-wrap';
 
-      const controls = document.createElement('div');
-      controls.className = 'table-card-controls';
-
-      const header = document.createElement('div');
-      header.className = 'w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-white/65 border-b-2';
-      header.style.borderBottomColor = `${theme.accent}55`;
-      header.innerHTML = `
-        <div class="flex items-center gap-2 min-w-0">
-          <span class="w-2.5 h-2.5 rounded-full flex-shrink-0" style="background:${theme.accent}"></span>
-          <span class="text-sm font-extrabold text-stone-900 truncate">${escapeHtml(pile.name)}</span>
-        </div>
-        <div class="mobile-header-stats flex items-center gap-2 text-xs font-extrabold whitespace-nowrap">
-          ${formatStageStatsHtml(pile, true)}
-        </div>
-      `;
+      const cardZone = document.createElement('div');
+      cardZone.className = 'mobile-card-zone';
 
       if (pile.done) {
         const doneCard = document.createElement('div');
@@ -6341,12 +7197,19 @@
           <div class="text-lg font-black text-stone-900">Kupička dohrána!</div>
           <div class="text-sm font-bold text-emerald-700">Skóre: ${pile.score} / ${pile.cards.length}</div>
         `;
-        wrap.appendChild(doneCard);
-        controls.appendChild(header);
-        wrap.appendChild(controls);
+        cardZone.appendChild(doneCard);
+        wrap.appendChild(cardZone);
       } else {
         const country = pile.cards[pile.index];
         const remaining = pile.cards.length - pile.index - 1;
+
+        if (isMixMode()) {
+          const mixTopicBar = document.createElement('div');
+          mixTopicBar.className = 'stage-topic-bar is-idle';
+          mixTopicBar.dataset.playerIdx = String(pile.playerIdx);
+          updateTopicBarElement(mixTopicBar, country, state.diceTopic !== '' ? Number(state.diceTopic) : null);
+          cardZone.appendChild(mixTopicBar);
+        }
 
         const stackWrap = document.createElement('div');
         stackWrap.className = `pile-stack-wrap${remaining > 0 ? ' has-depth' : ''}`;
@@ -6360,27 +7223,23 @@
         cardEl.style.position = 'relative';
         cardEl.style.zIndex = '2';
         stackWrap.appendChild(cardEl);
-        wrap.appendChild(stackWrap);
+        cardZone.appendChild(stackWrap);
+        wrap.appendChild(cardZone);
 
-        const topicBar = document.createElement('div');
-        topicBar.className = 'stage-topic-bar is-idle';
-        topicBar.dataset.playerIdx = String(pile.playerIdx);
-        updateTopicBarElement(topicBar, country, state.diceTopic !== '' ? Number(state.diceTopic) : null);
+        const bottomActions = document.createElement('div');
+        bottomActions.className = 'mobile-bottom-actions';
 
         const actions = document.createElement('div');
-        actions.className = 'stage-actions w-full grid grid-cols-2 gap-3 pt-1';
+        actions.className = 'stage-actions w-full grid grid-cols-2 gap-3';
         populateStageActions(actions, pile, true);
-
-        controls.appendChild(header);
-        controls.appendChild(topicBar);
-        controls.appendChild(actions);
+        bottomActions.appendChild(actions);
 
         const stealCtrl = buildStealControlElement(pile.playerIdx, renderMobileTableArena);
         if (stealCtrl) {
           if (pile.currentBlindMapResult === 'hit') stealCtrl.classList.add('hidden');
-          controls.appendChild(stealCtrl);
+          bottomActions.appendChild(stealCtrl);
         }
-        wrap.appendChild(controls);
+        wrap.appendChild(bottomActions);
       }
 
       grid.appendChild(wrap);
@@ -6440,6 +7299,7 @@
         });
       }
       renderSingleViewBar();
+      mountTableDiceHub();
       if (isSingleViewActive()) {
         const activeSeat = document.querySelector(`#table-arena-grid .player-seat[data-player-idx="${nextIdx}"]`);
         if (activeSeat) layoutSingleStage(activeSeat);
@@ -6476,12 +7336,15 @@
       }
 
       if (!state.tableActive || state.tableMobileMode) {
-        arena.classList.remove('is-single-view');
-        if (diceHub) diceHub.classList.remove('die-hub-single');
+        arena.classList.remove('is-single-view', 'is-solo-desktop');
+        arena.classList.toggle('is-mix-deck', isMixMode());
+        if (diceHub) diceHub.classList.remove('die-hub-single', 'die-hub-docked');
         return;
       }
 
       arena.classList.toggle('is-single-view', single);
+      arena.classList.toggle('is-solo-desktop', !single && state.tablePlayersCount === 1);
+      arena.classList.toggle('is-mix-deck', isMixMode());
       if (rotateBtn) rotateBtn.classList.toggle('hidden', single);
 
       if (!state.tablePiles[state.tableSingleTurnIdx]) {
@@ -6492,10 +7355,6 @@
       const cfg = getTableSlotConfig(state.tablePlayersCount, state.tableOrientation);
       if (divV) divV.classList.toggle('hidden', single || !cfg.showV);
       if (divH) divH.classList.toggle('hidden', single || !cfg.showH);
-      if (diceHub) {
-        diceHub.classList.toggle('die-hub-solo', !single && state.tablePlayersCount === 1);
-        diceHub.classList.toggle('die-hub-single', single);
-      }
 
       grid.className = `w-full h-full grid relative ${single ? 'grid-cols-1 grid-rows-1' : cfg.gridClass}`;
 
@@ -6520,6 +7379,7 @@
       });
 
       renderSingleViewBar();
+      mountTableDiceHub();
       positionArenaMenu();
       requestAnimationFrame(layoutTableStages);
     }
@@ -6540,6 +7400,8 @@
 
     function renderTableArena() {
       if (blindMapSessions.size > 0) closeBlindMap();
+      unmountTableDiceHub();
+      unmountArenaMenu();
       const mobile = isMobileTableLayout();
       state.tableMobileMode = mobile;
 
@@ -6548,11 +7410,13 @@
         return;
       }
 
-      // Původní stolní režim pro tablety a větší obrazovky (beze změny)
+      // Stolní režim pro tablety a větší obrazovky
       const arena = document.getElementById('table-arena');
       const diceHub = document.getElementById('table-dice-hub');
       const rotateBtn = document.getElementById('btn-arena-rotate');
       arena.classList.remove('is-mobile-mode');
+      arena.classList.toggle('is-solo-desktop', state.tablePlayersCount === 1);
+      arena.classList.toggle('is-mix-deck', isMixMode());
       document.documentElement.classList.toggle('arena-open', Boolean(state.tableActive && !state.tableMobileMode));
       diceHub.classList.remove('die-hub-mobile');
       if (rotateBtn) rotateBtn.classList.remove('hidden');
@@ -6588,18 +7452,22 @@
     }
 
     function renderPlayerSeat(seat, pile, rot) {
+      unmountTableDiceHub();
       seat.innerHTML = '';
 
       const effectiveRot = isSingleViewActive() ? 0 : Number(seat.dataset.tableRot !== undefined ? seat.dataset.tableRot : rot);
       seat.dataset.rot = String(effectiveRot);
 
       const stage = document.createElement('div');
-      stage.className = 'player-stage';
+      stage.className = `player-stage${pile.done ? ' is-done-stage' : ''}${blindMapSessions.has(pile.playerIdx) ? ' is-blindmap-open' : ''}`;
       stage.dataset.rot = String(effectiveRot);
 
-      // Jednotný panel ovládacích prvků: hlavička, úkol + akce, Otočit, Nevěděl/Věděl, krádež
+      // Jednotný panel ovládacích prvků: slot pro kostku (v Po jednom / sólo), hlavička + úkol, Nevěděl/Věděl + krádež
       const controls = document.createElement('div');
       controls.className = 'table-card-controls';
+
+      const diceSlot = document.createElement('div');
+      diceSlot.className = 'single-dice-slot';
 
       // Čistá hlavička hráče bez barevné bublinky #1–#4
       const header = document.createElement('div');
@@ -6614,6 +7482,10 @@
         </div>
       `;
 
+      const rowTop = document.createElement('div');
+      rowTop.className = 'stage-row-top';
+      rowTop.appendChild(header);
+
       if (pile.done) {
         const doneCard = document.createElement('div');
         doneCard.className = 'stage-done-card w-full rounded-2xl bg-white/95 border-2 border-emerald-300 shadow-inner flex flex-col items-center justify-center p-4 text-center gap-1.5';
@@ -6623,7 +7495,7 @@
           <div class="text-sm sm:text-base font-bold text-emerald-700">Skóre: ${pile.score} / ${pile.cards.length}</div>
         `;
         stage.appendChild(doneCard);
-        controls.appendChild(header);
+        controls.appendChild(rowTop);
         stage.appendChild(controls);
       } else {
         const country = pile.cards[pile.index];
@@ -6647,26 +7519,33 @@
         topicBar.className = 'stage-topic-bar is-idle';
         topicBar.dataset.playerIdx = String(pile.playerIdx);
         updateTopicBarElement(topicBar, country, state.diceTopic !== '' ? Number(state.diceTopic) : null);
+        rowTop.appendChild(topicBar);
+
+        const rowActions = document.createElement('div');
+        rowActions.className = `stage-row-actions${state.activeStealFromIdx === pile.playerIdx ? ' is-picking-steal' : ''}`;
 
         // Ovládací tlačítka hráče
         const actions = document.createElement('div');
         actions.className = 'stage-actions';
         populateStageActions(actions, pile, false);
-
-        controls.appendChild(header);
-        controls.appendChild(topicBar);
-        controls.appendChild(actions);
+        rowActions.appendChild(actions);
 
         const stealCtrl = buildStealControlElement(pile.playerIdx, () => renderPlayerSeat(seat, pile, rot));
         if (stealCtrl) {
           if (pile.currentBlindMapResult === 'hit') stealCtrl.classList.add('hidden');
-          controls.appendChild(stealCtrl);
+          rowActions.appendChild(stealCtrl);
         }
+
+        controls.appendChild(diceSlot);
+        controls.appendChild(rowTop);
+        controls.appendChild(rowActions);
         stage.appendChild(controls);
       }
 
       seat.appendChild(stage);
       syncTableTopicUI();
+      mountTableDiceHub();
+      if (isSingleViewActive()) renderSingleViewBar();
       layoutSingleStage(seat);
     }
 
@@ -6740,29 +7619,22 @@
       const diceW = (diceRect && diceRect.width > 20) ? diceRect.width : 86;
       const diceH = (diceRect && diceRect.height > 20) ? diceRect.height : 122;
 
-      const isLandscape = window.innerWidth >= window.innerHeight;
-      const padSide = isFullSingle ? (isLandscape ? 18 : 50) : 20;
-      let padBottom = 14;
+      const padSide = isFullSingle ? 18 : 20;
+      let padBottom = isFullSingle ? 16 : (isSideways && isMulti ? 22 : 14);
       let padTop;
       if (singleView) {
         const singleBar = document.getElementById('single-view-bar');
         const barH = (singleBar && singleBar.getBoundingClientRect().height > 10) ? singleBar.getBoundingClientRect().height : 52;
-        padTop = Math.max(166, Math.ceil(barH + diceH + 22));
-        if (isLandscape) padBottom = 50;
+        padTop = Math.ceil(barH + 14);
       } else if (!isMulti) {
-        padTop = Math.max(116, Math.ceil(diceH + 22));
-        if (isLandscape) padBottom = 50;
+        padTop = 58;
       } else {
         // Využijeme symetrii: lokální horní hrana každé .player-stage vždy směřuje ke středu stolu (kostce)
         const halfDiceAlongAxis = isSideways ? (diceW / 2) : (diceH / 2);
         padTop = Math.max(isSideways ? 58 : 66, Math.ceil(halfDiceAlongAxis + 12));
-        // U 2 hráčů bez dělicí čáry pod tlačítkem ⚙️ přidáme rezervu jen na dotčený okraj
-        if (state.tablePlayersCount === 2) {
-          if (isLandscape && state.tableOrientation === 'topbottom' && rot === 180) {
-            padBottom = 50;
-          } else if (!isLandscape && state.tableOrientation === 'sides' && rot === -90) {
-            padBottom = 50;
-          }
+        // U 2 hráčů pod horním tlačítkem ⚙️ přidáme rezervu jen na dotčený okraj
+        if (state.tablePlayersCount === 2 && state.tableOrientation === 'topbottom' && rot === 180) {
+          padBottom = 48;
         }
       }
 
@@ -6773,7 +7645,10 @@
       const clampNum = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
       const hasStealWrap = Boolean(stage.querySelector('.stage-steal-wrap'));
       const isDone = Boolean(stage.querySelector('.stage-done-card'));
-      const isWide = (availW / availH) > 1.35 && availW >= 460 && availH >= 200;
+      const isWide = isFullSingle
+        ? (!isDone && (availW / availH) > 1.18 && availW >= 540 && availH >= 220)
+        : ((availW / availH) > 1.35 && availW >= 460 && availH >= 200);
+      const isCompact2Row = !isWide && isMulti && !singleView;
 
       const uiScale = isWide
         ? clampNum(Math.min(availW / 680, availH / 340), 0.70, 1.42)
@@ -6786,24 +7661,37 @@
       let sideW = 0;
 
       if (isWide) {
-        // Zeštíhlený panel (~32 % šířky) -> maximální prostor pro fotku / vlajku (~66–68 %)
-        sideW = Math.round(clampNum(availW * 0.32, 185, 320));
+        sideW = isFullSingle
+          ? Math.round(clampNum(availW * 0.27, 210, 310))
+          : Math.round(clampNum(availW * 0.32, 185, 320));
         const colGap = Math.round(14 * uiScale);
         const boxW = Math.max(180, availW - sideW - colGap);
-        const fit = fitCardInBox(boxW, availH, 1.35, 1.80);
+        const fit = fitCardInBox(boxW, availH, isFullSingle ? 1.32 : 1.35, 1.80);
         cardW = fit.cardW;
         cardH = fit.cardH;
         stageW = cardW + colGap + sideW;
         stageH = '';
+      } else if (isCompact2Row) {
+        const outerGap = 8;
+        const innerGap = 6;
+        const row1H = isDone ? 30 : Math.ceil(32 * uiScale);
+        const row2H = isDone ? 0 : Math.max(42, Math.ceil(44 * uiScale));
+        const chromeH = Math.ceil(row1H + row2H + (isDone ? 0 : innerGap) + outerGap + 4);
+        const boxH = Math.max(96, availH - chromeH);
+        const fit = fitCardInBox(availW, boxH, 1.35, 1.80);
+        cardW = fit.cardW;
+        cardH = fit.cardH;
+        stageW = cardW;
       } else {
         const innerGap = 7 * uiScale;
         const outerGap = 8 * uiScale;
-        const headerH = 34 * uiScale;
-        const topicH = isDone ? 0 : (30 * uiScale);
+        const diceDockH = (!isDone && isFullSingle) ? 94 : 0;
+        const headerH = singleView ? 0 : (34 * uiScale);
+        const topicH = (isDone || (isFullSingle && !isMixMode())) ? 0 : (30 * uiScale);
         const actionsH = isDone ? 0 : Math.max(38, 46 * uiScale);
         const stealH = (!isDone && hasStealWrap) ? Math.max(28, 33 * uiScale) : 0;
-        const innerRows = isDone ? 1 : (hasStealWrap ? 4 : 3);
-        const chromeH = Math.ceil(headerH + topicH + actionsH + stealH + (innerRows - 1) * innerGap + outerGap + 4);
+        const innerRows = isDone ? (singleView ? 0 : 1) : ((headerH > 0 ? 1 : 0) + (topicH > 0 ? 1 : 0) + 1 + (stealH > 0 ? 1 : 0));
+        const chromeH = Math.ceil(diceDockH + headerH + topicH + actionsH + stealH + Math.max(0, innerRows - 1) * innerGap + (singleView && isDone ? 0 : outerGap) + 4);
         const boxH = Math.max(96, availH - chromeH);
         const fit = fitCardInBox(availW, boxH, 1.35, 1.80);
         cardW = fit.cardW;
@@ -6815,6 +7703,7 @@
 
       stage.classList.toggle('stage-wide', isWide);
       stage.classList.toggle('stage-wide-narrow', isWide && sideW < 215);
+      stage.classList.toggle('stage-compact-2row', isCompact2Row);
       stage.style.setProperty('--ui-scale', uiScale.toFixed(3));
       stage.style.setProperty('--card-scale', cardScale.toFixed(3));
       if (isWide) {
@@ -6954,12 +7843,15 @@
     function exitTableArena() {
       if (blindMapSessions.size > 0) closeBlindMap();
       detachTableResizeObserver();
+      unmountTableDiceHub();
+      unmountArenaMenu();
       closeArenaMenu();
       state.tableActive = false;
       state.activeStealFromIdx = null;
       document.documentElement.classList.remove('arena-open');
       resetTableDiceVisual();
       document.getElementById('table-arena').classList.add('hidden');
+      document.getElementById('table-arena').classList.remove('is-solo-desktop', 'is-single-view', 'is-mix-deck', 'is-mobile-mode');
       document.getElementById('table-results-modal').classList.add('hidden');
       document.getElementById('table-results-modal').classList.remove('flex');
     }
@@ -6979,13 +7871,13 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           const isActive = state.galleryCategory === cat;
-          btn.className = `btn-game px-3 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap border transition ${
+          btn.className = `btn-game px-3 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap border transition flex items-center gap-1.5 ${
             isActive
-              ? 'bg-stone-900 text-amber-100 border-stone-900 shadow-sm'
+              ? 'bg-[#292524] text-white border-[#292524] shadow-sm'
               : 'bg-stone-100 hover:bg-stone-200 text-stone-700 border-stone-200'
           }`;
           const dMeta = cat === 'all' ? null : DECK_META[cat];
-          btn.textContent = cat === 'all' ? `Vše (${count})` : `${dMeta.icon} ${dMeta.shortName} (${count})`;
+          btn.innerHTML = cat === 'all' ? `<span>Vše (${count})</span>` : `${getDeckIconHtml(cat, 'ui-svg-icon')}<span>${escapeHtml(dMeta.shortName)} (${count})</span>`;
           btn.addEventListener('click', () => {
             state.galleryCategory = cat;
             renderGallery();
@@ -7059,7 +7951,7 @@
         tab.dataset.deck = deckId;
         tab.setAttribute('role', 'tab');
         tab.className = 'deck-tab btn-game min-w-[6.5rem] min-h-11 shrink-0 py-2 px-3 sm:px-3.5 rounded-xl text-sm sm:text-base font-extrabold transition flex items-center justify-center gap-1.5';
-        tab.innerHTML = `<span>${escapeHtml(meta.icon)}</span><span class="truncate">${escapeHtml(meta.shortName)}</span>`;
+        tab.innerHTML = `${getDeckIconHtml(deckId, 'deck-svg-icon')}<span class="truncate">${escapeHtml(meta.shortName)}</span>`;
         container.appendChild(tab);
       });
       updateDeckTabsUI();
@@ -7096,7 +7988,7 @@
 
       const meta = getActiveDeckMeta();
       const headerIcon = document.getElementById('header-deck-icon');
-      if (headerIcon) headerIcon.textContent = meta.icon;
+      if (headerIcon) headerIcon.innerHTML = getDeckIconHtml(newDeckId, 'w-5 h-5');
       const headerSub = document.getElementById('header-subtitle');
       if (headerSub) headerSub.textContent = meta.subtitle || `${getActiveCards().length} karet • klikni na kartu a otoč ji`;
 
