@@ -2,9 +2,18 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import vm from 'node:vm';
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
-const DEFAULT_DECKS_DIR = path.resolve(SCRIPT_DIR, '..', 'decks');
+const PROJECT_ROOT = path.resolve(SCRIPT_DIR, '..');
+const DEFAULT_DECKS_DIR = path.join(PROJECT_ROOT, 'decks');
+const DEFAULT_BUILTIN_FILE = path.join(PROJECT_ROOT, 'data', 'builtin-decks.js');
+const DEFAULT_RANGES_FILE = path.join(PROJECT_ROOT, 'data', 'animal-ranges.json');
+
+const DECK_ALIASES = {
+  monuments: 'landmarks'
+};
+const VALID_HABITAT_TYPES = new Set(['land', 'marine', 'both']);
 
 const FILENAME_RE = /^[a-zA-Z0-9][a-zA-Z0-9._-]*\.json$/;
 const COUNTRY_NUM_RE = /^\d{3}$/;
@@ -25,6 +34,11 @@ function isPlainObject(value) {
 
 function isNonEmptyString(value) {
   return typeof value === 'string' && value.trim().length > 0;
+}
+
+function normalizeDeckId(raw) {
+  const low = raw.trim().toLowerCase();
+  return DECK_ALIASES[low] || low;
 }
 
 function sleep(ms) {
@@ -74,15 +88,23 @@ function printHelp() {
   console.log(`Použití: node scripts/check-decks.mjs [přepínače]
 
 Přepínače:
-  --photos            Ověří photoUrl nebo Wikipedia REST API (thumbnail.source bez koláží/SVG)
-  --decks-dir <cesta> Cesta ke složce s index.json a balíčky (výchozí: ../decks)
-  --help, -h          Zobrazí tuto nápovědu`);
+  --photos                Ověří photoUrl nebo Wikipedia REST API (thumbnail.source bez koláží/SVG; u flags přeskakuje)
+  --deck <id>             Zkontroluje jen jeden vybraný balíček (např. world-cities, personalities, animals, czechia, landmarks, flags)
+  --decks-dir <cesta>     Cesta ke složce s index.json a balíčky (výchozí: ../decks)
+  --builtin-file <cesta>  Cesta k builtin-decks.js (výchozí: ../data/builtin-decks.js)
+  --ranges-file <cesta>   Cesta k animal-ranges.json (výchozí: ../data/animal-ranges.json)
+  --help, -h              Zobrazí tuto nápovědu`);
 }
 
 function parseArgs(argv) {
   const options = {
     photos: false,
+    deck: null,
     decksDir: DEFAULT_DECKS_DIR,
+    customDecksDir: false,
+    builtinFile: DEFAULT_BUILTIN_FILE,
+    customBuiltinFile: false,
+    rangesFile: DEFAULT_RANGES_FILE,
     help: false,
     error: null
   };
@@ -93,6 +115,21 @@ function parseArgs(argv) {
       options.photos = true;
     } else if (arg === '--help' || arg === '-h') {
       options.help = true;
+    } else if (arg === '--deck') {
+      const next = argv[i + 1];
+      if (!next || next.startsWith('-')) {
+        options.error = 'Chybí hodnota pro přepínač --deck.';
+        return options;
+      }
+      options.deck = normalizeDeckId(next);
+      i += 1;
+    } else if (arg.startsWith('--deck=')) {
+      const value = arg.slice('--deck='.length);
+      if (!value) {
+        options.error = 'Chybí hodnota pro přepínač --deck.';
+        return options;
+      }
+      options.deck = normalizeDeckId(value);
     } else if (arg === '--decks-dir') {
       const next = argv[i + 1];
       if (!next || next.startsWith('-')) {
@@ -100,6 +137,7 @@ function parseArgs(argv) {
         return options;
       }
       options.decksDir = path.resolve(next);
+      options.customDecksDir = true;
       i += 1;
     } else if (arg.startsWith('--decks-dir=')) {
       const value = arg.slice('--decks-dir='.length);
@@ -108,6 +146,39 @@ function parseArgs(argv) {
         return options;
       }
       options.decksDir = path.resolve(value);
+      options.customDecksDir = true;
+    } else if (arg === '--builtin-file') {
+      const next = argv[i + 1];
+      if (!next || next.startsWith('-')) {
+        options.error = 'Chybí hodnota pro přepínač --builtin-file.';
+        return options;
+      }
+      options.builtinFile = path.resolve(next);
+      options.customBuiltinFile = true;
+      i += 1;
+    } else if (arg.startsWith('--builtin-file=')) {
+      const value = arg.slice('--builtin-file='.length);
+      if (!value) {
+        options.error = 'Chybí hodnota pro přepínač --builtin-file.';
+        return options;
+      }
+      options.builtinFile = path.resolve(value);
+      options.customBuiltinFile = true;
+    } else if (arg === '--ranges-file') {
+      const next = argv[i + 1];
+      if (!next || next.startsWith('-')) {
+        options.error = 'Chybí hodnota pro přepínač --ranges-file.';
+        return options;
+      }
+      options.rangesFile = path.resolve(next);
+      i += 1;
+    } else if (arg.startsWith('--ranges-file=')) {
+      const value = arg.slice('--ranges-file='.length);
+      if (!value) {
+        options.error = 'Chybí hodnota pro přepínač --ranges-file.';
+        return options;
+      }
+      options.rangesFile = path.resolve(value);
     } else {
       options.error = `Neznámý přepínač: ${arg}`;
       return options;
@@ -117,9 +188,61 @@ function parseArgs(argv) {
   return options;
 }
 
-function validateDeck(deck, seenDeckIds) {
+function validateRingAntimeridian(ring, label, errors) {
+  if (!Array.isArray(ring) || ring.length < 4) {
+    errors.push(`${label}: neplatný polygonový kruh (méně než 4 body).`);
+    return;
+  }
+  for (let i = 1; i < ring.length; i += 1) {
+    const prev = ring[i - 1];
+    const curr = ring[i];
+    if (!Array.isArray(prev) || !Array.isArray(curr)) continue;
+    const prevLon = Number(prev[0]);
+    const currLon = Number(curr[0]);
+    if (Number.isFinite(prevLon) && Number.isFinite(currLon) && Math.abs(currLon - prevLon) > 180) {
+      errors.push(`${label}: skok přes antimeridián (±180°) mezi lon ${prevLon} a ${currLon}.`);
+      return;
+    }
+  }
+}
+
+function validateAnimalRangeGeoJson(geo, cardRef, errors) {
+  if (!isPlainObject(geo)) {
+    errors.push(`${cardRef}: chybí nebo je neplatný GeoJSON areál v animal-ranges.json.`);
+    return;
+  }
+  if (geo.type === 'Polygon') {
+    if (!Array.isArray(geo.coordinates) || geo.coordinates.length === 0) {
+      errors.push(`${cardRef}: Polygon v animal-ranges.json nemá coordinates.`);
+      return;
+    }
+    geo.coordinates.forEach((ring, idx) => {
+      validateRingAntimeridian(ring, `${cardRef} (ring #${idx})`, errors);
+    });
+  } else if (geo.type === 'MultiPolygon') {
+    if (!Array.isArray(geo.coordinates) || geo.coordinates.length === 0) {
+      errors.push(`${cardRef}: MultiPolygon v animal-ranges.json nemá coordinates.`);
+      return;
+    }
+    geo.coordinates.forEach((poly, pIdx) => {
+      if (!Array.isArray(poly) || poly.length === 0) {
+        errors.push(`${cardRef}: prázdný polygon #${pIdx} v animal-ranges.json.`);
+        return;
+      }
+      poly.forEach((ring, rIdx) => {
+        validateRingAntimeridian(ring, `${cardRef} (poly #${pIdx}, ring #${rIdx})`, errors);
+      });
+    });
+  } else {
+    errors.push(`${cardRef}: nepodporovaný typ GeoJSON v animal-ranges.json (${JSON.stringify(geo.type)}).`);
+  }
+}
+
+function validateDeck(deck, seenDeckIds, extra = {}) {
   const errors = [];
   const categoryCounts = new Map();
+  const isBuiltin = Boolean(extra.isBuiltin);
+  const animalRanges = extra.animalRanges || null;
 
   if (!isPlainObject(deck)) {
     errors.push('Kořenová hodnota JSON musí být objekt.');
@@ -127,6 +250,7 @@ function validateDeck(deck, seenDeckIds) {
       deckId: null,
       shortName: null,
       fullName: null,
+      mediaType: null,
       cards: [],
       categoryCounts,
       errors
@@ -153,6 +277,10 @@ function validateDeck(deck, seenDeckIds) {
     errors.push('Chybí nebo je prázdné pole "fullName".');
   }
 
+  const mapType = isNonEmptyString(deck.mapType) ? deck.mapType.trim() : 'world';
+  const requireCountryNum = mapType === 'world';
+  const mediaType = isNonEmptyString(deck.mediaType) ? deck.mediaType.trim() : null;
+
   const fields = Array.isArray(deck.fields) ? deck.fields : null;
   if (!fields) {
     errors.push('Chybí pole "fields" nebo nejde o pole (Array).');
@@ -170,7 +298,7 @@ function validateDeck(deck, seenDeckIds) {
   const cards = Array.isArray(deck.cards) ? deck.cards : null;
   if (!cards) {
     errors.push('Chybí pole "cards" nebo nejde o pole (Array).');
-    return { deckId, shortName, fullName, cards: [], categoryCounts, errors };
+    return { deckId, shortName, fullName, mediaType, cards: [], categoryCounts, errors };
   }
 
   if (cards.length < MIN_CARDS_COUNT) {
@@ -204,8 +332,11 @@ function validateDeck(deck, seenDeckIds) {
       categoryCounts.set(cat, (categoryCounts.get(cat) || 0) + 1);
     }
 
-    if (typeof card.countryNum !== 'string' || !COUNTRY_NUM_RE.test(card.countryNum)) {
-      errors.push(`${cardRef}: "countryNum" musí být 3místný číselný řetězec (má ${JSON.stringify(card.countryNum)}).`);
+    if (requireCountryNum) {
+      const cNum = card.countryNum ?? card.num;
+      if (typeof cNum !== 'string' || !COUNTRY_NUM_RE.test(cNum)) {
+        errors.push(`${cardRef}: "countryNum" musí být 3místný číselný řetězec (má ${JSON.stringify(cNum)}).`);
+      }
     }
 
     const cardTitle = Array.isArray(card.rows) && isNonEmptyString(card.rows[0]) ? card.rows[0].trim() : '';
@@ -221,11 +352,14 @@ function validateDeck(deck, seenDeckIds) {
         if (!isNonEmptyString(value)) {
           errors.push(`${cardRef}: rows[${rowIdx}] musí být neprázdný řetězec.`);
         } else if (fields && isPlainObject(fields[rowIdx]) && fields[rowIdx].cloze === true) {
-          const matches = value.match(CLOZE_GLOBAL_RE) || [];
+          const clozeSource = isBuiltin && isPlainObject(card.fact) && isNonEmptyString(card.fact.raw)
+            ? card.fact.raw
+            : value;
+          const matches = clozeSource.match(CLOZE_GLOBAL_RE) || [];
           if (matches.length !== 1) {
             errors.push(`${cardRef}: rows[${rowIdx}] (cloze pole) musí obsahovat přesně jeden vzor [[odpověď|nápověda]] (nalezeno: ${matches.length}).`);
           }
-          const outsideText = value.replace(CLOZE_GLOBAL_RE, ' ');
+          const outsideText = clozeSource.replace(CLOZE_GLOBAL_RE, ' ');
           if (cardTitle && outsideText.toLowerCase().includes(cardTitle.toLowerCase())) {
             errors.push(`${cardRef}: rows[${rowIdx}] (cloze pole) prozrazuje název karty "${cardTitle}" v okolním textu.`);
           }
@@ -244,9 +378,18 @@ function validateDeck(deck, seenDeckIds) {
     } else if (card.lon < -180 || card.lon > 180) {
       errors.push(`${cardRef}: hodnota "lon" (${card.lon}) je mimo rozsah [-180, 180].`);
     }
+
+    if (deckId === 'animals') {
+      if (!VALID_HABITAT_TYPES.has(card.habitatType)) {
+        errors.push(`${cardRef}: "habitatType" musí být "land", "marine" nebo "both" (má ${JSON.stringify(card.habitatType)}).`);
+      }
+      if (animalRanges && cardId) {
+        validateAnimalRangeGeoJson(animalRanges[cardId], cardRef, errors);
+      }
+    }
   });
 
-  return { deckId, shortName, fullName, cards, categoryCounts, errors };
+  return { deckId, shortName, fullName, mediaType, cards, categoryCounts, errors };
 }
 
 async function checkDirectPhotoUrl(url, attempt = 0) {
@@ -364,9 +507,12 @@ async function fetchWikiSummary(lang, title, attempt = 0) {
   return { ok: true, thumbnailUrl: cleanThumb };
 }
 
-async function checkCardPhoto(card) {
+async function checkCardPhoto(card, deckId) {
   const photoUrl = isNonEmptyString(card.photoUrl) ? card.photoUrl.trim() : '';
-  const wikiCs = isNonEmptyString(card.wikiCs) ? card.wikiCs.trim() : '';
+  const wikiCsRaw = deckId === 'czechia'
+    ? (card.photoWikiCs || card.wikiCs)
+    : card.wikiCs;
+  const wikiCs = isNonEmptyString(wikiCsRaw) ? wikiCsRaw.trim() : '';
   const wikiEn = isNonEmptyString(card.wikiEn) ? card.wikiEn.trim() : '';
 
   if (photoUrl) {
@@ -459,6 +605,16 @@ function getCardDisplayName(card, idx) {
   return `Karta #${idx + 1}`;
 }
 
+async function loadBuiltinSource(builtinFile) {
+  const code = await readFile(builtinFile, 'utf8');
+  const ctx = { window: {} };
+  vm.runInNewContext(code, ctx, { filename: builtinFile });
+  if (!ctx.DECK_META || !ctx.DECK_CARDS) {
+    throw new Error(`Soubor "${builtinFile}" neobsahuje očekávané DECK_META / DECK_CARDS.`);
+  }
+  return ctx;
+}
+
 async function main() {
   const options = parseArgs(process.argv.slice(2));
   if (options.help) {
@@ -473,161 +629,244 @@ async function main() {
   }
 
   const modeLabel = options.photos ? 'struktura + fotky z Wikipedie (--photos)' : 'struktura';
-  console.log(`=== Kontrola balíčků (${modeLabel}) ===`);
-  console.log(`Složka: ${options.decksDir}\n`);
+  const filterLabel = options.deck ? ` | filtr: ${options.deck}` : '';
+  console.log(`=== Kontrola balíčků (${modeLabel}${filterLabel}) ===`);
+  console.log(`Složka JSON: ${options.decksDir}`);
 
-  const indexPath = path.join(options.decksDir, 'index.json');
-  let rawIndex;
-  try {
-    rawIndex = await readFile(indexPath, 'utf8');
-  } catch (err) {
-    const detail = err instanceof Error ? err.message : String(err);
-    console.error(`Chyba: Nelze přečíst soubor index.json (${indexPath}): ${detail}`);
-    process.exitCode = 1;
-    return;
+  const includeBuiltin = !options.customDecksDir || options.customBuiltinFile;
+  if (includeBuiltin) {
+    console.log(`Vestavěné balíčky: ${options.builtinFile}`);
   }
+  console.log('');
 
-  let indexEntries;
-  try {
-    indexEntries = JSON.parse(rawIndex);
-  } catch (err) {
-    const detail = err instanceof Error ? err.message : String(err);
-    console.error(`Chyba: index.json neobsahuje platný JSON: ${detail}`);
-    process.exitCode = 1;
-    return;
-  }
-
-  if (!Array.isArray(indexEntries)) {
-    console.error('Chyba: index.json musí obsahovat JSON pole názvů souborů.');
-    process.exitCode = 1;
-    return;
-  }
-
-  if (indexEntries.length === 0) {
-    console.log('V index.json nejsou uvedeny žádné balíčky.');
-    console.log('\n=== Souhrn ===');
-    console.log('Balíčků celkem: 0');
-    console.log('Karet celkem: 0');
-    console.log('Chyb struktury: 0');
-    if (options.photos) {
-      console.log('Karet bez fotky: 0');
-    }
-    return;
-  }
-
+  const itemsToCheck = [];
+  const availableIds = [];
   const seenDeckIds = new Map();
   const deckReports = [];
   const missingPhotos = [];
   let totalCards = 0;
   let totalStructureErrors = 0;
 
-  for (const entry of indexEntries) {
-    if (typeof entry !== 'string' || !FILENAME_RE.test(entry)) {
-      const errorMsg = `Neplatný název souboru v index.json: ${JSON.stringify(entry)}`;
-      deckReports.push({
-        file: String(entry),
-        deckId: null,
-        fullName: null,
-        cardCount: 0,
-        categoryCounts: new Map(),
-        errors: [errorMsg],
-        photosOk: 0,
-        photosMissing: 0
-      });
-      totalStructureErrors += 1;
-      continue;
-    }
-
-    const deckPath = path.join(options.decksDir, entry);
-    let rawDeck;
+  let animalRanges = null;
+  if (includeBuiltin) {
     try {
-      rawDeck = await readFile(deckPath, 'utf8');
+      const ctx = await loadBuiltinSource(options.builtinFile);
+      const builtinIds = Object.keys(ctx.DECK_META);
+      if (builtinIds.includes('animals')) {
+        try {
+          animalRanges = JSON.parse(await readFile(options.rangesFile, 'utf8'));
+        } catch (err) {
+          const detail = err instanceof Error ? err.message : String(err);
+          console.error(`Chyba: Nelze načíst animal-ranges.json (${options.rangesFile}): ${detail}`);
+          process.exitCode = 1;
+          return;
+        }
+      }
+
+      for (const id of builtinIds) {
+        availableIds.push(id);
+        if (options.deck && id.toLowerCase() !== options.deck) continue;
+        const meta = ctx.DECK_META[id];
+        const cards = Array.isArray(ctx.DECK_CARDS[id]) ? ctx.DECK_CARDS[id] : [];
+        itemsToCheck.push({
+          file: `builtin-decks.js#${id}`,
+          isBuiltin: true,
+          parsedDeck: {
+            ...meta,
+            cards
+          },
+          animalRanges: id === 'animals' ? animalRanges : null
+        });
+      }
     } catch (err) {
       const detail = err instanceof Error ? err.message : String(err);
-      const errorMsg = `Nelze přečíst soubor: ${detail}`;
-      deckReports.push({
-        file: entry,
-        deckId: null,
-        fullName: null,
-        cardCount: 0,
-        categoryCounts: new Map(),
-        errors: [errorMsg],
-        photosOk: 0,
-        photosMissing: 0
-      });
-      totalStructureErrors += 1;
-      continue;
+      console.error(`Chyba: Nelze načíst vestavěné balíčky (${options.builtinFile}): ${detail}`);
+      process.exitCode = 1;
+      return;
     }
+  }
 
-    let parsedDeck;
+  // Load JSON decks from index.json unless user explicitly requested a built-in-only custom file check
+  const skipJsonDir = options.customBuiltinFile && !options.customDecksDir && options.deck && availableIds.includes(options.deck);
+  if (!skipJsonDir) {
+    const indexPath = path.join(options.decksDir, 'index.json');
+    let rawIndex;
     try {
-      parsedDeck = JSON.parse(rawDeck);
+      rawIndex = await readFile(indexPath, 'utf8');
     } catch (err) {
       const detail = err instanceof Error ? err.message : String(err);
-      const errorMsg = `Neplatný JSON: ${detail}`;
-      deckReports.push({
-        file: entry,
-        deckId: null,
-        fullName: null,
-        cardCount: 0,
-        categoryCounts: new Map(),
-        errors: [errorMsg],
-        photosOk: 0,
-        photosMissing: 0
-      });
-      totalStructureErrors += 1;
-      continue;
+      console.error(`Chyba: Nelze přečíst soubor index.json (${indexPath}): ${detail}`);
+      process.exitCode = 1;
+      return;
     }
 
-    const validation = validateDeck(parsedDeck, seenDeckIds);
+    let indexEntries;
+    try {
+      indexEntries = JSON.parse(rawIndex);
+    } catch (err) {
+      const detail = err instanceof Error ? err.message : String(err);
+      console.error(`Chyba: index.json neobsahuje platný JSON: ${detail}`);
+      process.exitCode = 1;
+      return;
+    }
+
+    if (!Array.isArray(indexEntries)) {
+      console.error('Chyba: index.json musí obsahovat JSON pole názvů souborů.');
+      process.exitCode = 1;
+      return;
+    }
+
+    for (const entry of indexEntries) {
+      if (typeof entry !== 'string' || !FILENAME_RE.test(entry)) {
+        if (!options.deck) {
+          const errorMsg = `Neplatný název souboru v index.json: ${JSON.stringify(entry)}`;
+          deckReports.push({
+            file: String(entry),
+            deckId: null,
+            fullName: null,
+            cardCount: 0,
+            categoryCounts: new Map(),
+            errors: [errorMsg],
+            photosOk: 0,
+            photosMissing: 0,
+            photosSkipped: false
+          });
+          totalStructureErrors += 1;
+        }
+        continue;
+      }
+
+      const deckPath = path.join(options.decksDir, entry);
+      let rawDeck;
+      try {
+        rawDeck = await readFile(deckPath, 'utf8');
+      } catch (err) {
+        if (!options.deck) {
+          const detail = err instanceof Error ? err.message : String(err);
+          deckReports.push({
+            file: entry,
+            deckId: null,
+            fullName: null,
+            cardCount: 0,
+            categoryCounts: new Map(),
+            errors: [`Nelze přečíst soubor: ${detail}`],
+            photosOk: 0,
+            photosMissing: 0,
+            photosSkipped: false
+          });
+          totalStructureErrors += 1;
+        }
+        continue;
+      }
+
+      let parsedDeck;
+      try {
+        parsedDeck = JSON.parse(rawDeck);
+      } catch (err) {
+        if (!options.deck) {
+          const detail = err instanceof Error ? err.message : String(err);
+          deckReports.push({
+            file: entry,
+            deckId: null,
+            fullName: null,
+            cardCount: 0,
+            categoryCounts: new Map(),
+            errors: [`Neplatný JSON: ${detail}`],
+            photosOk: 0,
+            photosMissing: 0,
+            photosSkipped: false
+          });
+          totalStructureErrors += 1;
+        }
+        continue;
+      }
+
+      const parsedId = isPlainObject(parsedDeck) && isNonEmptyString(parsedDeck.id)
+        ? parsedDeck.id.trim()
+        : path.basename(entry, '.json');
+      availableIds.push(parsedId);
+
+      if (options.deck && parsedId.toLowerCase() !== options.deck) continue;
+      itemsToCheck.push({
+        file: entry,
+        isBuiltin: false,
+        parsedDeck,
+        animalRanges: null
+      });
+    }
+  }
+
+  if (options.deck && itemsToCheck.length === 0) {
+    console.error(`Chyba: Balíček "${options.deck}" nebyl nalezen. Dostupná ID: ${availableIds.join(', ')}`);
+    process.exitCode = 1;
+    return;
+  }
+
+  if (itemsToCheck.length === 0 && deckReports.length === 0) {
+    console.log('Nebyly nalezeny žádné balíčky ke kontrole.');
+    console.log('\n=== Souhrn ===');
+    console.log('Balíčků celkem: 0');
+    console.log('Karet celkem: 0');
+    console.log('Chyb struktury: 0');
+    if (options.photos) console.log('Karet bez fotky: 0');
+    return;
+  }
+
+  for (const item of itemsToCheck) {
+    const validation = validateDeck(item.parsedDeck, seenDeckIds, {
+      isBuiltin: item.isBuiltin,
+      animalRanges: item.animalRanges
+    });
     if (validation.deckId && !seenDeckIds.has(validation.deckId)) {
-      seenDeckIds.set(validation.deckId, entry);
+      seenDeckIds.set(validation.deckId, item.file);
     }
 
+    const skipPhotos = validation.mediaType === 'flag';
     const report = {
-      file: entry,
+      file: item.file,
       deckId: validation.deckId,
       fullName: validation.fullName,
       cardCount: validation.cards.length,
       categoryCounts: validation.categoryCounts,
       errors: validation.errors,
       photosOk: 0,
-      photosMissing: 0
+      photosMissing: 0,
+      photosSkipped: skipPhotos
     };
 
     totalCards += report.cardCount;
     totalStructureErrors += report.errors.length;
 
-    if (options.photos && validation.cards.length > 0) {
+    if (options.photos && validation.cards.length > 0 && !skipPhotos) {
       const checkItems = validation.cards
         .map((card, idx) => ({ card, idx }))
         .filter(({ card }) => isPlainObject(card));
 
-      console.log(`Kontroluji fotky pro ${entry} (${checkItems.length} karet)...`);
+      console.log(`Kontroluji fotky pro ${item.file} (${checkItems.length} karet)...`);
       let doneCount = 0;
       const results = await runWithConcurrency(checkItems, CONCURRENCY, async ({ card, idx }) => {
-        const result = await checkCardPhoto(card);
+        const result = await checkCardPhoto(card, validation.deckId);
         doneCount += 1;
         if (doneCount % 18 === 0 || doneCount === checkItems.length) {
-          console.log(`  [${entry}] ${doneCount}/${checkItems.length}`);
+          console.log(`  [${item.file}] ${doneCount}/${checkItems.length}`);
         }
         return { card, idx, result };
       });
 
-      for (const item of results) {
-        if (item.result.ok) {
+      for (const resItem of results) {
+        if (resItem.result.ok) {
           report.photosOk += 1;
         } else {
           report.photosMissing += 1;
           missingPhotos.push({
-            deckId: validation.deckId || entry,
-            cardId: isNonEmptyString(item.card.id) ? item.card.id.trim() : `#${item.idx + 1}`,
-            cardName: getCardDisplayName(item.card, item.idx),
-            reason: item.result.reason,
-            badUrls: item.result.badUrls || [],
-            wikiCs: item.result.wikiCs,
-            wikiEn: item.result.wikiEn,
-            photoUrl: item.result.photoUrl
+            deckId: validation.deckId || item.file,
+            cardId: isNonEmptyString(resItem.card.id) ? resItem.card.id.trim() : `#${resItem.idx + 1}`,
+            cardName: getCardDisplayName(resItem.card, resItem.idx),
+            reason: resItem.result.reason,
+            badUrls: resItem.result.badUrls || [],
+            wikiCs: resItem.result.wikiCs,
+            wikiEn: resItem.result.wikiEn,
+            photoUrl: resItem.result.photoUrl
           });
         }
       }
@@ -644,9 +883,12 @@ async function main() {
     const status = report.errors.length === 0
       ? 'OK'
       : `CHYBA (${report.errors.length})`;
-    const photoSummary = options.photos
-      ? ` | fotky: ${report.photosOk} OK, ${report.photosMissing} chybí`
-      : '';
+    let photoSummary = '';
+    if (options.photos) {
+      photoSummary = report.photosSkipped
+        ? ' | fotky: přeskočeno (SVG vlajky)'
+        : ` | fotky: ${report.photosOk} OK, ${report.photosMissing} chybí`;
+    }
 
     console.log(`• ${report.file} – ${title} | karet: ${report.cardCount} | struktura: ${status}${photoSummary}`);
     if (report.categoryCounts.size > 0) {
