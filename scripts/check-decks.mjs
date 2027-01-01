@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
@@ -9,6 +9,7 @@ const PROJECT_ROOT = path.resolve(SCRIPT_DIR, '..');
 const DEFAULT_DECKS_DIR = path.join(PROJECT_ROOT, 'decks');
 const DEFAULT_BUILTIN_FILE = path.join(PROJECT_ROOT, 'data', 'builtin-decks.js');
 const DEFAULT_RANGES_FILE = path.join(PROJECT_ROOT, 'data', 'animal-ranges.json');
+const DEFAULT_PHOTO_CACHE_FILE = path.join(SCRIPT_DIR, '.photo-cache.json');
 
 const DECK_ALIASES = {
   monuments: 'landmarks'
@@ -89,6 +90,9 @@ function printHelp() {
 
 Přepínače:
   --photos                Ověří photoUrl nebo Wikipedia REST API (thumbnail.source bez koláží/SVG; u flags přeskakuje)
+  --no-cache              Vynutí novou kontrolu všech fotek přes API (ignoruje lokální cache)
+  --refresh-photos        Alias pro --no-cache
+  --cache-file <cesta>    Cesta k souboru cache ověřených fotek (výchozí: scripts/.photo-cache.json)
   --deck <id>             Zkontroluje jen jeden vybraný balíček (např. world-cities, personalities, animals, czechia, landmarks, flags)
   --decks-dir <cesta>     Cesta ke složce s index.json a balíčky (výchozí: ../decks)
   --builtin-file <cesta>  Cesta k builtin-decks.js (výchozí: ../data/builtin-decks.js)
@@ -99,6 +103,9 @@ Přepínače:
 function parseArgs(argv) {
   const options = {
     photos: false,
+    noCache: false,
+    cacheFile: DEFAULT_PHOTO_CACHE_FILE,
+    customCacheFile: false,
     deck: null,
     decksDir: DEFAULT_DECKS_DIR,
     customDecksDir: false,
@@ -113,6 +120,25 @@ function parseArgs(argv) {
     const arg = argv[i];
     if (arg === '--photos') {
       options.photos = true;
+    } else if (arg === '--no-cache' || arg === '--refresh-photos') {
+      options.noCache = true;
+    } else if (arg === '--cache-file') {
+      const next = argv[i + 1];
+      if (!next || next.startsWith('-')) {
+        options.error = 'Chybí hodnota pro přepínač --cache-file.';
+        return options;
+      }
+      options.cacheFile = path.resolve(next);
+      options.customCacheFile = true;
+      i += 1;
+    } else if (arg.startsWith('--cache-file=')) {
+      const value = arg.slice('--cache-file='.length);
+      if (!value) {
+        options.error = 'Chybí hodnota pro přepínač --cache-file.';
+        return options;
+      }
+      options.cacheFile = path.resolve(value);
+      options.customCacheFile = true;
     } else if (arg === '--help' || arg === '-h') {
       options.help = true;
     } else if (arg === '--deck') {
@@ -507,6 +533,34 @@ async function fetchWikiSummary(lang, title, attempt = 0) {
   return { ok: true, thumbnailUrl: cleanThumb };
 }
 
+function getPhotoSignature(card, deckId) {
+  const photoUrl = isNonEmptyString(card.photoUrl) ? card.photoUrl.trim() : '';
+  const wikiCsRaw = deckId === 'czechia'
+    ? (card.photoWikiCs || card.wikiCs)
+    : card.wikiCs;
+  const wikiCs = isNonEmptyString(wikiCsRaw) ? wikiCsRaw.trim() : '';
+  const wikiEn = isNonEmptyString(card.wikiEn) ? card.wikiEn.trim() : '';
+  return `${photoUrl}|${wikiCs}|${wikiEn}`;
+}
+
+async function loadPhotoCache(cachePath) {
+  try {
+    const raw = await readFile(cachePath, 'utf8');
+    const parsed = JSON.parse(raw);
+    return isPlainObject(parsed) ? { data: parsed, existed: true } : { data: {}, existed: false };
+  } catch {
+    return { data: {}, existed: false };
+  }
+}
+
+async function savePhotoCache(cachePath, cacheObj) {
+  const sorted = {};
+  for (const key of Object.keys(cacheObj).sort()) {
+    sorted[key] = cacheObj[key];
+  }
+  await writeFile(cachePath, `${JSON.stringify(sorted, null, 2)}\n`, 'utf8');
+}
+
 async function checkCardPhoto(card, deckId) {
   const photoUrl = isNonEmptyString(card.photoUrl) ? card.photoUrl.trim() : '';
   const wikiCsRaw = deckId === 'czechia'
@@ -646,6 +700,18 @@ async function main() {
   const missingPhotos = [];
   let totalCards = 0;
   let totalStructureErrors = 0;
+  let totalPhotosVerified = 0;
+  let totalPhotosCached = 0;
+
+  const canWriteCache = options.customCacheFile || (!options.customDecksDir && !options.customBuiltinFile);
+  let photoCache = {};
+  let cacheExisted = false;
+  let cacheDirty = false;
+  if (options.photos) {
+    const loadedCache = await loadPhotoCache(options.cacheFile);
+    photoCache = loadedCache.data;
+    cacheExisted = loadedCache.existed;
+  }
 
   let animalRanges = null;
   if (includeBuiltin) {
@@ -831,6 +897,8 @@ async function main() {
       errors: validation.errors,
       photosOk: 0,
       photosMissing: 0,
+      photosVerified: 0,
+      photosCached: 0,
       photosSkipped: skipPhotos
     };
 
@@ -842,37 +910,77 @@ async function main() {
         .map((card, idx) => ({ card, idx }))
         .filter(({ card }) => isPlainObject(card));
 
-      console.log(`Kontroluji fotky pro ${item.file} (${checkItems.length} karet)...`);
-      let doneCount = 0;
-      const results = await runWithConcurrency(checkItems, CONCURRENCY, async ({ card, idx }) => {
-        const result = await checkCardPhoto(card, validation.deckId);
-        doneCount += 1;
-        if (doneCount % 18 === 0 || doneCount === checkItems.length) {
-          console.log(`  [${item.file}] ${doneCount}/${checkItems.length}`);
-        }
-        return { card, idx, result };
-      });
+      const toFetch = [];
+      for (const entry of checkItems) {
+        const cardId = isNonEmptyString(entry.card.id) ? entry.card.id.trim() : null;
+        const cacheKey = cardId && validation.deckId ? `${validation.deckId}:${cardId}` : null;
+        const signature = getPhotoSignature(entry.card, validation.deckId);
 
-      for (const resItem of results) {
-        if (resItem.result.ok) {
+        if (!options.noCache && cacheKey && photoCache[cacheKey] === signature) {
           report.photosOk += 1;
+          report.photosCached += 1;
+          totalPhotosCached += 1;
         } else {
-          report.photosMissing += 1;
-          missingPhotos.push({
-            deckId: validation.deckId || item.file,
-            cardId: isNonEmptyString(resItem.card.id) ? resItem.card.id.trim() : `#${resItem.idx + 1}`,
-            cardName: getCardDisplayName(resItem.card, resItem.idx),
-            reason: resItem.result.reason,
-            badUrls: resItem.result.badUrls || [],
-            wikiCs: resItem.result.wikiCs,
-            wikiEn: resItem.result.wikiEn,
-            photoUrl: resItem.result.photoUrl
-          });
+          toFetch.push({ ...entry, cacheKey, signature });
+        }
+      }
+
+      if (toFetch.length === 0) {
+        console.log(`Fotky pro ${item.file}: všech ${report.photosCached} karet ověřeno z cache.`);
+      } else {
+        console.log(`Kontroluji fotky pro ${item.file} (${toFetch.length} nově přes API, ${report.photosCached} z cache)...`);
+        let doneCount = 0;
+        const results = await runWithConcurrency(toFetch, CONCURRENCY, async (entry) => {
+          const result = await checkCardPhoto(entry.card, validation.deckId);
+          doneCount += 1;
+          if (doneCount % 18 === 0 || doneCount === toFetch.length) {
+            console.log(`  [${item.file}] ${doneCount}/${toFetch.length}`);
+          }
+          return { ...entry, result };
+        });
+
+        for (const resItem of results) {
+          report.photosVerified += 1;
+          totalPhotosVerified += 1;
+          if (resItem.result.ok) {
+            report.photosOk += 1;
+            if (resItem.cacheKey) {
+              if (photoCache[resItem.cacheKey] !== resItem.signature) {
+                photoCache[resItem.cacheKey] = resItem.signature;
+                cacheDirty = true;
+              }
+            }
+          } else {
+            report.photosMissing += 1;
+            if (resItem.cacheKey && Object.prototype.hasOwnProperty.call(photoCache, resItem.cacheKey)) {
+              delete photoCache[resItem.cacheKey];
+              cacheDirty = true;
+            }
+            missingPhotos.push({
+              deckId: validation.deckId || item.file,
+              cardId: isNonEmptyString(resItem.card.id) ? resItem.card.id.trim() : `#${resItem.idx + 1}`,
+              cardName: getCardDisplayName(resItem.card, resItem.idx),
+              reason: resItem.result.reason,
+              badUrls: resItem.result.badUrls || [],
+              wikiCs: resItem.result.wikiCs,
+              wikiEn: resItem.result.wikiEn,
+              photoUrl: resItem.result.photoUrl
+            });
+          }
         }
       }
     }
 
     deckReports.push(report);
+  }
+
+  if (options.photos && canWriteCache && (cacheDirty || (!cacheExisted && Object.keys(photoCache).length > 0))) {
+    try {
+      await savePhotoCache(options.cacheFile, photoCache);
+    } catch (err) {
+      const detail = err instanceof Error ? err.message : String(err);
+      console.error(`Varování: Nelze uložit cache fotek (${options.cacheFile}): ${detail}`);
+    }
   }
 
   console.log('--- Výsledky po balíčcích ---');
@@ -887,7 +995,7 @@ async function main() {
     if (options.photos) {
       photoSummary = report.photosSkipped
         ? ' | fotky: přeskočeno (SVG vlajky)'
-        : ` | fotky: ${report.photosOk} OK, ${report.photosMissing} chybí`;
+        : ` | fotky: ${report.photosOk} OK (${report.photosVerified} nově, ${report.photosCached} z cache), ${report.photosMissing} chybí`;
     }
 
     console.log(`• ${report.file} – ${title} | karet: ${report.cardCount} | struktura: ${status}${photoSummary}`);
@@ -924,6 +1032,7 @@ async function main() {
   console.log(`Karet celkem: ${totalCards}`);
   console.log(`Chyb struktury: ${totalStructureErrors}`);
   if (options.photos) {
+    console.log(`Ověřeno fotek nově: ${totalPhotosVerified} | přeskočeno z cache: ${totalPhotosCached}`);
     console.log(`Karet bez fotky: ${missingPhotos.length}`);
   }
 

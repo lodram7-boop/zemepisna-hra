@@ -105,9 +105,9 @@
         shortName: 'Česko',
         fullName: 'Česko na kartách',
         icon: '🇨🇿',
-        subtitle: '73 míst, měst, hradů a hor ČR • klikni a otoč kartu',
+        subtitle: '93 míst, měst, hradů a hor ČR • klikni a otoč kartu',
         itemGenitive: 'míst ČR',
-        allOptionLabel: '🇨🇿 Celá Česká republika (73 karet)',
+        allOptionLabel: '🇨🇿 Celá Česká republika (93 karet)',
         categoryLabel: 'Kraj',
         categories: CZECH_REGIONS,
         searchPlaceholder: 'Hledat město, hrad, horu, kraj, řeku nebo zajímavost...',
@@ -129,9 +129,9 @@
         shortName: 'Památky',
         fullName: 'Památky a divy světa',
         icon: '🏛️',
-        subtitle: '72 slavných památek a divů světa • klikni a otoč kartu',
+        subtitle: '92 slavných památek a divů světa • klikni a otoč kartu',
         itemGenitive: 'památek',
-        allOptionLabel: '🏛️ Celý svět (72 památek)',
+        allOptionLabel: '🏛️ Celý svět (92 památek)',
         categoryLabel: 'Kontinent',
         categories: CONTINENTS,
         searchPlaceholder: 'Hledat památku, stát, město, období nebo umělecký směr...',
@@ -153,9 +153,9 @@
         shortName: 'Zvířata',
         fullName: 'Svět zvířat',
         icon: '🐾',
-        subtitle: '72 fascinujících zvířat světa • klikni a otoč kartu',
+        subtitle: '92 fascinujících zvířat světa • klikni a otoč kartu',
         itemGenitive: 'zvířat',
-        allOptionLabel: '🐾 Všechny třídy zvířat (72 karet)',
+        allOptionLabel: '🐾 Všechny třídy zvířat (92 karet)',
         categoryLabel: 'Třída zvířat',
         categories: ANIMAL_CLASSES,
         searchPlaceholder: 'Hledat zvíře, třídu, oblast, dobu dožití nebo potravu...',
@@ -510,7 +510,27 @@
       ['cz-lysa-hora','Lysá hora','Moravskoslezský kraj','Slezsko','Moravskoslezské Beskydy','1 323 m n. m.','Ročně tu spadne rekordních [[1 500|kolik?]] mm srážek',49.5461,18.4475,'Lysá_hora_(Moravskoslezské_Beskydy)','mountain'],
       ['cz-stramberk','Štramberk','Moravskoslezský kraj','Morava','Podbeskydská pahorkatina','3 500 obyv.','V jeskyni Šipka našli čelist [[neandrtálce|pravěkého člověka]]',49.5919,18.1172,'Štramberk','city','Štramberská_Trúba'],
       ['cz-opava','Opava','Moravskoslezský kraj','Slezsko','Opava','55 600 obyv.','Slezské muzeum z r. [[1814|rok]] je nejstarší v ČR',49.9387,17.9026,'Opava','city','Věž_Hláska_(Opava)'],
-      ['cz-karlova-studanka','Karlova Studánka','Moravskoslezský kraj','Slezsko','Bílá Opava (Jeseníky)','780 m n. m.','Zdejší čistý vzduch se přirovnává k [[alpským ledovcům|k čemu?]]',50.0728,17.3069,'Karlova_Studánka','spa']
+      ['cz-karlova-studanka','Karlova Studánka','Moravskoslezský kraj','Slezsko','Bílá Opava (Jeseníky)','780 m n. m.','Zdejší čistý vzduch se přirovnává k [[alpským ledovcům|k čemu?]]',50.0728,17.3069,'Karlova_Studánka','spa'],
+      ['cz-tancici-dum','Tančící dům','Hlavní město Praha','Čechy','Vltava','192 m n. m.','Navrhli jej architekti Vlado Milunić a světoznámý [[Frank Gehry|kanadsko-americký architekt]]',50.0755,14.4141,'Tančící_dům','monument'],
+      ['cz-cesky-sternberk','Hrad Český Šternberk','Středočeský kraj','Čechy','Sázava','355 m n. m.','V erbu zakladatelů, kteří stavbu vlastní od roku 1241, září zlatá [[hvězda|nebeské těleso]]',49.8087,14.9264,'Český_Šternberk_(hrad)','castle'],
+      ['cz-orlik','Zámek Orlík','Jihočeský kraj','Čechy','Vltava','360 m n. m.','Dříve stál na 60metrové skále, po napuštění [[přehrady|vodní dílo]] se ocitl u hladiny',49.5128,14.1697,'Orlík_(zámek)','chateau'],
+      ['cz-svihov','Vodní hrad Švihov','Plzeňský kraj','Čechy','Úhlava','378 m n. m.','Natáčela se zde legendární vánoční pohádka [[Tři oříšky pro Popelku|slavná pohádka]]',49.4789,13.2856,'Švihov_(hrad)','castle'],
+      ['cz-klatovy','Klatovy','Plzeňský kraj','Čechy','Úhlava (Pošumaví)','22 800 obyv.','Pod jezuitským kostelem uchovávají slavné mumie v barokních [[katakombách|podzemní prostory]]',49.3955,13.2951,'Klatovy','city','Černá_věž_(Klatovy)'],
+      ['cz-frantiskovy-lazne','Františkovy Lázně','Karlovarský kraj','Čechy','Chebská pánev (Ohře)','5 600 obyv.','Symbol města z roku 1924 tvoří bronzová soška malého chlapce s [[rybou|vodní živočich]]',50.1204,12.3519,'Františkovy_Lázně','spa'],
+      ['cz-becov','Hrad a zámek Bečov nad Teplou','Karlovarský kraj','Čechy','Teplá (Slavkovský les)','530 m n. m.','V roce 1985 pod podlahou kaple objevili vzácný [[Relikviář svatého Maura|cenný poklad]]',50.0853,12.839,'Bečov_nad_Teplou_(zámek)','castle'],
+      ['cz-strekov','Hrad Střekov','Ústecký kraj','Čechy','Labe (České středohoří)','250 m n. m.','Romantická zřícenina na čedičové skále inspirovala skladatele [[Richarda Wagnera|německý skladatel]] k opeře Tannhäuser',50.6386,14.051,'Střekov_(hrad)','castle'],
+      ['cz-tiske-steny','Tiské stěny','Ústecký kraj','Čechy','Labské pískovce','613 m n. m.','V pískovcovém labyrintu se natáčely zimní scény filmu [[Letopisy Narnie|fantasy film]]',50.7897,14.0279,'Tiské_stěny','nature'],
+      ['cz-mumlavsky-vodopad','Mumlavský vodopád','Liberecký kraj','Čechy','Mumlava (Krkonoše)','755 m n. m.','V žulovém korytě pod kaskádou vznikají obří prohlubně zvané [[čertova oka|lidový název]]',50.7709,15.4543,'Mumlavský_vodopád','nature'],
+      ['cz-machovo-jezero','Máchovo jezero','Liberecký kraj','Čechy','Ralská pahorkatina','266 m n. m.','Ve skutečnosti jde o největší severočeský rybník založený v roce 1366 [[Karlem IV.|český panovník]]',50.5835,14.6512,'Máchovo_jezero','nature'],
+      ['cz-prachovske-skaly','Prachovské skály','Královéhradecký kraj','Čechy','Český ráj','460 m n. m.','Pískovcové věže tu dosahují výšky až [[40|kolik?]] metrů a patří k nejstarším rezervacím u nás',50.4677,15.2858,'Prachovské_skály','nature'],
+      ['cz-ratiborice','Zámek Ratibořice','Královéhradecký kraj','Čechy','Úpa (Babiččino údolí)','280 m n. m.','Zdejší krajinu a kněžnu Zaháňskou proslavila spisovatelka [[Božena Němcová|česká autorka]]',50.415,16.0558,'Ratibořice_(zámek)','chateau'],
+      ['cz-svojanov','Hrad Svojanov','Pardubický kraj','Čechy','Křetínka (Svitavská pahorkatina)','515 m n. m.','V polovině 13. století jej nechal vybudovat král [[Přemysl Otakar II.|český král]]',49.6277,16.409,'Svojanov_(hrad)','castle'],
+      ['cz-pelhrimov','Pelhřimov','Kraj Vysočina','Čechy','Bělá (Křemešnická vrchovina)','16 400 obyv.','Každoročně hostí festival a jedinečné [[Muzeum rekordů a kuriozit|unikátní muzeum]]',49.4313,15.2233,'Pelhřimov','city','Masarykovo_náměstí_(Pelhřimov)'],
+      ['cz-rostejn','Hrad Roštejn','Kraj Vysočina','Morava','Javořická vrchovina','677 m n. m.','Jeho štíhlá sedmiboká věž měří [[45|kolik?]] metrů a vyčnívá nad hluboké lesy',49.2531,15.4256,'Roštejn','castle'],
+      ['cz-pernstejn','Hrad Pernštejn','Jihomoravský kraj','Morava','Nedvědička (Hornosvratecká vrchovina)','425 m n. m.','Za celou svou téměř osmisetletou historii nebyl nikdy [[dobyt|vojenský osud]]',49.4508,16.3183,'Pernštejn_(hrad)','castle'],
+      ['cz-velke-losiny','Zámek Velké Losiny','Olomoucký kraj','Morava','Desná (Jeseníky)','405 m n. m.','V obci dodnes funguje od roku 1596 unikátní [[ruční papírna|tradiční manufaktura]]',50.027,17.0372,'Velké_Losiny_(zámek)','chateau'],
+      ['cz-velehrad','Velehrad','Zlínský kraj','Morava','Salaška (Chřiby)','220 m n. m.','Patří k nejvýznamnějším poutním místům spojeným se slovanskými věrozvěsty [[Cyrilem a Metodějem|dva světci]]',49.1056,17.3941,'Velehrad','monument','Bazilika_Nanebevzetí_Panny_Marie_a_svatého_Cyrila_a_Metoděje'],
+      ['cz-hradec-nad-moravici','Zámek Hradec nad Moravicí','Moravskoslezský kraj','Slezsko','Moravice (Nízký Jeseník)','325 m n. m.','Často tu pobýval a skládal hudbu slavný skladatel [[Ludwig van Beethoven|německý skladatel]]',49.8648,17.8744,'Hradec_nad_Moravicí_(zámek)','chateau']
     ];
 
     /* =========================================================================
@@ -600,7 +620,27 @@
       ['lm-uluru','Uluru (Ayers Rock)','Austrálie','Severní teritorium','Austrálie a Oceánie','Přírodní původ','Přírodní div (bez slohu)',-25.3444,131.0369,'036','Uluru','Uluru','natural'],
       ['lm-gbr','Velký bariérový útes','Austrálie','Queensland','Austrálie a Oceánie','Přírodní původ','Přírodní div (bez slohu)',-18.2871,147.6992,'036','Great_Barrier_Reef','Velký_bariérový_útes','natural'],
       ['lm-moai','Sochy Moai (Velikonoční ostrov)','Chile (Polynésie)','Rapa Nui','Austrálie a Oceánie','Středověk (13.–16. stol.)','Polynéské (rapanuiské) umění',-27.1258,-109.277,'152','Moai','Moai','statue'],
-      ['lm-milfordsound','Milford Sound','Nový Zéland','Jižní ostrov','Austrálie a Oceánie','Přírodní původ','Přírodní div (bez slohu)',-44.6716,167.9256,'554','Milford_Sound','Milford_Sound','natural']
+      ['lm-milfordsound','Milford Sound','Nový Zéland','Jižní ostrov','Austrálie a Oceánie','Přírodní původ','Přírodní div (bez slohu)',-44.6716,167.9256,'554','Milford_Sound','Milford_Sound','natural'],
+      ['lm-notredame','Katedrála Notre-Dame','Francie','Paříž','Evropa','Středověk (1163–1345)','Gotika',48.853,2.3499,'250','Notre-Dame_de_Paris','Katedrála_Notre-Dame_(Paříž)','church'],
+      ['lm-pompeii','Pompeje','Itálie','Kampánie (pod Vesuvem)','Evropa','Starověk (zničeny 79 n. l.)','Antika (římský sloh)',40.7462,14.4989,'380','Pompeii','Pompeje','ruins'],
+      ['lm-kolnerdom','Kolínský dóm','Německo','Kolín nad Rýnem','Evropa','Středověk–novověk (1248–1880)','Gotika',50.9413,6.9583,'276','Cologne_Cathedral','Katedrála_svatého_Petra_(Kolín_nad_Rýnem)','church'],
+      ['lm-meteora','Kláštery Meteora','Řecko','Thesálie','Evropa','Středověk (od 14. stol.)','Byzantská architektura',39.7217,21.6306,'300','Meteora','Meteora','temple'],
+      ['lm-fushimiinari','Svatyně Fušimi Inari','Japonsko','Kjóto','Asie','Středověk (od 711)','Šintoistická architektura',34.9671,135.7727,'392','Fushimi_Inari-taisha','Fušimi_Inari-taiša','temple'],
+      ['lm-burjalarab','Burdž al-Arab','Spojené arabské emiráty','Dubaj','Asie','Moderní doba (1999)','High-tech architektura',25.1412,55.1852,'784','Burj_Al_Arab','Burdž_al-Arab','tower'],
+      ['lm-bagan','Chrámy v Baganu','Myanmar','Mandalaj','Asie','Středověk (9.–13. stol.)','Buddhistická architektura',21.1717,94.8585,'104','Bagan','Bagan','temple'],
+      ['lm-templeofheaven','Chrám nebes','Čína','Peking','Asie','Novověk (1420)','Čínská císařská architektura',39.8822,116.4066,'156','Temple_of_Heaven','Chrám_nebes','temple'],
+      ['lm-karnak','Chrámový komplex v Karnaku','Egypt','Luxor','Afrika','Starověk (od 2000 př. n. l.)','Starověký Egypt',25.7188,32.6573,'818','Karnak','Karnak','temple'],
+      ['lm-aitbenhaddou','Ajt Ben Haddú','Maroko','Vysoký Atlas','Afrika','Novověk (od 17. stol.)','Berberská hliněná architektura',31.047,-7.1299,'504','Aït_Benhaddou','Aït_Benhaddou','wall'],
+      ['lm-ngorongoro','Kráter Ngorongoro','Tanzanie','Arusha','Afrika','Přírodní původ','Přírodní div (bez slohu)',-3.1618,35.5877,'834','Ngorongoro_Conservation_Area','Ngorongoro','natural'],
+      ['lm-empirestate','Empire State Building','USA','New York','Severní Amerika','Moderní doba (1931)','Art deco',40.7484,-73.9857,'840','Empire_State_Building','Empire_State_Building','tower'],
+      ['lm-yellowstone','Yellowstone (Grand Prismatic)','USA','Wyoming','Severní Amerika','Přírodní původ','Přírodní div (bez slohu)',44.525,-110.8382,'840','Grand_Prismatic_Spring','Grand_Prismatic_Spring','natural'],
+      ['lm-palenque','Palenque','Mexiko','Chiapas','Severní Amerika','Starověk–středověk (3.–8. stol.)','Mayská architektura',17.4839,-92.0461,'484','Palenque','Palenque','pyramid'],
+      ['lm-peritomoreno','Ledovec Perito Moreno','Argentina','Patagonie','Jižní Amerika','Přírodní původ','Přírodní div (bez slohu)',-50.4957,-73.1376,'032','Perito_Moreno_Glacier','Perito_Moreno','natural'],
+      ['lm-titicaca','Jezero Titicaca','Peru / Bolívie','Andy','Jižní Amerika','Přírodní původ','Přírodní div (bez slohu)',-15.8402,-69.3354,'604','Lake_Titicaca','Titicaca','natural'],
+      ['lm-brasilia-cathedral','Katedrála v Brasílii','Brazílie','Brasília','Jižní Amerika','Moderní doba (1970)','Modernismus (Oscar Niemeyer)',-15.7983,-47.8756,'076','Cathedral_of_Brasília','Katedrála_Zjevení_Panny_Marie','church'],
+      ['lm-twelveapostles','Dvanáct apoštolů','Austrálie','Victoria (Great Ocean Road)','Austrálie a Oceánie','Přírodní původ','Přírodní div (bez slohu)',-38.6659,143.1048,'036','The_Twelve_Apostles_(Victoria)','Dvanáct_apoštolů_(Victoria)','natural'],
+      ['lm-harbourbridge','Sydney Harbour Bridge','Austrálie','Sydney','Austrálie a Oceánie','Moderní doba (1932)','Industriální architektura',-33.8523,151.2108,'036','Sydney_Harbour_Bridge','Sydney_Harbour_Bridge','bridge'],
+      ['lm-mountcook','Aoraki / Mount Cook','Nový Zéland','Jižní ostrov','Austrálie a Oceánie','Přírodní původ','Přírodní div (bez slohu)',-43.595,170.1418,'554','Aoraki_/_Mount_Cook','Mount_Cook','natural']
     ];
 
     /* =========================================================================
@@ -690,7 +730,27 @@
       ['an-mantis','Kudlanka nábožná','Hmyz a bezobratlí','Evropa, Asie, Afrika (i Morava)','6–12 měsíců','Masožravec (hmyz)','Jako jediný hmyz otočí hlavu o [[180|kolik?]] stupňů',46.0,17.0,145,[[17,46,20],[40,42,18]],'European_mantis','Kudlanka_nábožná','invertebrate'],
       ['an-stagbeetle','Roháč obecný','Hmyz a bezobratlí','Evropa (i ČR)','3–5 let (larva)','Míza stromů','Samčí „parohy“ jsou ve skutečnosti zvětšená [[kusadla|část hlavy]]',49.0,15.0,175,[[15,49,20]],'Lucanus_cervus','Roháč_obecný','invertebrate'],
       ['an-jellyfish','Talířovka ušatá (Medúza)','Hmyz a bezobratlí','Oceány a moře celého světa','6–12 měsíců','Plankton','Její tělo tvoří z [[95|kolik?]] % voda a nemá mozek',52.0,-5.0,68,[[-5,52,18],[-72,38,18],[138,34,18]],'Aurelia_aurita','Talířovka_ušatá','invertebrate'],
-      ['an-tarantula','Sklípkan (Tarantule)','Hmyz a bezobratlí','Jižní a Střední Amerika','15–25 let','Masožravec','Na obranu ze zadečku vyčesává [[žahavé chloupky|co?]]',-6.0,-64.0,150,[[-64,-6,24],[-100,19,14]],'Tarantula','Sklípkanovití','invertebrate']
+      ['an-tarantula','Sklípkan (Tarantule)','Hmyz a bezobratlí','Jižní a Střední Amerika','15–25 let','Masožravec','Na obranu ze zadečku vyčesává [[žahavé chloupky|co?]]',-6.0,-64.0,150,[[-64,-6,24],[-100,19,14]],'Tarantula','Sklípkanovití','invertebrate'],
+      ['an-zebra','Zebra stepní','Savec','Východní a jižní Afrika','20–25 let','Býložravec (tráva)','Každý jedinec má jedinečný vzor pruhů a pod nimi [[černou|jakou barvu?]] kůži',-3,35,165,[[35,-3,18],[24,-22,16]],'Plains_zebra','Zebra_stepní','mammal_large'],
+      ['an-meerkat','Surikata','Savec','Jižní Afrika (Kalahari)','12–14 let','Hmyz, pavouci, drobní obratlovci','Tmavé skvrny kolem očí jí v poušti fungují jako přírodní [[sluneční brýle|optická pomůcka]]',-24.5,21,185,[[21,-24.5,14]],'Meerkat','Surikata','mammal_other'],
+      ['an-redpanda','Panda červená','Savec','Himálaj a jižní Čína','8–12 let','Býložravec (bambus)','Hustý pruhovaný ocas jí v horském mrazu slouží jako hřejivá [[přikrývka|na spaní]]',27.8,92,185,[[92,27.8,14]],'Red_panda','Panda_červená','mammal_bear'],
+      ['an-narwhal','Narval jednorohý','Savec','Arktický oceán','40–50 let','Masožravec (ryby, hlavonožci)','Jeho slavný až třímetrový spirálovitý kel je ve skutečnosti přerostlý [[špičák|druh zubu]]',72,-68,75,[[-68,72,16],[10,77,14]],'Narwhal','Narval','mammal_marine'],
+      ['an-puffin','Papuchalk severní','Pták','Severní Atlantik (Island, Norsko)','20–25 let','Rybožravec','Pestré barvy zobáku se objevují jen na jaře, na zimu jeho vnější vrstva [[odpadne|co se stane?]]',64.5,-18,95,[[-18,64.5,18],[12,68,14],[-55,50,14]],'Atlantic_puffin','Papuchalk_severní','bird'],
+      ['an-barnowl','Sova pálená','Pták','Téměř celý svět (i ČR)','4–10 let','Masožravec (hlodavci)','V úplné tmě dokáže ulovit kořist výhradně podle [[sluchu|který smysl?]] díky asymetrickým uším',49.5,15,68,[[15,49.5,20],[-95,30,20],[135,-25,18]],'Barn_owl','Sova_pálená','bird'],
+      ['an-whitestork','Čáp bílý','Pták','Evropa, Afrika a Blízký východ','20–30 let','Masožravec (žáby, hlodavci)','Místo zpěvu se na hnízdě s partnerem zdraví hlasitým [[klapáním zobáku|jaký zvuk?]]',50,16,115,[[16,50,20],[28,-10,20]],'White_stork','Čáp_bílý','bird'],
+      ['an-pelican','Pelikán bílý','Pták','Jihovýchodní Evropa, Afrika a Asie','15–25 let','Rybožravec','Do pružného hrdelního vaku pod zobákem nabere až [[13|kolik?]] litrů vody s rybami',45.2,29.2,120,[[29.2,45.2,14],[34,-4,18],[68,26,15]],'Great_white_pelican','Pelikán_bílý','bird'],
+      ['an-gharial','Gaviál indický','Plaz','Severní Indie a Nepál (Ganga)','40–60 let','Rybožravec','Dospělým samcům narůstá na špičce úzkých čelistí dutý výrůstek připomínající [[džbán|nádoba]]',26.5,81,195,[[81,26.5,12]],'Gharial','Gaviál_indický','reptile'],
+      ['an-rattlesnake','Chřestýš diamantový','Plaz','Jihovýchod USA','10–20 let','Masožravec (hlodavci, ptáci)','Je nejtěžším jedovatým hadem Severní Ameriky a ve tmě vnímá kořist podle [[infračerveného záření|teplo těla]]',30,-82.5,175,[[-82.5,30,12]],'Eastern_diamondback_rattlesnake','Chřestýš_diamantový','reptile'],
+      ['an-python','Krajta mřížkovaná','Plaz','Jihovýchodní Asie','15–25 let','Masožravec (savci, ptáci)','S délkou přes 6 metrů drží světový rekord jako [[nejdelší had|rekord]] na světě',5,105,165,[[105,5,18],[118,-2,16]],'Reticulated_python','Krajta_mřížkovaná','reptile'],
+      ['an-hammerhead','Kladivoun velký','Ryba','Teplé oceány celého světa','20–30 let','Masožravec (rejnoci, ryby)','Široká hlava ve tvaru písmene T mu poskytuje panoramatický výhled celých [[360|úhel ve stupních]] stupňů',22,-76,68,[[-76,22,18],[145,-18,18],[55,10,18]],'Great_hammerhead','Kladivoun_velký','fish'],
+      ['an-lionfish','Perutýn ohnivý','Ryba','Indo-Pacifik (i invazní v Karibiku)','10–15 let','Masožravec (menší ryby)','Jeho dlouhé vějířovité paprsky hřbetní ploutve ukrývají bolestivý [[jed|obranná látka]]',-8,128,125,[[128,-8,22],[65,-10,20],[-75,20,14]],'Red_lionfish','Perutýn_ohnivý','fish'],
+      ['an-swordfish','Mečoun obecný','Ryba','Teplé a mírné oceány','9–15 let','Masožravec (ryby, hlavonožci)','Speciální orgán u očí mu dokáže ohřívat mozek a zrak v hluboké [[studené vodě|prostředí]]',32,-45,68,[[-45,32,20],[150,20,20],[70,-20,20]],'Swordfish','Mečoun_obecný','fish'],
+      ['an-toad','Ropucha obecná','Obojživelník','Evropa a západní Asie (i ČR)','10–12 let','Hmyzožravec (i slimáci)','Za očima má velké příušní žlázy, které při ohrožení vylučují hořký [[jed|obranný sekret]]',50,15.5,145,[[15.5,50,20],[45,55,18]],'Common_toad','Ropucha_obecná','amphibian'],
+      ['an-firebellytoad','Kuňka obecná','Obojživelník','Střední a východní Evropa (i ČR)','8–12 let','Hmyzožravec','Při nebezpečí se prohne do luku a ukáže predátorovi výstražné [[oranžové břicho|varovná část těla]]',50.5,20,165,[[20,50.5,16],[38,53,14]],'European_fire-bellied_toad','Kuňka_obecná','amphibian'],
+      ['an-bullfrog','Skokan volský','Obojživelník','Severní Amerika (východ USA)','7–9 let','Masožravec (hmyz, rybky, ptáčata)','Jeho pulec se ve vodě vyvíjí nezvykle dlouho, často až [[2|počet]] roky',36.5,-86,155,[[-86,36.5,18]],'American_bullfrog','Skokan_volský','amphibian'],
+      ['an-ladybug','Slunéčko sedmitečné','Hmyz a bezobratlí','Evropa, Asie a Severní Amerika','1–2 roky','Dravec (drobný hmyz)','Jediný dospělec dokáže za život zlikvidovat přes [[5 000|kolik?]] mšic',50,15,105,[[15,50,22],[85,50,22],[-95,40,18]],'Coccinella_septempunctata','Slunéčko_sedmitečné','invertebrate'],
+      ['an-lobster','Humr americký','Hmyz a bezobratlí','Severozápadní Atlantik (USA, Kanada)','30–50 let','Všežravec (měkkýši, ryby)','Proslulé jasně červené zbarvení získává až po [[uvaření|úprava]], živý je tmavě modrozelený',43.5,-67,165,[[-67,43.5,12]],'American_lobster','Humr_americký','invertebrate'],
+      ['an-coconutcrab','Krab palmový (kokosový)','Hmyz a bezobratlí','Ostrovy Indického a Tichého oceánu','40–60 let','Všežravec (plody, mršiny)','Je největším suchozemským členovcem planety a váží až [[4|kolik?]] kilogramy',-6,128,135,[[128,-6,20],[162,-12,16]],'Coconut_crab','Krab_palmový','invertebrate']
     ];
 
     function parseClozeFact(raw) {
@@ -821,7 +881,13 @@
       'an-penguin': 'both',
       'an-crocodile': 'both',
       'an-iguana': 'both',
-      'an-salmon': 'both'
+      'an-salmon': 'both',
+      'an-narwhal': 'marine',
+      'an-puffin': 'both',
+      'an-hammerhead': 'marine',
+      'an-lionfish': 'marine',
+      'an-swordfish': 'marine',
+      'an-lobster': 'marine'
     };
 
     var ANIMAL_CARDS = RAW_ANIMALS.map((r) => {
