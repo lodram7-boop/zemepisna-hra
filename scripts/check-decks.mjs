@@ -11,7 +11,7 @@ const COUNTRY_NUM_RE = /^\d{3}$/;
 const CLOZE_GLOBAL_RE = /\[\[[^|\]]+\|[^\]]+\]\]/g;
 
 const REQUIRED_FIELDS_COUNT = 6;
-const REQUIRED_CARDS_COUNT = 72;
+const MIN_CARDS_COUNT = 40;
 const CONCURRENCY = 2;
 const REQUEST_DELAY_MS = 500;
 const REQUEST_TIMEOUT_MS = 10_000;
@@ -173,8 +173,8 @@ function validateDeck(deck, seenDeckIds) {
     return { deckId, shortName, fullName, cards: [], categoryCounts, errors };
   }
 
-  if (cards.length !== REQUIRED_CARDS_COUNT) {
-    errors.push(`Pole "cards" musí mít přesně ${REQUIRED_CARDS_COUNT} karet (má ${cards.length}).`);
+  if (cards.length < MIN_CARDS_COUNT) {
+    errors.push(`Pole "cards" musí mít alespoň ${MIN_CARDS_COUNT} karet (má ${cards.length}).`);
   }
 
   const seenCardIds = new Set();

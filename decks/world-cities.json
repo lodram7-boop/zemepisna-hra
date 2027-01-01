@@ -8,12 +8,45 @@
   "categoryLabel": "Kontinent",
   "secondaryLabel": "Stát",
   "fields": [
-    { "key": "name", "icon": "pin", "label": "Název města", "diceLabel": "Město" },
-    { "key": "country", "icon": "country", "label": "Stát", "diceLabel": "Stát" },
-    { "key": "continent", "icon": "continent", "label": "Kontinent", "diceLabel": "Kontinent" },
-    { "key": "location", "icon": "region", "label": "Poloha v zemi", "diceLabel": "Slepá mapa", "blindMapMode": "country" },
-    { "key": "pop", "icon": "elevation", "label": "Obyvatelé města (±20 %)", "diceLabel": "Obyvatelé města (±20 %)", "tolerance": true },
-    { "key": "fact", "icon": "landmarkStar", "label": "Doplň tajný fakt", "diceLabel": "Tajný fakt", "cloze": true }
+    {
+      "key": "name",
+      "icon": "pin",
+      "label": "Název města",
+      "diceLabel": "Město"
+    },
+    {
+      "key": "country",
+      "icon": "country",
+      "label": "Stát",
+      "diceLabel": "Stát"
+    },
+    {
+      "key": "continent",
+      "icon": "continent",
+      "label": "Kontinent",
+      "diceLabel": "Kontinent"
+    },
+    {
+      "key": "location",
+      "icon": "region",
+      "label": "Poloha v zemi",
+      "diceLabel": "Slepá mapa",
+      "blindMapMode": "country"
+    },
+    {
+      "key": "pop",
+      "icon": "elevation",
+      "label": "Obyvatelé města (±20 %)",
+      "diceLabel": "Obyvatelé města (±20 %)",
+      "tolerance": true
+    },
+    {
+      "key": "fact",
+      "icon": "landmarkStar",
+      "label": "Doplň tajný fakt",
+      "diceLabel": "Tajný fakt",
+      "cloze": true
+    }
   ],
   "cards": [
     {
@@ -553,7 +586,7 @@
       "lon": 114.1694,
       "countryNum": "156",
       "wikiCs": "Hongkong",
-      "wikiEn": "Hong_Kong",
+      "wikiEn": "Victoria_Harbour",
       "artType": "city"
     },
     {
@@ -1310,6 +1343,276 @@
       "countryNum": "554",
       "wikiCs": "Auckland",
       "wikiEn": "Auckland",
+      "artType": "city"
+    },
+    {
+      "id": "city-oslo",
+      "category": "Evropa",
+      "rows": [
+        "Oslo",
+        "Norsko",
+        "Evropa",
+        "Jihovýchod země",
+        "717 000 obyv.",
+        "Každý rok se zde na radnici uděluje Nobelova cena za [[mír|obor ocenění]]."
+      ],
+      "lat": 59.9139,
+      "lon": 10.7522,
+      "countryNum": "578",
+      "wikiCs": "Oslo",
+      "wikiEn": "Oslo",
+      "artType": "city"
+    },
+    {
+      "id": "city-helsinki",
+      "category": "Evropa",
+      "rows": [
+        "Helsinky",
+        "Finsko",
+        "Evropa",
+        "Jižní pobřeží",
+        "674 000 obyv.",
+        "Z místního přístavu jezdí rychlé trajekty přes záliv do estonského [[Tallinnu|hlavní město]]."
+      ],
+      "lat": 60.1699,
+      "lon": 24.9384,
+      "countryNum": "246",
+      "wikiCs": "Helsinky",
+      "wikiEn": "Helsinki",
+      "artType": "city"
+    },
+    {
+      "id": "city-naples",
+      "category": "Evropa",
+      "rows": [
+        "Neapol",
+        "Itálie",
+        "Evropa",
+        "Jihozápadní pobřeží",
+        "913 000 obyv.",
+        "Nad zálivem se tyčí činná sopka [[Vesuv|zničila Pompeje]] a vznikla tu pravá pizza."
+      ],
+      "lat": 40.8518,
+      "lon": 14.2681,
+      "countryNum": "380",
+      "wikiCs": "Neapol",
+      "wikiEn": "Naples",
+      "artType": "city"
+    },
+    {
+      "id": "city-seville",
+      "category": "Evropa",
+      "rows": [
+        "Sevilla",
+        "Španělsko",
+        "Evropa",
+        "Jih země, Andalusie",
+        "684 000 obyv.",
+        "V místní gotické katedrále se nachází hrobka mořeplavce [[Kryštofa Kolumba|objevitel Ameriky]]."
+      ],
+      "lat": 37.3891,
+      "lon": -5.9845,
+      "countryNum": "724",
+      "wikiCs": "Sevilla",
+      "wikiEn": "Seville",
+      "artType": "city"
+    },
+    {
+      "id": "city-bratislava",
+      "category": "Evropa",
+      "rows": [
+        "Bratislava",
+        "Slovensko",
+        "Evropa",
+        "Jihozápad země",
+        "478 000 obyv.",
+        "Jako jediné hlavní město světa přímo hraničí hned se [[dvěma|počet]] cizími státy."
+      ],
+      "lat": 48.1486,
+      "lon": 17.1077,
+      "countryNum": "703",
+      "wikiCs": "Bratislava",
+      "wikiEn": "Bratislava",
+      "artType": "city"
+    },
+    {
+      "id": "city-ho-chi-minh",
+      "category": "Asie",
+      "rows": [
+        "Ho Či Minovo Město",
+        "Vietnam",
+        "Asie",
+        "Jih země",
+        "9 389 000 obyv.",
+        "Až do roku 1976 neslo toto největší vietnamské město název [[Saigon|historické jméno]]."
+      ],
+      "lat": 10.8231,
+      "lon": 106.6297,
+      "countryNum": "704",
+      "wikiCs": "Ho_Či_Minovo_Město",
+      "wikiEn": "Ho_Chi_Minh_City",
+      "artType": "city"
+    },
+    {
+      "id": "city-jakarta",
+      "category": "Asie",
+      "rows": [
+        "Jakarta",
+        "Indonésie",
+        "Asie",
+        "Severozápad ostrova Jáva",
+        "10 680 000 obyv.",
+        "Kvůli přelidnění a klesání půdy staví země nové hlavní město [[Nusantara|na ostrově Borneo]]."
+      ],
+      "lat": -6.2088,
+      "lon": 106.8456,
+      "countryNum": "360",
+      "wikiCs": "Jakarta",
+      "wikiEn": "Jakarta",
+      "artType": "city"
+    },
+    {
+      "id": "city-samarkand",
+      "category": "Asie",
+      "rows": [
+        "Samarkand",
+        "Uzbekistán",
+        "Asie",
+        "Jihovýchod země",
+        "573 000 obyv.",
+        "Ve středověku bylo klíčovou křižovatkou slavné [[Hedvábné stezky|obchodní trasa]]."
+      ],
+      "lat": 39.6542,
+      "lon": 66.9597,
+      "countryNum": "860",
+      "wikiCs": "Samarkand",
+      "wikiEn": "Samarkand",
+      "artType": "city"
+    },
+    {
+      "id": "city-manila",
+      "category": "Asie",
+      "rows": [
+        "Manila",
+        "Filipíny",
+        "Asie",
+        "Západ ostrova Luzon",
+        "1 846 000 obyv.",
+        "Ulice města jsou proslulé pestrobarevnými dodávkami zvanými [[jeepney|místní MHD]]."
+      ],
+      "lat": 14.5995,
+      "lon": 120.9842,
+      "countryNum": "608",
+      "wikiCs": "Manila",
+      "wikiEn": "Manila",
+      "artType": "city"
+    },
+    {
+      "id": "city-boston",
+      "category": "Severní Amerika",
+      "rows": [
+        "Boston",
+        "USA",
+        "Severní Amerika",
+        "Severovýchod, Massachusetts",
+        "654 000 obyv.",
+        "V roce 1773 se tu odehrálo slavné [[pití čaje|protest proti daním]], které zažehlo revoluci."
+      ],
+      "lat": 42.3601,
+      "lon": -71.0589,
+      "countryNum": "840",
+      "wikiCs": "Boston",
+      "wikiEn": "Boston",
+      "artType": "city"
+    },
+    {
+      "id": "city-new-orleans",
+      "category": "Severní Amerika",
+      "rows": [
+        "New Orleans",
+        "USA",
+        "Severní Amerika",
+        "Jih, Louisiana",
+        "364 000 obyv.",
+        "Město v deltě Mississippi je považováno za kolébku [[jazzu|hudební styl]] a karnevalu Mardi Gras."
+      ],
+      "lat": 29.9511,
+      "lon": -90.0715,
+      "countryNum": "840",
+      "wikiCs": "New_Orleans",
+      "wikiEn": "New_Orleans",
+      "artType": "city"
+    },
+    {
+      "id": "city-montevideo",
+      "category": "Jižní Amerika",
+      "rows": [
+        "Montevideo",
+        "Uruguay",
+        "Jižní Amerika",
+        "Jižní pobřeží",
+        "1 380 000 obyv.",
+        "V roce 1930 hostilo vůbec první mistrovství světa ve [[fotbalu|kolektivní sport]]."
+      ],
+      "lat": -34.9011,
+      "lon": -56.1645,
+      "countryNum": "858",
+      "wikiCs": "Montevideo",
+      "wikiEn": "Montevideo",
+      "artType": "city"
+    },
+    {
+      "id": "city-medellin",
+      "category": "Jižní Amerika",
+      "rows": [
+        "Medellín",
+        "Kolumbie",
+        "Jižní Amerika",
+        "Severozápad v Andách",
+        "2 569 000 obyv.",
+        "Díky příjemnému horskému podnebí po celý rok se mu přezdívá Město [[věčného jara|roční období]]."
+      ],
+      "lat": 6.2476,
+      "lon": -75.5658,
+      "countryNum": "170",
+      "wikiCs": "Medellín",
+      "wikiEn": "Medellín",
+      "artType": "city"
+    },
+    {
+      "id": "city-alexandria",
+      "category": "Afrika",
+      "rows": [
+        "Alexandrie",
+        "Egypt",
+        "Afrika",
+        "Severní pobřeží",
+        "5 546 000 obyv.",
+        "Ve starověku zde stála slavná knihovna a jeden ze sedmi divů světa – [[maják|stavba na ostrově Faros]]."
+      ],
+      "lat": 31.2001,
+      "lon": 29.9187,
+      "countryNum": "818",
+      "wikiCs": "Alexandrie",
+      "wikiEn": "Alexandria",
+      "artType": "city"
+    },
+    {
+      "id": "city-wellington",
+      "category": "Austrálie a Oceánie",
+      "rows": [
+        "Wellington",
+        "Nový Zéland",
+        "Austrálie a Oceánie",
+        "Jih Severního ostrova",
+        "216 000 obyv.",
+        "Je to nejjižnější hlavní město samostatného státu na světě a přezdívá se mu [[větrné|počasí]] město."
+      ],
+      "lat": -41.2865,
+      "lon": 174.7762,
+      "countryNum": "554",
+      "wikiCs": "Wellington",
+      "wikiEn": "Wellington",
       "artType": "city"
     }
   ]
