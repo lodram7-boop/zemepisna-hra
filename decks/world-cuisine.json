@@ -6,14 +6,46 @@
   "icon": "🍜",
   "mapType": "world",
   "categoryLabel": "Region",
-  "secondaryLabel": "Země původu",
+  "secondaryLabel": "Kuchyně",
   "fields": [
-    { "key": "name", "icon": "diet", "label": "Název jídla", "diceLabel": "Název jídla" },
-    { "key": "country", "icon": "country", "label": "Země původu", "diceLabel": "Země původu" },
-    { "key": "region", "icon": "continent", "label": "Region / kontinent", "diceLabel": "Region" },
-    { "key": "type", "icon": "trophy", "label": "Typ pokrmu", "diceLabel": "Slepá mapa", "blindMapMode": "world" },
-    { "key": "ingredients", "icon": "landmarkStar", "label": "Hlavní suroviny", "diceLabel": "Suroviny" },
-    { "key": "fact", "icon": "pin", "label": "Doplň tajný fakt", "diceLabel": "Tajný fakt", "cloze": true }
+    {
+      "key": "name",
+      "icon": "diet",
+      "label": "Název jídla",
+      "diceLabel": "Název jídla"
+    },
+    {
+      "key": "country",
+      "icon": "country",
+      "label": "Kuchyně",
+      "diceLabel": "Kuchyně"
+    },
+    {
+      "key": "prep",
+      "icon": "era",
+      "label": "Způsob přípravy",
+      "diceLabel": "Způsob přípravy"
+    },
+    {
+      "key": "type",
+      "icon": "trophy",
+      "label": "Typ pokrmu",
+      "diceLabel": "Slepá mapa",
+      "blindMapMode": "world"
+    },
+    {
+      "key": "ingredients",
+      "icon": "landmarkStar",
+      "label": "Hlavní suroviny",
+      "diceLabel": "Suroviny"
+    },
+    {
+      "key": "fact",
+      "icon": "pin",
+      "label": "Doplň tajný fakt",
+      "diceLabel": "Tajný fakt",
+      "cloze": true
+    }
   ],
   "cards": [
     {
@@ -21,8 +53,8 @@
       "category": "Evropa",
       "rows": [
         "Svíčková na smetaně",
-        "Česko",
-        "Evropa",
+        "Česká",
+        "Pečení a vaření omáčky",
         "Hlavní chod",
         "Hovězí, kořenová zelenina, smetana",
         "Tradičně se na talíři doplňuje plátkem citronu, šlehačkou a [[brusinkami|kyselé bobule]]."
@@ -39,8 +71,8 @@
       "category": "Evropa",
       "rows": [
         "Vepřo knedlo zelo",
-        "Česko",
-        "Evropa",
+        "Česká",
+        "Pečení a vaření",
         "Hlavní chod",
         "Vepřová pečeně, knedlík, zelí",
         "Podobný název a složení má i v sousedním [[Rakousku|alpský soused]] a Bavorsku."
@@ -57,8 +89,8 @@
       "category": "Evropa",
       "rows": [
         "Trdelník",
-        "Česko / Slovensko",
-        "Evropa",
+        "Česká / slovenská",
+        "Pečení na válci",
         "Dezert / pečivo",
         "Kynuté těsto, cukr, skořice",
         "Peče se namotaný na dřevěném válci zvaném [[trdlo|nástroj z dřeva]]."
@@ -75,8 +107,8 @@
       "category": "Evropa",
       "rows": [
         "Pizza Margherita",
-        "Itálie",
-        "Evropa",
+        "Italská",
+        "Pečení v peci",
         "Hlavní chod",
         "Těsto, rajčata, mozzarella, bazalka",
         "Podle tradice nese barvy italské [[vlajky|červená, bílá, zelená]]."
@@ -93,8 +125,8 @@
       "category": "Evropa",
       "rows": [
         "Lasagne",
-        "Itálie",
-        "Evropa",
+        "Italská",
+        "Zapékání",
         "Hlavní chod",
         "Těstovinové pláty, ragú, bešamel",
         "Patří mezi nejstarší druhy italských těstovin a pochází z [[Bologni|severní Itálie]]."
@@ -111,8 +143,8 @@
       "category": "Evropa",
       "rows": [
         "Tiramisu",
-        "Itálie",
-        "Evropa",
+        "Italská",
+        "Za studena",
         "Dezert",
         "Piškoty, káva, mascarpone, kakao",
         "Název tohoto oblíbeného dezertu v překladu znamená [[vzpruž mě|italský význam]]."
@@ -129,8 +161,8 @@
       "category": "Evropa",
       "rows": [
         "Risotto",
-        "Itálie",
-        "Evropa",
+        "Italská",
+        "Pomalé vaření na pánvi",
         "Hlavní chod",
         "Rýže Arborio, vývar, parmazán, víno",
         "Pravé milánské provedení září žlutou barvou díky vzácnému [[šafránu|drahé koření]]."
@@ -147,8 +179,8 @@
       "category": "Evropa",
       "rows": [
         "Spaghetti alla carbonara",
-        "Itálie",
-        "Evropa",
+        "Italská",
+        "Vaření a míchání na pánvi",
         "Hlavní chod",
         "Špagety, vejce, guanciale, pecorino",
         "Do originálního římského receptu se nikdy nepřidává [[smetana|mléčný výrobek]]."
@@ -165,8 +197,8 @@
       "category": "Evropa",
       "rows": [
         "Croissant",
-        "Francie",
-        "Evropa",
+        "Francouzská",
+        "Pečení",
         "Pečivo / snídaně",
         "Listové těsto, máslo, droždí",
         "Jeho přímým předchůdcem je rakouský rohlíček zvaný [[Kipferl|vídeňské pečivo]]."
@@ -183,8 +215,8 @@
       "category": "Evropa",
       "rows": [
         "Ratatouille",
-        "Francie",
-        "Evropa",
+        "Francouzská",
+        "Dušení / pečení",
         "Hlavní chod",
         "Lilek, cuketa, paprika, rajčata",
         "Zeleninová směs pochází z jihofrancouzského města [[Nice|město na Azurovém pobřeží]]."
@@ -201,8 +233,8 @@
       "category": "Evropa",
       "rows": [
         "Crème brûlée",
-        "Francie",
-        "Evropa",
+        "Francouzská",
+        "Pečení ve vodní lázni",
         "Dezert",
         "Smetana, žloutky, vanilka, cukr",
         "Typickou křupavou krustu na povrchu tvoří opálený [[karamel|rozpuštěný cukr]]."
@@ -219,8 +251,8 @@
       "category": "Evropa",
       "rows": [
         "Makronka",
-        "Francie",
-        "Evropa",
+        "Francouzská",
+        "Pečení",
         "Dezert",
         "Mandlová mouka, bílky, cukr, krém",
         "Podle pověsti přivezla základ receptu do Francie [[Kateřina Medicejská|královna z Itálie]]."
@@ -237,8 +269,8 @@
       "category": "Evropa",
       "rows": [
         "Paella",
-        "Španělsko",
-        "Evropa",
+        "Španělská",
+        "Vaření na široké pánvi",
         "Hlavní chod",
         "Rýže, šafrán, mořské plody, zelenina",
         "Pokrm získal své jméno podle široké kovové [[pánve|kuchyňské nádobí]] z Valencie."
@@ -255,8 +287,8 @@
       "category": "Evropa",
       "rows": [
         "Gazpacho",
-        "Španělsko",
-        "Evropa",
+        "Španělská",
+        "Za studena (mixování)",
         "Polévka",
         "Rajčata, okurka, paprika, olivový olej",
         "Pochází z horké Andalusie a tradičně se podává [[studené|teplota pokrmu]]."
@@ -273,8 +305,8 @@
       "category": "Evropa",
       "rows": [
         "Churros",
-        "Španělsko",
-        "Evropa",
+        "Španělská",
+        "Smažení",
         "Dezert / street food",
         "Odpalované těsto, olej, cukr, skořice",
         "Ve Španělsku se při snídani nejčastěji namáčí do husté [[horké čokolády|sladký nápoj]]."
@@ -291,8 +323,8 @@
       "category": "Evropa",
       "rows": [
         "Pastel de nata",
-        "Portugalsko",
-        "Evropa",
+        "Portugalská",
+        "Pečení",
         "Dezert",
         "Listové těsto, žloutkový krém, skořice",
         "Originální recept vytvořili v 19. století mniši v lisabonském [[Belému|čtvrť Lisabonu]]."
@@ -309,8 +341,8 @@
       "category": "Evropa",
       "rows": [
         "Vídeňský řízek",
-        "Rakousko",
-        "Evropa",
+        "Rakouská",
+        "Smažení",
         "Hlavní chod",
         "Telecí maso, mouka, vejce, strouhanka",
         "Podle rakouského předpisu musí být pravá verze výhradně z [[telecího|druh masa]] masa."
@@ -327,8 +359,8 @@
       "category": "Evropa",
       "rows": [
         "Sachrův dort",
-        "Rakousko",
-        "Evropa",
+        "Rakouská",
+        "Pečení",
         "Dezert",
         "Čokoládový korpus, meruňková marmeláda",
         "V roce 1832 jej v šestnácti letech poprvé upekl učeň pro knížete [[Metternicha|rakouský kancléř]]."
@@ -345,8 +377,8 @@
       "category": "Evropa",
       "rows": [
         "Preclík",
-        "Německo",
-        "Evropa",
+        "Německá",
+        "Pečení",
         "Pečivo / předkrm",
         "Pšeničné těsto, louh, hrubá sůl",
         "Tmavě hnědou lesklou kůrku získává před pečením krátkou lázní v [[louhu|zásaditý roztok]]."
@@ -363,8 +395,8 @@
       "category": "Evropa",
       "rows": [
         "Sýrové fondue",
-        "Švýcarsko",
-        "Evropa",
+        "Švýcarská",
+        "Rozpouštění za tepla",
         "Hlavní chod",
         "Gruyère, Ementál, bílé víno, chléb",
         "Podle tradice musí ten, komu upadne chléb do hrnce, zaplatit [[láhev vína|sázka u stolu]]."
@@ -381,8 +413,8 @@
       "category": "Evropa",
       "rows": [
         "Guláš",
-        "Maďarsko",
-        "Evropa",
+        "Maďarská",
+        "Dušení",
         "Polévka / hlavní chod",
         "Hovězí maso, cibule, mletá paprika",
         "Název pochází od maďarského slova pro [[pastevce krav|venkovské povolání]]."
@@ -399,8 +431,8 @@
       "category": "Evropa",
       "rows": [
         "Pirohy",
-        "Polsko",
-        "Evropa",
+        "Polská",
+        "Vaření",
         "Hlavní chod",
         "Těsto, brambory, tvaroh nebo zelí",
         "Oblíbená varianta se sýrem a brambory nese název [[ruské|tradiční náplň]]."
@@ -417,8 +449,8 @@
       "category": "Evropa",
       "rows": [
         "Fish and chips",
-        "Spojené království",
-        "Evropa",
+        "Britská",
+        "Smažení",
         "Street food / hlavní chod",
         "Treska v těstíčku, hranolky, ocet",
         "Až do 80. let se porce tradičně balila do starých [[novin|tištěný papír]]."
@@ -435,8 +467,8 @@
       "category": "Evropa",
       "rows": [
         "Belgické vafle",
-        "Belgie",
-        "Evropa",
+        "Belgická",
+        "Pečení ve vaflovači",
         "Dezert / street food",
         "Mouka, vejce, máslo, perlový cukr",
         "Lutychská verze se peče s krystalky cukru, které při pečení [[zkaramelizují|tavení cukru]]."
@@ -453,8 +485,8 @@
       "category": "Evropa",
       "rows": [
         "Musaka",
-        "Řecko",
-        "Evropa",
+        "Řecká",
+        "Zapékání",
         "Hlavní chod",
         "Lilek, mleté maso, rajčata, bešamel",
         "Moderní zapékanou verzi s bešamelem stvořil kuchař Nikolaos [[Tselementes|řecký kuchař]]."
@@ -471,8 +503,8 @@
       "category": "Evropa",
       "rows": [
         "Boršč",
-        "Ukrajina",
-        "Evropa",
+        "Ukrajinská",
+        "Vaření",
         "Polévka",
         "Červená řepa, zelí, maso, smetana",
         "V roce 2022 zapsalo UNESCO jeho přípravu na seznam [[dědictví|světová ochrana]]."
@@ -489,8 +521,8 @@
       "category": "Asie",
       "rows": [
         "Suši",
-        "Japonsko",
-        "Asie",
+        "Japonská",
+        "Za studena (balení)",
         "Hlavní chod",
         "Octová rýže, ryba, řasa nori, wasabi",
         "Původně vzniklo v Asii jako způsob [[konzervace|dlouhé uchování]] ryb v rýži."
@@ -507,8 +539,8 @@
       "category": "Asie",
       "rows": [
         "Rámen",
-        "Japonsko",
-        "Asie",
+        "Japonská",
+        "Vaření",
         "Polévka",
         "Pšeničné nudle, vývar, vejce, vepřové",
         "V Japonsku je slušné nudle z horké misky nahlas [[srkat|pití se zvukem]]."
@@ -525,8 +557,8 @@
       "category": "Asie",
       "rows": [
         "Tempura",
-        "Japonsko",
-        "Asie",
+        "Japonská",
+        "Smažení",
         "Hlavní chod / předkrm",
         "Krevety, zelenina, lehké těstíčko",
         "Tuto techniku smažení přinesli do Japonska v 16. století [[Portugalci|evropští misionáři]]."
@@ -543,8 +575,8 @@
       "category": "Asie",
       "rows": [
         "Gjóza",
-        "Japonsko",
-        "Asie",
+        "Japonská",
+        "Opékání a napařování",
         "Předkrm / street food",
         "Těstové taštičky, vepřové, česnek, zelí",
         "Nejčastěji se kombinuje smažení na pánvi s následným [[dušením v páře|tepelná úprava]]."
@@ -562,8 +594,8 @@
       "category": "Asie",
       "rows": [
         "Moči",
-        "Japonsko",
-        "Asie",
+        "Japonská",
+        "Vaření v páře a tlučení",
         "Dezert",
         "Lepkavá rýže, cukr, fazolová pasta",
         "Na Nový rok se lepivé koláčky tradičně tlučou dřevěnými palicemi v [[hmoždíři|dřevěná nádoba]]."
@@ -580,8 +612,8 @@
       "category": "Asie",
       "rows": [
         "Pekingská kachna",
-        "Čína",
-        "Asie",
+        "Čínská",
+        "Pečení",
         "Hlavní chod",
         "Pečená kachna, palačinky, švestková omáčka",
         "Aby kůže dokonale křupala, před pečením se pod ni vhání [[vzduch|plyn]]."
@@ -598,8 +630,8 @@
       "category": "Asie",
       "rows": [
         "Dim sum",
-        "Čína",
-        "Asie",
+        "Čínská",
+        "Vaření v páře",
         "Předkrm / street food",
         "Knedlíčky, maso, krevety, zelenina",
         "Malé porce v bambusových košíčcích se tradičně jedí u pití [[čaje|horký nápoj]]."
@@ -616,8 +648,8 @@
       "category": "Asie",
       "rows": [
         "Jarní závitky",
-        "Čína",
-        "Asie",
+        "Čínská",
+        "Smažení / za studena",
         "Předkrm / street food",
         "Rýžový nebo pšeničný papír, zelenina",
         "Název pochází z tradice pojídat je při oslavě [[čínského Nového roku|jarní svátek]]."
@@ -634,8 +666,8 @@
       "category": "Asie",
       "rows": [
         "Kimčchi",
-        "Jižní Korea",
-        "Asie",
+        "Korejská",
+        "Kvašení (fermentace)",
         "Příloha / předkrm",
         "Pekingské zelí, chilli, česnek, zázvor",
         "Dříve se hliněné nádoby s kvašenou zeleninou na zimu zahrabávaly do [[země|půda]]."
@@ -652,8 +684,8 @@
       "category": "Asie",
       "rows": [
         "Bibimbap",
-        "Jižní Korea",
-        "Asie",
+        "Korejská",
+        "Vaření a opékání",
         "Hlavní chod",
         "Rýže, zelenina, hovězí, vejce, chilli pasta",
         "Korejský název tohoto pokrmu znamená doslova [[míchaná rýže|překlad slova]]."
@@ -670,8 +702,8 @@
       "category": "Asie",
       "rows": [
         "Polévka pho",
-        "Vietnam",
-        "Asie",
+        "Vietnamská",
+        "Vaření",
         "Polévka",
         "Rýžové nudle, hovězí vývar, bylinky",
         "Základ voňavého vývaru se táhne i více než [[10|počet hodin]] hodin s kořením."
@@ -688,8 +720,8 @@
       "category": "Asie",
       "rows": [
         "Bánh mì",
-        "Vietnam",
-        "Asie",
+        "Vietnamská",
+        "Pečení a plnění bagety",
         "Street food",
         "Křupavá bageta, maso, nakládaná zelenina",
         "Křupavé bílé pečivo vzniklo díky vlivu [[Francie|bývalá koloniální mocnost]] v Indočíně."
@@ -706,8 +738,8 @@
       "category": "Asie",
       "rows": [
         "Pad thai",
-        "Thajsko",
-        "Asie",
+        "Thajská",
+        "Opékání na pánvi (wok)",
         "Hlavní chod / street food",
         "Rýžové nudle, vejce, arašídy, limetka",
         "Jídlo bylo ve 30. letech 20. století propagováno jako národní [[symbol|pokrm země]]."
@@ -724,8 +756,8 @@
       "category": "Asie",
       "rows": [
         "Tom yum",
-        "Thajsko",
-        "Asie",
+        "Thajská",
+        "Vaření",
         "Polévka",
         "Krevety, citronová tráva, galangal, chilli",
         "Typickou kyselo-pálivou chuť jí dodává šťáva z [[limetky|zelený citrus]] a bylinky."
@@ -742,8 +774,8 @@
       "category": "Asie",
       "rows": [
         "Butter chicken",
-        "Indie",
-        "Asie",
+        "Indická",
+        "Grilování a dušení v omáčce",
         "Hlavní chod",
         "Kuřecí maso, rajčata, máslo, smetana",
         "Jemná omáčka vznikla v 50. letech v Dillí z masa pečeného v peci [[tandoor|hliněná pec]]."
@@ -760,8 +792,8 @@
       "category": "Asie",
       "rows": [
         "Birjání",
-        "Indie",
-        "Asie",
+        "Indická",
+        "Dušení pod pokličkou",
         "Hlavní chod",
         "Basmati rýže, maso, šafrán, koření",
         "Tradičně se dusí pod pokličkou utěsněnou vrstvou [[těsta|pečivový uzávěr]], aby neunikla pára."
@@ -778,8 +810,8 @@
       "category": "Asie",
       "rows": [
         "Samosa",
-        "Indie",
-        "Asie",
+        "Indická",
+        "Smažení",
         "Street food / předkrm",
         "Křupavé těsto, brambory, hrášek, koření",
         "Smažené taštičky mívají nejčastěji tvar [[trojúhelníku|geometrický tvar]]."
@@ -796,8 +828,8 @@
       "category": "Asie",
       "rows": [
         "Naan",
-        "Indie",
-        "Asie",
+        "Indická",
+        "Pečení v peci",
         "Pečivo / předkrm",
         "Pšeničná mouka, jogurt, droždí, máslo",
         "Placky se lepí přímo na rozpálenou vnitřní stěnu [[hliněné pece|tandoor]]."
@@ -814,8 +846,8 @@
       "category": "Asie",
       "rows": [
         "Nasi goreng",
-        "Indonésie",
-        "Asie",
+        "Indonéská",
+        "Smažení na pánvi (wok)",
         "Hlavní chod",
         "Smažená rýže, vejce, sladká sójová omáčka",
         "Tmavou karamelovou barvu dodává rýži hustá omáčka [[kecap manis|indonéská omáčka]]."
@@ -832,8 +864,8 @@
       "category": "Asie",
       "rows": [
         "Satay",
-        "Indonésie",
-        "Asie",
+        "Indonéská",
+        "Grilování",
         "Street food / předkrm",
         "Grilované špízy, arašídová omáčka, rýže",
         "Kousky masa se grilují na dřevěném uhlí a namáčí do omáčky z [[arašídů|buráky]]."
@@ -850,8 +882,8 @@
       "category": "Asie",
       "rows": [
         "Chačapuri",
-        "Gruzie",
-        "Asie",
+        "Gruzínská",
+        "Pečení",
         "Pečivo / hlavní chod",
         "Kynuté těsto, slaný sýr, máslo, vejce",
         "Verze z oblasti Adžárie má tvar [[lodičky|plavidlo]] se syrovým žloutkem uprostřed."
@@ -868,8 +900,8 @@
       "category": "Asie",
       "rows": [
         "Plov",
-        "Uzbekistán",
-        "Asie",
+        "Uzbecká",
+        "Dušení v kotli",
         "Hlavní chod",
         "Rýže, skopové maso, mrkev, cibule",
         "Vaří se ve velkém litinovém kotli zvaném [[kazan|tradiční kotel]]."
@@ -886,8 +918,8 @@
       "category": "Amerika",
       "rows": [
         "Tacos",
-        "Mexiko",
-        "Amerika",
+        "Mexická",
+        "Opékání / grilování",
         "Street food",
         "Kukuřičná tortilla, maso, salsa, koriandr",
         "Svůj moderní pouliční název získalo podle [[horníků|práce ve stříbrných dolech]] v 18. století."
@@ -904,8 +936,8 @@
       "category": "Amerika",
       "rows": [
         "Guacamole",
-        "Mexiko",
-        "Amerika",
+        "Mexická",
+        "Za studena (mačkání)",
         "Předkrm / dip",
         "Avokádo, limetka, cibule, rajče, sůl",
         "Vzniklo už v době [[Aztéků|stará mexická říše]], kteří jej roztloukali v hmoždíři."
@@ -922,8 +954,8 @@
       "category": "Amerika",
       "rows": [
         "Burrito",
-        "Mexiko",
-        "Amerika",
+        "Mexická",
+        "Plnění a opékání",
         "Street food / hlavní chod",
         "Pšeničná tortilla, rýže, fazole, maso",
         "Název tohoto srolovaného pokrmu znamená ve španělštině [[oslík|malé zvíře]]."
@@ -940,8 +972,8 @@
       "category": "Amerika",
       "rows": [
         "Quesadilla",
-        "Mexiko",
-        "Amerika",
+        "Mexická",
+        "Opékání na pánvi",
         "Street food / hlavní chod",
         "Tortilla, rozpuštěný sýr, maso nebo fazole",
         "Původně obsahuje španělské slovo queso, tedy [[sýr|mléčný výrobek]]."
@@ -958,8 +990,8 @@
       "category": "Amerika",
       "rows": [
         "Hamburger",
-        "USA",
-        "Amerika",
+        "Americká",
+        "Grilování",
         "Street food / hlavní chod",
         "Hovězí placka, bulka, sýr, zelenina",
         "Jméno převzal podle německého přístavního města [[Hamburk|město v Německu]]."
@@ -976,8 +1008,8 @@
       "category": "Amerika",
       "rows": [
         "Hot dog",
-        "USA",
-        "Amerika",
+        "Americká",
+        "Vaření / grilování",
         "Street food",
         "Rohlík, párek, hořčice, kečup",
         "Stal se neodmyslitelným symbolem amerických [[baseballových|sport s pálkou]] stadionů."
@@ -994,8 +1026,8 @@
       "category": "Amerika",
       "rows": [
         "Americké lívance",
-        "USA",
-        "Amerika",
+        "Americká",
+        "Smažení na pánvi",
         "Dezert / snídaně",
         "Mouka, vejce, mléko, prášek do pečiva",
         "Klasickou polevou je sladký kanadský [[javorový sirup|míza stromu]] a máslo."
@@ -1012,8 +1044,8 @@
       "category": "Amerika",
       "rows": [
         "New York cheesecake",
-        "USA",
-        "Amerika",
+        "Americká",
+        "Pečení",
         "Dezert",
         "Krémový sýr, sušenkový korpus, vejce",
         "Americkou verzi proslavil v roce 1872 objev sýra [[Philadelphia|značka sýra]]."
@@ -1030,8 +1062,8 @@
       "category": "Amerika",
       "rows": [
         "Donut",
-        "USA",
-        "Amerika",
+        "Americká",
+        "Smažení",
         "Dezert / pečivo",
         "Smažené kynuté těsto, poleva, posypka",
         "Typický otvor uprostřed umožňuje, aby se těsto při smažení [[rovnoměrně|ze všech stran]] propeklo."
@@ -1048,8 +1080,8 @@
       "category": "Amerika",
       "rows": [
         "Poutine",
-        "Kanada",
-        "Amerika",
+        "Kanadská",
+        "Smažení a přelití omáčkou",
         "Street food / hlavní chod",
         "Hranolky, hnědá omáčka, čerstvý sýr",
         "Pochází z frankofonní kanadské provincie [[Québec|provincie Kanady]]."
@@ -1066,8 +1098,8 @@
       "category": "Amerika",
       "rows": [
         "Empanada",
-        "Argentina",
-        "Amerika",
+        "Argentinská",
+        "Pečení / smažení",
         "Street food / předkrm",
         "Těsto, mleté hovězí, cibule, vejce",
         "Její název vychází ze španělského slovesa znamenajícího [[obalit v těstě|pečení]]."
@@ -1084,8 +1116,8 @@
       "category": "Amerika",
       "rows": [
         "Ceviche",
-        "Peru",
-        "Amerika",
+        "Peruánská",
+        "Za studena (marinování)",
         "Předkrm / hlavní chod",
         "Syrová ryba, limetková šťáva, cibule, chilli",
         "Kyselina z [[limetek|citrusová šťáva]] maso ryby bez vaření denaturuje."
@@ -1102,8 +1134,8 @@
       "category": "Amerika",
       "rows": [
         "Feijoada",
-        "Brazílie",
-        "Amerika",
+        "Brazilská",
+        "Pomalé dušení",
         "Hlavní chod",
         "Černé fazole, vepřové maso, rýže, pomeranč",
         "Tradičně se v Brazílii podává především ve středu a v [[sobotu|den víkendu]]."
@@ -1120,8 +1152,8 @@
       "category": "Amerika",
       "rows": [
         "Arepa",
-        "Kolumbie / Venezuela",
-        "Amerika",
+        "Kolumbijská / venezuelská",
+        "Opékání / pečení",
         "Street food / pečivo",
         "Předvařená kukuřičná mouka, voda, sůl, sýr",
         "Kulaté placky jsou odjakživa přirozeně [[bezlepkové|neobsahují lepek]]."
@@ -1138,8 +1170,8 @@
       "category": "Blízký východ a Afrika",
       "rows": [
         "Hummus",
-        "Levanta / Blízký východ",
-        "Blízký východ a Afrika",
+        "Blízkovýchodní",
+        "Za studena (mixování)",
         "Předkrm / pomazánka",
         "Cizrna, sezamová pasta tahini, citron, česnek",
         "Arabské slovo v názvu této krémové pomazánky znamená jednoduše [[cizrna|luštěnina]]."
@@ -1156,8 +1188,8 @@
       "category": "Blízký východ a Afrika",
       "rows": [
         "Falafel",
-        "Egypt / Blízký východ",
-        "Blízký východ a Afrika",
+        "Egyptská / blízkovýchodní",
+        "Smažení",
         "Street food",
         "Cizrna nebo boby, bylinky, česnek, koření",
         "V původní egyptské verzi se smažené kuličky vyrábí ze sušených [[bobů|luštěnina]]."
@@ -1174,8 +1206,8 @@
       "category": "Blízký východ a Afrika",
       "rows": [
         "Baklava",
-        "Turecko / Blízký východ",
-        "Blízký východ a Afrika",
+        "Turecká / blízkovýchodní",
+        "Pečení",
         "Dezert",
         "Listové těsto filo, pistácie, medový sirup",
         "Turecké město [[Gaziantep|město pistácií]] je proslulé nejlepší verzí tohoto dezertu."
@@ -1192,8 +1224,8 @@
       "category": "Blízký východ a Afrika",
       "rows": [
         "Döner kebab",
-        "Turecko",
-        "Blízký východ a Afrika",
+        "Turecká",
+        "Grilování na rožni",
         "Street food",
         "Grilované maso, pita chléb, zelenina, omáčka",
         "Moderní podobu v chlebu do ruky proslavili turečtí imigranti v [[Berlíně|hlavní město Německa]]."
@@ -1210,8 +1242,8 @@
       "category": "Blízký východ a Afrika",
       "rows": [
         "Šakšuka",
-        "Tunisko / Blízký východ",
-        "Blízký východ a Afrika",
+        "Severoafrická / blízkovýchodní",
+        "Dušení na pánvi",
         "Hlavní chod / snídaně",
         "Vejce, rajčata, paprika, cibule, římský kmín",
         "Název jídla v severoafrickém nářečí doslova znamená [[směs|něco promíchaného]]."
@@ -1228,8 +1260,8 @@
       "category": "Blízký východ a Afrika",
       "rows": [
         "Tabouleh",
-        "Libanon / Sýrie",
-        "Blízký východ a Afrika",
+        "Libanonská / syrská",
+        "Za studena (míchání)",
         "Salát / předkrm",
         "Petrželka, máta, rajčata, bulgur, citron",
         "V autentické verzi tvoří naprostou většinu misky jemně nasekaná [[petržel|zelená bylina]]."
@@ -1246,8 +1278,8 @@
       "category": "Blízký východ a Afrika",
       "rows": [
         "Kuskus",
-        "Maroko / Maghreb",
-        "Blízký východ a Afrika",
+        "Marocká / maghrebská",
+        "Vaření v páře a dušení",
         "Hlavní chod",
         "Pšeničná krupice, dušená zelenina, maso",
         "Ačkoliv vypadá jako zrníčko, ve skutečnosti jde o drobnou [[těstovinu|druh potraviny]]."
@@ -1264,8 +1296,8 @@
       "category": "Blízký východ a Afrika",
       "rows": [
         "Tažín",
-        "Maroko",
-        "Blízký východ a Afrika",
+        "Marocká",
+        "Pomalé dušení",
         "Hlavní chod",
         "Kuřecí nebo jehněčí, olivy, citron, koření",
         "Pokrm se pomalu dusí v nádobě s vysokou [[kuželovitou|tvar pokličky]] pokličkou."
@@ -1282,8 +1314,8 @@
       "category": "Blízký východ a Afrika",
       "rows": [
         "Indžera",
-        "Etiopie",
-        "Blízký východ a Afrika",
+        "Etiopská",
+        "Kvašení a pečení na plátu",
         "Pečivo / hlavní chod",
         "Mouka z obiloviny teff, voda, kvásek",
         "Kyselá houbovitá placka slouží současně jako talíř i [[příbor|nástroj k jídlu]]."
@@ -1300,8 +1332,8 @@
       "category": "Blízký východ a Afrika",
       "rows": [
         "Jollof rice",
-        "Nigérie / Ghana",
-        "Blízký východ a Afrika",
+        "Západoafrická",
+        "Vaření a dušení",
         "Hlavní chod",
         "Rýže, rajčata, paprika, cibule, koření",
         "Mezi Nigérií a Ghanou panuje přátelské soupeření zvané [[rýžová válka|kulinářský souboj]]."

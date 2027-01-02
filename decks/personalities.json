@@ -8,12 +8,43 @@
   "categoryLabel": "Obor",
   "secondaryLabel": "Země původu",
   "fields": [
-    { "key": "name", "icon": "crown", "label": "Jméno osobnosti", "diceLabel": "Jméno" },
-    { "key": "country", "icon": "country", "label": "Země původu", "diceLabel": "Země původu" },
-    { "key": "field", "icon": "artStyle", "label": "Obor", "diceLabel": "Obor" },
-    { "key": "era", "icon": "era", "label": "Období / století", "diceLabel": "Období" },
-    { "key": "work", "icon": "trophy", "label": "Čím se proslavil", "diceLabel": "Čím se proslavil" },
-    { "key": "fact", "icon": "landmarkStar", "label": "Doplň tajný fakt", "diceLabel": "Tajný fakt", "cloze": true }
+    {
+      "key": "name",
+      "icon": "crown",
+      "label": "Jméno osobnosti",
+      "diceLabel": "Jméno"
+    },
+    {
+      "key": "country",
+      "icon": "country",
+      "label": "Země původu",
+      "diceLabel": "Země původu"
+    },
+    {
+      "key": "field",
+      "icon": "artStyle",
+      "label": "Zaměstnání",
+      "diceLabel": "Zaměstnání"
+    },
+    {
+      "key": "era",
+      "icon": "era",
+      "label": "Roky života",
+      "diceLabel": "Roky života"
+    },
+    {
+      "key": "work",
+      "icon": "trophy",
+      "label": "Čím se proslavil",
+      "diceLabel": "Čím se proslavil"
+    },
+    {
+      "key": "fact",
+      "icon": "landmarkStar",
+      "label": "Doplň tajný fakt",
+      "diceLabel": "Tajný fakt",
+      "cloze": true
+    }
   ],
   "cards": [
     {
@@ -22,8 +53,8 @@
       "rows": [
         "Albert Einstein",
         "Německo / USA",
-        "Věda a objevy",
-        "19.–20. století",
+        "Fyzik",
+        "1879–1955",
         "Teorie relativity",
         "Nobelovu cenu za fyziku dostal za vysvětlení [[fotoelektrického jevu|jev se světlem]]."
       ],
@@ -40,8 +71,8 @@
       "rows": [
         "Marie Curie-Skłodowská",
         "Polsko / Francie",
-        "Věda a objevy",
-        "19.–20. století",
+        "Fyzička a chemička",
+        "1867–1934",
         "Objev radia a polonia",
         "Jako jediná osoba získala Nobelovu cenu ve [[dvou|počet]] různých vědách."
       ],
@@ -58,8 +89,8 @@
       "rows": [
         "Isaac Newton",
         "Anglie",
-        "Věda a objevy",
-        "17.–18. století",
+        "Fyzik a matematik",
+        "1643–1727",
         "Gravitace a pohybové zákony",
         "K formulaci gravitačního zákona ho podle legendy inspirovalo [[jablko|ovoce]]."
       ],
@@ -76,8 +107,8 @@
       "rows": [
         "Charles Darwin",
         "Spojené království",
-        "Věda a objevy",
-        "19. století",
+        "Přírodovědec a biolog",
+        "1809–1882",
         "Evoluční teorie",
         "Klíčová pozorování druhů nasbíral na plavbě lodí [[Beagle|jméno lodi]] u Galapág."
       ],
@@ -94,8 +125,8 @@
       "rows": [
         "Nikola Tesla",
         "Rakousko-Uhersko / USA",
-        "Věda a objevy",
-        "19.–20. století",
+        "Vynálezce a elektroinženýr",
+        "1856–1943",
         "Střídavý proud a elektromotor",
         "Studoval krátce i na univerzitě v [[Praze|hlavní město ČR]] v roce 1880."
       ],
@@ -112,8 +143,8 @@
       "rows": [
         "Galileo Galilei",
         "Itálie",
-        "Věda a objevy",
-        "16.–17. století",
+        "Astronom a fyzik",
+        "1564–1642",
         "Podpora heliocentrismu a astronomické objevy",
         "Pomocí dalekohledu jako první objevil čtyři velké měsíce [[Jupiteru|největší planeta]]."
       ],
@@ -130,8 +161,8 @@
       "rows": [
         "Otto Wichterle",
         "Česko",
-        "Věda a objevy",
-        "20. století",
+        "Chemik a vynálezce",
+        "1913–1998",
         "Měkké kontaktní čočky",
         "První prototyp odstředivého lití čoček sestavil z dětské stavebnice [[Merkur|česká stavebnice]]."
       ],
@@ -148,8 +179,8 @@
       "rows": [
         "Alan Turing",
         "Spojené království",
-        "Věda a objevy",
-        "20. století",
+        "Matematik a informatik",
+        "1912–1954",
         "Základy informatiky a Turingův stroj",
         "Za druhé světové války pomohl prolomit německou šifru [[Enigma|šifrovací stroj]]."
       ],
@@ -166,8 +197,8 @@
       "rows": [
         "Stephen Hawking",
         "Spojené království",
-        "Věda a objevy",
-        "20.–21. století",
+        "Fyzik a kosmolog",
+        "1942–2018",
         "Výzkum černých děr",
         "Napsal světový bestseller [[Stručná historie času|kniha o vesmíru]]."
       ],
@@ -184,8 +215,8 @@
       "rows": [
         "Louis Pasteur",
         "Francie",
-        "Věda a objevy",
-        "19. století",
+        "Mikrobiolog a chemik",
+        "1822–1895",
         "Pasterizace a vakcíny",
         "Vyvinul první úspěšnou vakcínu proti smrtelné nemoci [[vzteklině|virová nákaza]]."
       ],
@@ -202,8 +233,8 @@
       "rows": [
         "Thomas Alva Edison",
         "USA",
-        "Věda a objevy",
-        "19.–20. století",
+        "Vynálezce a podnikatel",
+        "1847–1931",
         "Žárovka a fonograf",
         "Během života si v USA zapsal více než [[tisíc|počet patentů]] patentů."
       ],
@@ -220,8 +251,8 @@
       "rows": [
         "Ada Lovelace",
         "Spojené království",
-        "Věda a objevy",
-        "19. století",
+        "Matematička",
+        "1815–1852",
         "První počítačový algoritmus",
         "Byla dcerou slavného romantického básníka lorda [[Byrona|anglický básník]]."
       ],
@@ -238,8 +269,8 @@
       "rows": [
         "Leonardo da Vinci",
         "Itálie",
-        "Umění a hudba",
-        "15.–16. století",
+        "Malíř, sochař a vynálezce",
+        "1452–1519",
         "Mona Lisa a vynálezy",
         "Své tajné poznámky psal zprava doleva takzvaným [[zrcadlovým|čtení v zrcadle]] písmem."
       ],
@@ -256,8 +287,8 @@
       "rows": [
         "Michelangelo Buonarroti",
         "Itálie",
-        "Umění a hudba",
-        "15.–16. století",
+        "Sochař, malíř a architekt",
+        "1475–1564",
         "Socha Davida a Pieta",
         "Strop [[Sixtinské kaple|kaple ve Vatikánu]] maloval převážně vstoje přes čtyři roky."
       ],
@@ -274,8 +305,8 @@
       "rows": [
         "Vincent van Gogh",
         "Nizozemsko",
-        "Umění a hudba",
-        "19. století",
+        "Malíř",
+        "1853–1890",
         "Hvězdná noc a Slunečnice",
         "Za celého života dokázal údajně prodat jen jediný svůj [[obraz|umělecké dílo]]."
       ],
@@ -292,8 +323,8 @@
       "rows": [
         "Pablo Picasso",
         "Španělsko",
-        "Umění a hudba",
-        "20. století",
+        "Malíř a sochař",
+        "1881–1973",
         "Kubismus a Guernica",
         "Jeho plné rodné křestní jméno obsahuje celkem [[23|počet slov]] slov."
       ],
@@ -310,8 +341,8 @@
       "rows": [
         "Claude Monet",
         "Francie",
-        "Umění a hudba",
-        "19.–20. století",
+        "Malíř",
+        "1840–1926",
         "Lekníny a impresionismus",
         "Celý umělecký směr dostal jméno podle jeho obrazu [[Imprese|východ slunce]]."
       ],
@@ -328,8 +359,8 @@
       "rows": [
         "Frida Kahlo",
         "Mexiko",
-        "Umění a hudba",
-        "20. století",
+        "Malířka",
+        "1907–1954",
         "Osobité autoportréty a mexické malířství",
         "Svůj typický styl rozvinula po vážné nehodě [[autobusu|veřejná doprava]] v mládí."
       ],
@@ -346,8 +377,8 @@
       "rows": [
         "Alfons Mucha",
         "Česko",
-        "Umění a hudba",
-        "19.–20. století",
+        "Malíř a grafik",
+        "1860–1939",
         "Secesní plakáty a Slovanská epopej",
         "Slávu v Paříži mu přinesl plakát pro herečku [[Sarah Bernhardtovou|slavná herečka]]."
       ],
@@ -364,8 +395,8 @@
       "rows": [
         "Wolfgang Amadeus Mozart",
         "Rakousko",
-        "Umění a hudba",
-        "18. století",
+        "Hudební skladatel",
+        "1756–1791",
         "Kouzelná flétna a Don Giovanni",
         "Operu Don Giovanni uvedl v roce 1787 poprvé v [[Praze|Stavovské divadlo]]."
       ],
@@ -382,8 +413,8 @@
       "rows": [
         "Ludwig van Beethoven",
         "Německo / Rakousko",
-        "Umění a hudba",
-        "18.–19. století",
+        "Hudební skladatel",
+        "1770–1827",
         "Devátá symfonie a Osudová",
         "Svou nejslavnější symfonii s Ódou na radost napsal zcela [[hluchý|ztráta sluchu]]."
       ],
@@ -400,8 +431,8 @@
       "rows": [
         "Antonín Dvořák",
         "Česko",
-        "Umění a hudba",
-        "19.–20. století",
+        "Hudební skladatel",
+        "1841–1904",
         "Novosvětská symfonie a Rusalka",
         "Devátou symfonii složil během svého působení v [[New Yorku|americké velkoměsto]]."
       ],
@@ -418,8 +449,8 @@
       "rows": [
         "Johann Sebastian Bach",
         "Německo",
-        "Umění a hudba",
-        "17.–18. století",
+        "Hudební skladatel",
+        "1685–1750",
         "Barokní hudba a Braniborské koncerty",
         "Mistrovsky ovládal zejména hru na kostelní [[varhany|klávesový nástroj]]."
       ],
@@ -436,8 +467,8 @@
       "rows": [
         "Freddie Mercury",
         "Spojené království",
-        "Umění a hudba",
-        "20. století",
+        "Zpěvák a skladatel",
+        "1946–1991",
         "Frontman skupiny Queen, Bohemian Rhapsody",
         "Narodil se jako Farrokh Bulsara na africkém ostrově [[Zanzibar|ostrov v Tanzanii]]."
       ],
@@ -454,8 +485,8 @@
       "rows": [
         "William Shakespeare",
         "Anglie",
-        "Literatura",
-        "16.–17. století",
+        "Dramatik a básník",
+        "1564–1616",
         "Romeo a Julie, Hamlet",
         "Většinu jeho her uvádělo slavné londýnské divadlo [[Globe|kruhové divadlo]]."
       ],
@@ -472,8 +503,8 @@
       "rows": [
         "Karel Čapek",
         "Česko",
-        "Literatura",
-        "20. století",
+        "Spisovatel a novinář",
+        "1890–1938",
         "R.U.R., Bílá nemoc, Válka s Mloky",
         "Ve hře R.U.R. zpopularizoval slovo [[robot|umělá bytost]], které vymyslel jeho bratr."
       ],
@@ -490,8 +521,8 @@
       "rows": [
         "Franz Kafka",
         "Česko (něm. píšící)",
-        "Literatura",
-        "19.–20. století",
+        "Spisovatel",
+        "1883–1924",
         "Absurdní romány Proces a Proměna",
         "Požádal přítele Maxe Broda, aby jeho rukopisy po smrti [[spálil|zničil ohněm]]."
       ],
@@ -508,8 +539,8 @@
       "rows": [
         "J. R. R. Tolkien",
         "Spojené království",
-        "Literatura",
-        "20. století",
+        "Spisovatel a jazykovědec",
+        "1892–1973",
         "Hobit a Pán prstenů",
         "Pro svůj svět Středozemě vymyslel několik úplných umělých [[jazyků|např. elfština]]."
       ],
@@ -526,8 +557,8 @@
       "rows": [
         "Jules Verne",
         "Francie",
-        "Literatura",
-        "19. století",
+        "Spisovatel",
+        "1828–1905",
         "Cesta kolem světa za 80 dní",
         "Předpověděl ponorky i let do vesmíru z [[Floridy|americký poloostrov]]."
       ],
@@ -544,8 +575,8 @@
       "rows": [
         "Agatha Christie",
         "Spojené království",
-        "Literatura",
-        "20. století",
+        "Spisovatelka",
+        "1890–1976",
         "Královna detektivek (Hercule Poirot)",
         "Stvořila kromě Poirota i bystrou vesnickou vyšetřovatelku [[slečnu Marplovou|starší dáma]]."
       ],
@@ -562,8 +593,8 @@
       "rows": [
         "Ernest Hemingway",
         "USA",
-        "Literatura",
-        "20. století",
+        "Spisovatel a novinář",
+        "1899–1961",
         "Román Stařec a moře, Nobelova cena",
         "Dlouhá léta žil a psal na karibském ostrově [[Kuba|ostrovní stát]]."
       ],
@@ -580,8 +611,8 @@
       "rows": [
         "Jane Austenová",
         "Anglie",
-        "Literatura",
-        "18.–19. století",
+        "Spisovatelka",
+        "1775–1817",
         "Společenské romány (Pýcha a předsudek)",
         "Za života vydávala své slavné romány zcela [[anonymně|bez vlastního jména]]."
       ],
@@ -598,8 +629,8 @@
       "rows": [
         "Victor Hugo",
         "Francie",
-        "Literatura",
-        "19. století",
+        "Spisovatel a básník",
+        "1802–1885",
         "Bídníci a Chrám Matky Boží",
         "Úspěch jeho románu pomohl zachránit zchátralou katedrálu [[Notre-Dame|pařížský chrám]]."
       ],
@@ -616,8 +647,8 @@
       "rows": [
         "Mark Twain",
         "USA",
-        "Literatura",
-        "19.–20. století",
+        "Spisovatel a humorista",
+        "1835–1910",
         "Dobrodružství Toma Sawyera",
         "Jeho pseudonym pochází z volání lodníků měřících hloubku řeky [[Mississippi|velká řeka USA]]."
       ],
@@ -634,8 +665,8 @@
       "rows": [
         "Hans Christian Andersen",
         "Dánsko",
-        "Literatura",
-        "19. století",
+        "Spisovatel (pohádkář)",
+        "1805–1875",
         "Světoznámé pohádky (Malá mořská víla)",
         "V jeho rodném městě [[Odense|dánské město]] dnes stojí muzeum pohádek."
       ],
@@ -652,8 +683,8 @@
       "rows": [
         "Gabriel García Márquez",
         "Kolumbie",
-        "Literatura",
-        "20. století",
+        "Spisovatel a novinář",
+        "1927–2014",
         "Román Sto roků samoty, Nobelova cena",
         "Proslavil se jako mistr literárního směru zvaného [[magický realismus|realita s kouzly]]."
       ],
@@ -670,8 +701,8 @@
       "rows": [
         "Karel IV.",
         "Česko",
-        "Historie a politika",
-        "14. století",
+        "Král a císař",
+        "1316–1378",
         "Český král, římský císař, Karlův most",
         "V roce [[1348|střed 14. století]] založil v Praze nejstarší univerzitu ve střední Evropě."
       ],
@@ -688,8 +719,8 @@
       "rows": [
         "Julius Caesar",
         "Starověký Řím",
-        "Historie a politika",
-        "1. století př. n. l.",
+        "Vojevůdce a politik",
+        "100–44 př. n. l.",
         "Dobytí Galie a vláda nad Římem",
         "Při překročení řeky [[Rubikon|říčka v Itálii]] pronesl slavná slova o vržených kostkách."
       ],
@@ -706,8 +737,8 @@
       "rows": [
         "Kleopatra VII.",
         "Starověký Egypt",
-        "Historie a politika",
-        "1. století př. n. l.",
+        "Panovnice (královna)",
+        "69–30 př. n. l.",
         "Poslední vládkyně starověkého Egypta",
         "Ačkoliv vládla Egyptu, pocházela z řeckého rodu [[Ptolemaiovců|makedonská dynastie]]."
       ],
@@ -724,8 +755,8 @@
       "rows": [
         "Napoleon Bonaparte",
         "Francie",
-        "Historie a politika",
-        "18.–19. století",
+        "Vojevůdce a císař",
+        "1769–1821",
         "Francouzský císař a vojevůdce",
         "Poslední léta života strávil ve vyhnanství na ostrově [[Svatá Helena|ostrov v Atlantiku]]."
       ],
@@ -742,8 +773,8 @@
       "rows": [
         "Abraham Lincoln",
         "USA",
-        "Historie a politika",
-        "19. století",
+        "Politik a prezident",
+        "1809–1865",
         "16. prezident USA, zachování Unie",
         "Během občanské války prosadil v USA zrušení [[otroctví|nesvoboda lidí]]."
       ],
@@ -760,8 +791,8 @@
       "rows": [
         "Mahátma Gándhí",
         "Indie",
-        "Historie a politika",
-        "19.–20. století",
+        "Politik a myslitel",
+        "1869–1948",
         "Nenásilný boj za nezávislost Indie",
         "V roce 1930 vedl protestní pochod k moři za získání [[soli|kuchyňské koření]]."
       ],
@@ -778,8 +809,8 @@
       "rows": [
         "Nelson Mandela",
         "Jihoafrická republika",
-        "Historie a politika",
-        "20.–21. století",
+        "Politik a prezident",
+        "1918–2013",
         "Boj proti apartheidu, 1. černošský prezident JAR",
         "Za své politické přesvědčení strávil ve vězení dlouhých [[27|počet let]] let."
       ],
@@ -796,8 +827,8 @@
       "rows": [
         "Winston Churchill",
         "Spojené království",
-        "Historie a politika",
-        "20. století",
+        "Politik a státník",
+        "1874–1965",
         "Britský premiér ve 2. světové válce",
         "Překvapivě získal Nobelovu cenu nikoli za mír, ale za [[literaturu|psaní knih]]."
       ],
@@ -814,8 +845,8 @@
       "rows": [
         "Jana z Arku",
         "Francie",
-        "Historie a politika",
-        "15. století",
+        "Válečnice a vojevůdkyně",
+        "1412–1431",
         "Vedení Francouzů ve stoleté válce",
         "Největšího vítězství dosáhla při osvobození města [[Orléans|francouzské město]]."
       ],
@@ -832,8 +863,8 @@
       "rows": [
         "Alžběta II.",
         "Spojené království",
-        "Historie a politika",
-        "20.–21. století",
+        "Královna",
+        "1926–2022",
         "Nejdéle vládnoucí britská panovnice (70 let)",
         "Na trůn nastoupila v roce [[1952|po smrti otce]] jako pětadvacetiletá."
       ],
@@ -850,8 +881,8 @@
       "rows": [
         "Martin Luther King",
         "USA",
-        "Historie a politika",
-        "20. století",
+        "Kazatel a aktivista",
+        "1929–1968",
         "Boj za občanská práva v USA, Nobelova cena",
         "Jeho nejslavnější projev ve Washingtonu začínal slovy [[Mám sen|slavný citát]]."
       ],
@@ -868,8 +899,8 @@
       "rows": [
         "George Washington",
         "USA",
-        "Historie a politika",
-        "18. století",
+        "Generál a prezident",
+        "1732–1799",
         "První prezident USA, válka za nezávislost",
         "Jako jediný prezident v historii USA byl zvolen [[jednomyslně|všemi hlasy]]."
       ],
@@ -886,8 +917,8 @@
       "rows": [
         "Miloš Forman",
         "Česko / USA",
-        "Film a kultura",
-        "20.–21. století",
+        "Filmový režisér",
+        "1932–2018",
         "Režisér Přeletu nad kukaččím hnízdem",
         "Dva Oscary za režii získal i díky filmovému portrétu [[Mozarta|slavný skladatel]]."
       ],
@@ -904,8 +935,8 @@
       "rows": [
         "Charlie Chaplin",
         "Spojené království",
-        "Film a kultura",
-        "20. století",
+        "Herec a režisér",
+        "1889–1977",
         "Král němé grotesky, postava Tuláka",
         "Typickým znakem jeho slavného tuláka byly buřinka, knírek a [[hůlka|dřevěná opora]]."
       ],
@@ -922,8 +953,8 @@
       "rows": [
         "Marilyn Monroe",
         "USA",
-        "Film a kultura",
-        "20. století",
+        "Herečka a modelka",
+        "1926–1962",
         "Hollywoodská ikona, Někdo to rád horké",
         "Její skutečné rodné jméno znělo [[Norma Jeane Mortensonová|rodné jméno]]."
       ],
@@ -940,8 +971,8 @@
       "rows": [
         "Audrey Hepburnová",
         "Spojené království",
-        "Film a kultura",
-        "20. století",
+        "Herečka",
+        "1929–1993",
         "Filmy Prázdniny v Římě a Snídaně u Tiffanyho",
         "Narodila se v belgickém [[Bruselu|hlavní město Belgie]] a pomáhala UNICEF."
       ],
@@ -958,8 +989,8 @@
       "rows": [
         "Walt Disney",
         "USA",
-        "Film a kultura",
-        "20. století",
+        "Animátor a producent",
+        "1901–1966",
         "Animované filmy, Mickey Mouse a Disneyland",
         "Během své kariéry posbíral rekordních [[26|dvouciferný počet]] Oscarů."
       ],
@@ -976,8 +1007,8 @@
       "rows": [
         "Steven Spielberg",
         "USA",
-        "Film a kultura",
-        "20.–21. století",
+        "Filmový režisér",
+        "nar. 1946",
         "Režisér filmů Jurský park, E.T. a Čelisti",
         "Oscarový snímek Schindlerův seznam točil převážně v [[Polsku|sousední země ČR]]."
       ],
@@ -994,8 +1025,8 @@
       "rows": [
         "Alfred Hitchcock",
         "Spojené království",
-        "Film a kultura",
-        "20. století",
+        "Filmový režisér",
+        "1899–1980",
         "Mistr napětí, filmy Psycho a Ptáci",
         "Téměř v každém svém filmu se sám na vteřinu mihl v drobné [[roli|herecké cameo]]."
       ],
@@ -1012,8 +1043,8 @@
       "rows": [
         "Hajao Mijazaki",
         "Japonsko",
-        "Film a kultura",
-        "20.–21. století",
+        "Režisér a animátor",
+        "nar. 1941",
         "Japonské anime filmy (Cesta do fantazie)",
         "Je spoluzakladatelem světoznámého animačního studia [[Ghibli|japonské studio]]."
       ],
@@ -1030,8 +1061,8 @@
       "rows": [
         "Elvis Presley",
         "USA",
-        "Film a kultura",
-        "20. století",
+        "Zpěvák a herec",
+        "1935–1977",
         "Král rock'n'rollu, hudební ikona",
         "Jeho slavné sídlo v Memphisu dodnes nese jméno [[Graceland|muzeum zpěváka]]."
       ],
@@ -1048,8 +1079,8 @@
       "rows": [
         "Coco Chanel",
         "Francie",
-        "Film a kultura",
-        "20. století",
+        "Módní návrhářka",
+        "1883–1971",
         "Módní návrhářka, značka a parfém No. 5",
         "Do dámské módy zavedla kalhoty a jednoduché [[malé černé|ikonické šaty]]."
       ],
@@ -1066,8 +1097,8 @@
       "rows": [
         "Bruce Lee",
         "Hongkong / USA",
-        "Film a kultura",
-        "20. století",
+        "Herec a mistr bojových umění",
+        "1940–1973",
         "Mistr kung-fu a filmy bojových umění",
         "Založil vlastní praktický styl bojového umění zvaný [[Jeet Kune Do|bojové umění]]."
       ],
@@ -1084,8 +1115,8 @@
       "rows": [
         "Meryl Streepová",
         "USA",
-        "Film a kultura",
-        "20.–21. století",
+        "Herečka",
+        "nar. 1949",
         "Filmy Sophiina volba, Ďábel nosí Pradu",
         "S více než dvaceti nominacemi drží rekord v nominacích na [[Oscara|filmová cena]]."
       ],
@@ -1102,8 +1133,8 @@
       "rows": [
         "Jaromír Jágr",
         "Česko",
-        "Sport",
-        "20.–21. století",
+        "Hokejista",
+        "nar. 1972",
         "2× Stanley Cup, olympijské zlato z Nagana",
         "Po celý život nosí na dresu číslo [[68|dvouciferné číslo]] na památku pražského jara."
       ],
@@ -1120,8 +1151,8 @@
       "rows": [
         "Emil Zátopek",
         "Česko",
-        "Sport",
-        "20. století",
+        "Atlet (běžec)",
+        "1922–2000",
         "4× olympijský vítěz ve vytrvalostním běhu",
         "Na olympiádě v [[Helsinkách|hlavní město Finska]] 1952 vyhrál 5 km, 10 km i maraton."
       ],
@@ -1138,8 +1169,8 @@
       "rows": [
         "Pelé",
         "Brazílie",
-        "Sport",
-        "20. století",
+        "Fotbalista",
+        "1940–2022",
         "Král fotbalu, přes 1 000 vstřelených gólů",
         "Zůstává jediným fotbalistou, který vyhrál mistrovství světa [[třikrát|počet titulů]]."
       ],
@@ -1156,8 +1187,8 @@
       "rows": [
         "Diego Maradona",
         "Argentina",
-        "Sport",
-        "20. století",
+        "Fotbalista",
+        "1960–2020",
         "Fotbalová legenda, mistr světa 1986",
         "Slavný gól rukou na MS 1986 označil sám jako [[Boží ruku|slavná přezdívka]]."
       ],
@@ -1174,8 +1205,8 @@
       "rows": [
         "Lionel Messi",
         "Argentina",
-        "Sport",
-        "21. století",
+        "Fotbalista",
+        "nar. 1987",
         "8× Zlatý míč, mistr světa ve fotbale 2022",
         "V roce 2022 dovedl svou zemi ke zlatu na šampionátu v [[Kataru|země v Perském zálivu]]."
       ],
@@ -1192,8 +1223,8 @@
       "rows": [
         "Michael Jordan",
         "USA",
-        "Sport",
-        "20. století",
+        "Basketbalista",
+        "nar. 1963",
         "Basketbalová ikona, 6× šampion NBA",
         "Jeho přezdívka [[Air|anglicky vzduch]] dala jméno slavným basketbalovým botám."
       ],
@@ -1210,8 +1241,8 @@
       "rows": [
         "Usain Bolt",
         "Jamajka",
-        "Sport",
-        "21. století",
+        "Atlet (sprinter)",
+        "nar. 1986",
         "8× olympijské zlato, nejrychlejší sprinter",
         "Svůj rekord 9,58 sekundy zaběhl v roce 2009 na MS v [[Berlíně|hlavní město Německa]]."
       ],
@@ -1228,8 +1259,8 @@
       "rows": [
         "Muhammad Ali",
         "USA",
-        "Sport",
-        "20. století",
+        "Boxer",
+        "1942–2016",
         "Trojnásobný mistr světa v boxu těžké váhy",
         "Původně vybojoval olympijské zlato ještě pod jménem [[Cassius Clay|rodné jméno]]."
       ],
@@ -1246,8 +1277,8 @@
       "rows": [
         "Roger Federer",
         "Švýcarsko",
-        "Sport",
-        "21. století",
+        "Tenista",
+        "nar. 1981",
         "Tenisová legenda, 20 grandslamových titulů",
         "Na travnatém [[Wimbledonu|londýnský turnaj]] dokázal triumfovat celkem osmkrát."
       ],
@@ -1264,8 +1295,8 @@
       "rows": [
         "Serena Williamsová",
         "USA",
-        "Sport",
-        "21. století",
+        "Tenistka",
+        "nar. 1981",
         "Tenisová šampionka, 23 grandslamů ve dvouhře",
         "Ve čtyřhře vyhrála čtrnáct grandslamů po boku své sestry [[Venus|křestní jméno]]."
       ],
@@ -1282,8 +1313,8 @@
       "rows": [
         "Wayne Gretzky",
         "Kanada",
-        "Sport",
-        "20. století",
+        "Hokejista",
+        "nar. 1961",
         "Nejproduktivnější hokejista NHL, 4× Stanley Cup",
         "Jeho dres s číslem [[99|nejvyšší číslo]] vyřadily z používání všechny kluby NHL."
       ],
@@ -1300,8 +1331,8 @@
       "rows": [
         "Michael Schumacher",
         "Německo",
-        "Sport",
-        "20.–21. století",
+        "Závodník Formule 1",
+        "nar. 1969",
         "7× mistr světa Formule 1",
         "Pět ze svých sedmi titulů vybojoval v červeném voze stáje [[Ferrari|italská stáj]]."
       ],

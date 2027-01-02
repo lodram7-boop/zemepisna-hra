@@ -356,6 +356,34 @@
       user-select: none;
     }
 
+    .stage-topic-bar.is-mix-topic {
+      background: #fef3c7;
+      border-color: rgba(217, 119, 6, 0.42);
+      color: #292524;
+      font-weight: 800;
+      padding: 5px 11px;
+    }
+
+    .stage-topic-deck {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: #92400e;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .stage-topic-deck .ui-svg-icon {
+      width: 13px;
+      height: 13px;
+    }
+
+    .stage-topic-sep {
+      color: rgba(146, 64, 14, 0.48);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
     .stage-topic-bar.is-idle {
       background: rgba(255, 252, 246, 0.52);
       color: #78716c;
@@ -713,6 +741,10 @@
       padding: calc(4px * var(--ui-scale, 1)) calc(9px * var(--ui-scale, 1));
       font-size: clamp(10px, calc(11.5px * var(--ui-scale, 1)), 14px);
       min-height: 28px;
+    }
+
+    #table-arena:not(.is-mobile-mode) .player-stage.stage-compact-2row .stage-topic-bar.is-mix-topic {
+      max-width: 60%;
     }
 
     #table-arena:not(.is-mobile-mode) .player-stage.stage-compact-2row .stage-row-actions {
@@ -1221,7 +1253,31 @@
       display: none;
     }
 
-    .blind-map-close-local,
+    .blind-map-close-local {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      flex: 0 0 auto;
+      min-height: clamp(40px, calc(42px * var(--card-scale, 1)), 44px);
+      padding: 0 13px;
+      border: 1px solid #d6c5a7;
+      border-radius: 999px;
+      background: #fffaf1;
+      color: #292524;
+      font-size: clamp(11.5px, calc(12.5px * var(--card-scale, 1)), 14px);
+      line-height: 1;
+      font-weight: 800;
+      white-space: nowrap;
+      box-shadow: 0 1px 3px rgba(41, 37, 36, 0.1);
+      touch-action: manipulation;
+      cursor: pointer;
+    }
+
+    .blind-map-close-local:active {
+      transform: scale(0.96);
+    }
+
     .blind-map-zoom-btn {
       display: inline-flex;
       align-items: center;
@@ -1246,6 +1302,7 @@
       min-height: 0;
       overflow: hidden;
       border-radius: 9px;
+      touch-action: none;
     }
 
     .blind-map-local-zoom {
@@ -3835,36 +3892,33 @@
 
     function drawBlindMapGuess(layer, point) {
       layer.selectAll('*').remove();
-      layer.append('circle')
-        .attr('cx', point[0]).attr('cy', point[1]).attr('r', 13)
-        .attr('data-zoom-radius', 13)
+      const wrap = layer.append('g').attr('transform', `translate(${point[0]},${point[1]})`);
+      const scaled = wrap.append('g').attr('data-zoom-inv-scale', '1');
+      scaled.append('circle')
+        .attr('r', 13)
         .attr('fill', '#292524').attr('opacity', 0.16);
-      const dot = layer.append('g')
-        .attr('transform', `translate(${point[0]},${point[1]})`)
+      const dot = scaled.append('g')
         .attr('filter', 'url(#blind-map-marker-shadow)');
       dot.append('circle')
         .attr('r', 7)
-        .attr('data-zoom-radius', 7)
         .attr('fill', '#292524')
         .attr('stroke', '#ffffff')
-        .attr('stroke-width', 2.6)
-        .attr('data-zoom-stroke', 2.6);
-      dot.append('circle').attr('r', 2).attr('data-zoom-radius', 2).attr('fill', '#fbbf24');
+        .attr('stroke-width', 2.6);
+      dot.append('circle').attr('r', 2).attr('fill', '#fbbf24');
     }
 
     function drawBlindMapTarget(layer, point, name = '') {
       const target = layer.append('g').attr('transform', `translate(${point[0]},${point[1]})`);
+      const scaled = target.append('g').attr('data-zoom-inv-scale', '1');
       if (name) {
-        const label = target.append('g')
+        const label = scaled.append('g')
           .attr('transform', 'translate(0,-27)')
-          .attr('data-zoom-ty', -27)
           .attr('filter', 'url(#blind-map-marker-shadow)');
         const text = label.append('text')
           .attr('text-anchor', 'middle')
           .attr('dominant-baseline', 'central')
           .attr('fill', '#292524')
           .attr('font-size', 12)
-          .attr('data-zoom-font', 12)
           .attr('font-weight', 700)
           .attr('font-family', 'system-ui, sans-serif')
           .text(name);
@@ -3873,35 +3927,30 @@
           .attr('x', -labelWidth / 2)
           .attr('y', -11)
           .attr('width', labelWidth)
-          .attr('data-zoom-width', labelWidth)
           .attr('height', 22)
-          .attr('data-zoom-height', 22)
           .attr('rx', 9)
-          .attr('data-zoom-rx', 9)
           .attr('fill', '#ffffff');
       }
-      const dot = target.append('g').attr('filter', 'url(#blind-map-marker-shadow)');
+      const dot = scaled.append('g').attr('filter', 'url(#blind-map-marker-shadow)');
       dot.append('circle')
         .attr('r', 7.5)
-        .attr('data-zoom-radius', 7.5)
         .attr('fill', '#059669')
         .attr('stroke', '#ffffff')
-        .attr('stroke-width', 2.8)
-        .attr('data-zoom-stroke', 2.8);
-      dot.append('circle').attr('r', 2.2).attr('data-zoom-radius', 2.2).attr('fill', '#ffffff');
+        .attr('stroke-width', 2.8);
+      dot.append('circle').attr('r', 2.2).attr('fill', '#ffffff');
     }
 
     function drawBlindMapDistanceLabel(layer, point, distanceKm) {
       const textValue = `${new Intl.NumberFormat('cs-CZ', { maximumFractionDigits: 0 }).format(distanceKm)} km`;
-      const label = layer.append('g')
-        .attr('transform', `translate(${point[0]},${point[1]})`)
+      const wrap = layer.append('g').attr('transform', `translate(${point[0]},${point[1]})`);
+      const label = wrap.append('g')
+        .attr('data-zoom-inv-scale', '1')
         .attr('filter', 'url(#blind-map-marker-shadow)');
       const text = label.append('text')
         .attr('text-anchor', 'middle')
         .attr('dominant-baseline', 'central')
         .attr('fill', '#ffffff')
         .attr('font-size', 11)
-        .attr('data-zoom-font', 11)
         .attr('font-weight', 700)
         .attr('font-family', 'system-ui, sans-serif')
         .text(textValue);
@@ -3910,39 +3959,41 @@
         .attr('x', -width / 2)
         .attr('y', -11)
         .attr('width', width)
-        .attr('data-zoom-width', width)
         .attr('height', 22)
-        .attr('data-zoom-height', 22)
         .attr('rx', 11)
-        .attr('data-zoom-rx', 11)
         .attr('fill', '#292524');
     }
 
     function updateBlindMapMarkerScale(layer, scale) {
+      const safeScale = Math.max(0.25, Number(scale) || 1);
+      const inv = 1 / safeScale;
+      layer.querySelectorAll('[data-zoom-inv-scale]').forEach((element) => {
+        element.setAttribute('transform', `scale(${inv})`);
+      });
       layer.querySelectorAll('[data-zoom-radius]').forEach((element) => {
-        element.setAttribute('r', Number(element.dataset.zoomRadius) / scale);
+        element.setAttribute('r', Number(element.dataset.zoomRadius) * inv);
       });
       layer.querySelectorAll('[data-zoom-stroke]').forEach((element) => {
-        element.setAttribute('stroke-width', Number(element.dataset.zoomStroke) / scale);
+        element.setAttribute('stroke-width', Number(element.dataset.zoomStroke) * inv);
       });
       layer.querySelectorAll('[data-zoom-font]').forEach((element) => {
-        element.setAttribute('font-size', Number(element.dataset.zoomFont) / scale);
+        element.setAttribute('font-size', Number(element.dataset.zoomFont) * inv);
       });
       layer.querySelectorAll('[data-zoom-width]').forEach((element) => {
-        element.setAttribute('width', Number(element.dataset.zoomWidth) / scale);
+        element.setAttribute('width', Number(element.dataset.zoomWidth) * inv);
       });
       layer.querySelectorAll('[data-zoom-height]').forEach((element) => {
-        element.setAttribute('height', Number(element.dataset.zoomHeight) / scale);
+        element.setAttribute('height', Number(element.dataset.zoomHeight) * inv);
       });
       layer.querySelectorAll('[data-zoom-rx]').forEach((element) => {
-        element.setAttribute('rx', Number(element.dataset.zoomRx) / scale);
+        element.setAttribute('rx', Number(element.dataset.zoomRx) * inv);
       });
       layer.querySelectorAll('[data-zoom-dasharray]').forEach((element) => {
         const values = element.dataset.zoomDasharray.split(/\s+/).map(Number);
-        element.setAttribute('stroke-dasharray', values.map((value) => value / scale).join(' '));
+        element.setAttribute('stroke-dasharray', values.map((value) => value * inv).join(' '));
       });
       layer.querySelectorAll('[data-zoom-ty]').forEach((element) => {
-        element.setAttribute('transform', `translate(0,${Number(element.dataset.zoomTy) / scale})`);
+        element.setAttribute('transform', `translate(0,${Number(element.dataset.zoomTy) * inv})`);
       });
     }
 
@@ -4004,10 +4055,10 @@
         stateZoom.x = next.x;
         stateZoom.y = next.y;
         zoomLayer.attr('transform', `translate(${next.x},${next.y}) scale(${next.k})`);
+        updateBlindMapMarkerScale(zoomLayer.node(), next.k);
         const session = getSession();
         if (session && session.node === node) {
           session.zoomTransform = window.d3.zoomIdentity.translate(next.x, next.y).scale(next.k);
-          updateBlindMapMarkerScale(zoomLayer.node(), next.k);
         }
       };
 
@@ -4167,7 +4218,7 @@
         .attr('viewBox', `0 0 ${width} ${height}`)
         .attr('preserveAspectRatio', 'xMidYMid meet')
         .attr('role', 'img')
-        .attr('aria-label', `Slepá mapa: ${escapeHtml(card.name)}`);
+        .attr('aria-label', 'Slepá mapa');
 
       appendBlindMapFilter(svg);
       svg.append('rect')
@@ -4234,7 +4285,7 @@
         .attr('viewBox', `0 0 ${width} ${height}`)
         .attr('preserveAspectRatio', 'xMidYMid meet')
         .attr('role', 'img')
-        .attr('aria-label', mode === 'range' ? `Mapa výskytu: ${escapeHtml(card.name)}` : `Slepá mapa světa: ${escapeHtml(card.name)}`);
+        .attr('aria-label', mode === 'range' ? 'Mapa výskytu' : 'Slepá mapa světa');
       svg.append('rect')
         .attr('width', width)
         .attr('height', height)
@@ -4344,14 +4395,15 @@
       };
     }
 
-    function buildBlindMapOverlay(card) {
+    function buildBlindMapOverlay(card, mode = 'country') {
+      const neutralTitle = mode === 'range' ? 'Mapa výskytu' : 'Slepá mapa';
       const overlay = document.createElement('div');
       overlay.className = 'blind-map-local-overlay';
       overlay.setAttribute('role', 'group');
-      overlay.setAttribute('aria-label', `Slepá mapa: ${card.name || (card.rows && card.rows[0]) || ''}`);
+      overlay.setAttribute('aria-label', neutralTitle);
       overlay.innerHTML = `
         <div class="blind-map-local-header">
-          <button type="button" class="blind-map-close-local" aria-label="Zavřít slepou mapu">×</button>
+          <button type="button" class="blind-map-close-local" aria-label="Zpět na fotku">← Fotka</button>
           <span class="blind-map-local-title"></span>
           <span class="blind-map-local-legend">
             <span class="text-stone-800">●</span><span>Tip</span>
@@ -4378,8 +4430,7 @@
           </div>
         </div>
       `;
-      const title = card.name || (Array.isArray(card.rows) ? card.rows[0] : '') || '';
-      overlay.querySelector('.blind-map-local-title').textContent = title;
+      overlay.querySelector('.blind-map-local-title').textContent = neutralTitle;
       // Kliknutí uvnitř mapy nikdy nesmí kartu nechtěně otočit zpět
       overlay.addEventListener('click', (event) => event.stopPropagation());
       return overlay;
@@ -4399,6 +4450,9 @@
     }
 
     function finishBlindMapEvaluation(session) {
+      const revealedTitle = session.card.name || (Array.isArray(session.card.rows) ? session.card.rows[0] : '') || '';
+      const titleEl = session.overlay.querySelector('.blind-map-local-title');
+      if (titleEl && revealedTitle) titleEl.textContent = revealedTitle;
       const subject = session.mode === 'range' ? 'Výskyt' : 'Cíl';
       const legendColor = session.mode === 'range'
         ? getHabitatPalette(session.habitatType || getAnimalHabitatType(session.card)).legendColor
@@ -4466,7 +4520,7 @@
         showToast('Slepou mapu nelze otevřít mimo kartu hráče.');
         return;
       }
-      const overlay = buildBlindMapOverlay(card);
+      const overlay = buildBlindMapOverlay(card, mode);
       host.node.querySelectorAll('.blind-map-local-overlay').forEach((oldEl) => oldEl.remove());
       host.node.appendChild(overlay);
       host.scene.classList.remove('is-cloze-back');
@@ -4607,13 +4661,12 @@
     function evaluateWorldBlindMapGuess(session) {
       const [targetX, targetY] = session.targetPx;
       const [guessX, guessY] = session.guessPx;
-      const screenGuess = session.zoomTransform.apply(session.guessPx);
-      const screenTarget = session.zoomTransform.apply(session.targetPx);
-      const pixelDistance = Math.hypot(screenTarget[0] - screenGuess[0], screenTarget[1] - screenGuess[1]);
+      const mapDistance = Math.hypot(targetX - guessX, targetY - guessY);
+      const pixelDistance = mapDistance * (session.zoomTransform.k || 1);
       const distanceKm = haversineKm(session.guessLonLat, [session.card.lon, session.card.lat]);
       const insideCountry = session.targetFeature &&
         window.d3.geoContains(session.targetFeature, session.guessLonLat);
-      const hit = pixelDistance <= session.radiusPx || insideCountry;
+      const hit = mapDistance <= session.radiusPx || insideCountry;
       session.hit = hit;
 
       if (session.targetFeature) {
@@ -4638,7 +4691,6 @@
         .attr('stroke-opacity', 0.7);
       session.layers.toleranceLayer.append('circle')
         .attr('cx', targetX).attr('cy', targetY).attr('r', session.radiusPx)
-        .attr('data-zoom-radius', session.radiusPx)
         .attr('fill', '#10b981')
         .attr('fill-opacity', hit ? 0.16 : 0.11)
         .attr('stroke', hit ? '#059669' : '#047857')
@@ -4653,7 +4705,7 @@
       drawBlindMapTarget(session.layers.targetLayer, session.targetPx, session.card.name);
       updateBlindMapMarkerScale(session.zoomLayer, session.zoomTransform.k);
       session.overlay.querySelector('.blind-map-local-result').textContent =
-        `${hit ? '🎯 Trefa!' : '❌ Mimo.'} Odchylka: ${new Intl.NumberFormat('cs-CZ', { maximumFractionDigits: 1 }).format(distanceKm)} km${insideCountry && pixelDistance > session.radiusPx ? ' (tip je ve správném státě)' : ''}.`;
+        `${hit ? '🎯 Trefa!' : '❌ Mimo.'} Odchylka: ${new Intl.NumberFormat('cs-CZ', { maximumFractionDigits: 1 }).format(distanceKm)} km${insideCountry && mapDistance > session.radiusPx ? ' (tip je ve správném státě)' : ''}.`;
     }
 
     function evaluateRangeBlindMapGuess(session) {
@@ -4740,15 +4792,15 @@
             (guessY + nearest.pointPx[1]) / 2
           ], distanceKm);
         }
-        session.layers.targetLayer.append('circle')
-          .attr('cx', nearest.pointPx[0])
-          .attr('cy', nearest.pointPx[1])
+        session.layers.targetLayer.append('g')
+          .attr('transform', `translate(${nearest.pointPx[0]},${nearest.pointPx[1]})`)
+          .append('g')
+          .attr('data-zoom-inv-scale', '1')
+          .append('circle')
           .attr('r', 4)
-          .attr('data-zoom-radius', 4)
           .attr('fill', palette.accent)
           .attr('stroke', '#ffffff')
           .attr('stroke-width', 1.5)
-          .attr('data-zoom-stroke', 1.5)
           .attr('filter', 'url(#blind-map-marker-shadow)');
         const note = habitatType === 'marine' && onLand
           ? ' (tip leží na souši)'
@@ -4775,16 +4827,15 @@
         finishBlindMapEvaluation(session);
         return;
       }
-      const screenGuess = session.zoomTransform.apply(session.guessPx);
-      const screenTarget = session.zoomTransform.apply(session.targetPx);
-      const pixelDistance = Math.hypot(screenTarget[0] - screenGuess[0], screenTarget[1] - screenGuess[1]);
+      const [targetX, targetY] = session.targetPx;
+      const [guessX, guessY] = session.guessPx;
+      const mapDistance = Math.hypot(targetX - guessX, targetY - guessY);
+      const pixelDistance = mapDistance * (session.zoomTransform.k || 1);
       const distanceKm = haversineKm(session.guessLonLat, [session.card.lon, session.card.lat]);
-      const hit = pixelDistance <= session.radiusPx;
+      const hit = mapDistance <= session.radiusPx;
       session.hit = hit;
       const svg = window.d3.select(session.node);
       const markers = svg.select('.blind-map-markers');
-      const [targetX, targetY] = session.targetPx;
-      const [guessX, guessY] = session.guessPx;
 
       markers.select('.blind-map-lines').append('line')
         .attr('x1', guessX).attr('y1', guessY)
@@ -4804,7 +4855,6 @@
 
       markers.select('.blind-map-tolerance').append('circle')
         .attr('cx', targetX).attr('cy', targetY).attr('r', session.radiusPx)
-        .attr('data-zoom-radius', session.radiusPx)
         .attr('fill', '#10b981')
         .attr('fill-opacity', hit ? 0.16 : 0.11)
         .attr('stroke', hit ? '#059669' : '#047857')
@@ -4825,7 +4875,7 @@
        4B. MEDIÁLNÍ ENGINE (OVĚŘENÉ WIKIPEDIA FOTOGRAFIE + BOHATÉ SVG ILUSTRACE)
        ========================================================================= */
     const MediaEngine = {
-      CACHE_KEY: 'svet_na_kartach_imgcache_v4',
+      CACHE_KEY: 'svet_na_kartach_imgcache_v5',
       CACHE_TTL_MS: 14 * 24 * 60 * 60 * 1000,
       urls: new Map(),
       failed: new Set(),
@@ -6076,6 +6126,16 @@
       `).join('');
     }
 
+    function cardMatchesCategory(card, cat) {
+      if (!cat || cat === 'all') return true;
+      const cardCat = String(card && card.category || '');
+      if (cardCat === cat) return true;
+      if (cardCat.includes('/')) {
+        return cardCat.split('/').map((part) => part.trim()).includes(cat);
+      }
+      return false;
+    }
+
     function renderCategoryChips(containerId, activeCat, onSelect) {
       const container = document.getElementById(containerId);
       if (!container) return;
@@ -6084,7 +6144,7 @@
       container.innerHTML = '';
 
       meta.categories.forEach((cat) => {
-        const count = cat === 'all' ? cards.length : cards.filter((c) => c.category === cat).length;
+        const count = cat === 'all' ? cards.length : cards.filter((c) => cardMatchesCategory(c, cat)).length;
         if (cat !== 'all' && count === 0) return;
         const btn = document.createElement('button');
         btn.type = 'button';
@@ -6227,7 +6287,9 @@
         iconKey: field.icon,
         iconSvg: CARD_ICONS[field.icon] || CARD_ICONS.pin,
         label,
-        prefix
+        prefix,
+        deckIconHtml: isMixMode() && deckMeta ? getDeckIconHtml(card.deck, 'ui-svg-icon') : '',
+        deckShortName: isMixMode() && deckMeta ? (deckMeta.shortName || deckMeta.fullName) : ''
       };
     }
 
@@ -6235,17 +6297,25 @@
       if (!barEl) return;
       const display = getTopicDisplay(topicIdx, card);
       if (!display) {
+        barEl.classList.remove('is-mix-topic');
         barEl.classList.add('is-idle');
         barEl.innerHTML = '<span>🎲 Hoď kostkou pro úkol</span>';
         return;
       }
       if (!display.iconSvg) {
+        barEl.classList.remove('is-mix-topic');
         barEl.classList.add('is-idle');
         barEl.innerHTML = `<span>🎲 ${escapeHtml(display.label)}</span>`;
         return;
       }
       barEl.classList.remove('is-idle');
-      barEl.innerHTML = `<span class="stage-topic-icon">${display.iconSvg}</span><span class="truncate">${display.prefix}${escapeHtml(display.label)}</span>`;
+      const isMixTopic = Boolean(isMixMode() && display.deckShortName);
+      barEl.classList.toggle('is-mix-topic', isMixTopic);
+      if (isMixTopic) {
+        barEl.innerHTML = `<span class="stage-topic-deck">${display.deckIconHtml}<span>${escapeHtml(display.deckShortName)}</span></span><span class="stage-topic-sep" aria-hidden="true">·</span><span class="stage-topic-icon">${display.iconSvg}</span><span class="truncate">${escapeHtml(display.label)}</span>`;
+      } else {
+        barEl.innerHTML = `<span class="stage-topic-icon">${display.iconSvg}</span><span class="truncate">${display.prefix}${escapeHtml(display.label)}</span>`;
+      }
     }
 
     function syncTableTopicUI() {
@@ -6660,7 +6730,7 @@
             state.tableCategory = 'all';
           }
           catSelect.innerHTML = meta.categories.map((cat) => {
-            const cnt = cat === 'all' ? allCards.length : allCards.filter((c) => c.category === cat).length;
+            const cnt = cat === 'all' ? allCards.length : allCards.filter((c) => cardMatchesCategory(c, cat)).length;
             if (cat !== 'all' && cnt === 0) return '';
             const label = cat === 'all' ? meta.allOptionLabel : `${cat} (${cnt})`;
             return `<option value="${escapeHtml(cat)}">${escapeHtml(label)}</option>`;
@@ -6680,11 +6750,34 @@
         ? allCards
         : (state.tableCategory === 'all'
           ? allCards
-          : allCards.filter((c) => c.category === state.tableCategory));
+          : allCards.filter((c) => cardMatchesCategory(c, state.tableCategory)));
       const maxPerPlayer = Math.floor(pool.length / state.tablePlayersCount);
       const perPlayer = state.tablePileSize === 'all' ? maxPerPlayer : Math.min(state.tablePileSize, maxPerPlayer);
       document.getElementById('table-deal-summary').textContent =
         `Balíček ${meta.icon} ${meta.fullName}: rozdá se ${state.tablePlayersCount} × ${perPlayer} unikátních karet (celkem ${perPlayer * state.tablePlayersCount} z ${pool.length} ${meta.itemGenitive} – bez opakování).`;
+    }
+
+    function dealBalancedMixCards(totalNeeded) {
+      const selectedIds = getMixSelectedDeckIds();
+      const buckets = new Map();
+      selectedIds.forEach((id) => {
+        const cards = Array.isArray(DECK_CARDS[id]) ? DECK_CARDS[id] : [];
+        if (cards.length > 0) {
+          buckets.set(id, shuffleArray(cards.slice()));
+        }
+      });
+
+      const result = [];
+      while (result.length < totalNeeded && buckets.size > 0) {
+        const availableIds = [...buckets.keys()];
+        const pickedDeckId = availableIds[Math.floor(Math.random() * availableIds.length)];
+        const bucket = buckets.get(pickedDeckId);
+        result.push(bucket.pop());
+        if (bucket.length === 0) {
+          buckets.delete(pickedDeckId);
+        }
+      }
+      return result;
     }
 
     function dealTableGame() {
@@ -6693,7 +6786,7 @@
         ? allCards.slice()
         : (state.tableCategory === 'all'
           ? allCards.slice()
-          : allCards.filter((c) => c.category === state.tableCategory));
+          : allCards.filter((c) => cardMatchesCategory(c, state.tableCategory)));
 
       const count = state.tablePlayersCount;
       const maxPerPlayer = Math.floor(pool.length / count);
@@ -6704,8 +6797,10 @@
         return;
       }
 
-      // Zamícháme jednou a rozdělíme do nepřekrývajících se kupiček
-      const shuffled = shuffleArray(pool);
+      // V režimu Mix losujeme dvoustupňově (nejdřív rovnocenně balíček, pak kartu), jinak standardně zamícháme
+      const shuffled = isMixMode()
+        ? dealBalancedMixCards(perPlayer * count)
+        : shuffleArray(pool);
       const startTokens = (state.tableStealEnabled && count >= 2) ? 2 : 0;
       const dealtDecks = new Set();
       state.tablePiles = [];
@@ -7905,7 +8000,7 @@
       const q = state.gallerySearch.trim().toLowerCase();
       const filtered = cards.filter((c) => {
         if (state.galleryCategory !== 'all') {
-          if (isMixMode() ? c.deck !== state.galleryCategory : c.category !== state.galleryCategory) return false;
+          if (isMixMode() ? c.deck !== state.galleryCategory : !cardMatchesCategory(c, state.galleryCategory)) return false;
         }
         if (!q) return true;
         return c.rows.some((r) => String(r).toLowerCase().includes(q));
